@@ -1,0 +1,95 @@
+#!/usr/bin/make -f
+# Derived from Guy's rules file and debhelper multi2 example.
+
+#export DH_VERBOSE=1
+export DH_COMPAT=2
+
+#ver := $(shell cat VERSION)
+# Override shared library version number; the next upstream release
+# will do this correctly.
+ver := 4.0.0
+tmp := $(CURDIR)/debian/libtiff4
+
+ifneq "$(findstring noopt,$(DEB_BUILD_OPTIONS))" ""
+OPTIMIZE += -O0
+else
+OPTIMIZE += -O2
+endif
+
+DEB_BUILD_GNU_SYSTEM ?= $(shell dpkg-architecture -qDEB_BUILD_GNU_SYSTEM)
+DEB_BUILD_GNU_CPU ?= $(shell dpkg-architecture -qDEB_BUILD_GNU_CPU)
+
+ifneq "$(findstring netbsd,$(DEB_BUILD_GNU_SYSTEM))" ""
+TARGET_ARCH := "--target=$(DEB_BUILD_GNU_CPU)-fake-gnu"
+endif
+
+build: build-stamp
+build-stamp: configure
+	dh_testdir
+	$(MAKE)
+	touch $@
+
+configure:
+	dh_testdir
+	OPTIMIZER="$(OPTIMIZE)" ./configure --noninteractive \
+          --prefix=/usr \
+          --with-DIR_MAN='/usr/share/man' \
+          --with-GCOPTS='-g -D_REENTRANT' \
+          --with-HTML=yes \
+          --with-JPEG=yes \
+          --with-ZIP=yes \
+          $(TARGET_ARCH)
+
+clean:
+	dh_testdir
+	dh_testroot
+	[ ! -f Makefile ] || $(MAKE) distclean
+	dh_clean build-stamp
+
+install: DH_OPTIONS=
+install: build-stamp
+	dh_testdir
+	dh_testroot
+	dh_clean -k
+	rm -f man/*/Makefile
+	$(MAKE) install DESTDIR=$(tmp)
+	ln -sf libtiff.so.$(ver) $(tmp)/usr/lib/libtiff.so
+	mv $(tmp)/usr/doc $(tmp)/usr/share
+	mv $(tmp)/usr/share/doc/libtiff $(tmp)/usr/share/doc/libtiff4
+	dh_movefiles --sourcedir=debian/libtiff4 -plibtiff4-dev \
+                     usr/include usr/lib/*.a usr/lib/*.so \
+                     usr/share/doc/libtiff4 usr/share/man/man3
+	dh_movefiles --sourcedir=debian/libtiff4 -plibtiff-tools \
+                     usr/bin usr/share/man/man1
+	cd debian/libtiff4/usr && rm -rf bin include doc/libtiff4 man
+	find $(tmp) -type d -empty | xargs -r rmdir -p --ignore-fail-on-non-empty
+
+binary: binary-indep binary-arch
+
+binary-indep:
+# There are no architecture independent packages here.
+
+binary-arch: install
+	dh_testdir
+	dh_testroot
+	rm -f debian/libtiff4-dev/usr/share/doc/libtiff4-dev \
+              debian/libtiff-tools/usr/share/doc/libtiff-tools
+	dh_installdocs
+	dh_installchangelogs
+	rm -rf debian/libtiff4-dev/usr/share/doc/libtiff4-dev
+	ln -s libtiff4 debian/libtiff4-dev/usr/share/doc/libtiff4-dev
+	rm -rf debian/libtiff-tools/usr/share/doc/libtiff-tools
+	ln -s libtiff4 debian/libtiff-tools/usr/share/doc/libtiff-tools
+	DH_OPTIONS=-plibtiff-tools dh_undocumented tiffset.1
+ifeq "$(findstring nostrip,$(DEB_BUILD_OPTIONS))" ""
+	dh_strip
+endif
+	dh_compress -X.jpg
+	dh_fixperms
+	dh_installdeb
+	dh_shlibdeps
+	dh_gencontrol
+	dh_md5sums
+	dh_builddeb
+
+.PHONY: build clean binary-indep binary-arch binary install configure
