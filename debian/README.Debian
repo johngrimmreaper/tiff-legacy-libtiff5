@@ -1,0 +1,16 @@
+libtiff for Debian
++----------------+
+
+This version of libtiff, 3.6.1, is installed with a different shared
+library soname from the upstream version.  This is because an
+accidental change to the library's ABI was introduced between 3.5.7
+and 3.6.1.  There are no source-level incompatibilities between 3.5.7
+and 3.6.1, so any application that worked with 3.5.7 should work fine
+when recompiled with the libtiff4 packages.
+
+For all the background and details, please see bug 236247 in the bug
+tracking system:
+
+	<http://bugs.debian.org/236247>
+
+ -- Jay Berkenbilt <ejb@ql.org>, Fri Jul 23 18:02:28 2004

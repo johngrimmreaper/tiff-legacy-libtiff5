@@ -1,0 +1,38 @@
+Source: tiff
+Section: libs
+Priority: optional
+Maintainer: Jay Berkenbilt <ejb@ql.org>
+Uploaders: Josip Rodin <joy-packages@debian.org>
+Build-Depends: debhelper (>= 2), make (>= 3.77), libz-dev, libjpeg62-dev
+Standards-Version: 3.6.1
+
+Package: libtiff4
+Architecture: any
+Depends: ${shlibs:Depends}
+Description: Tag Image File Format library
+ libtiff is a library providing support for the Tag Image File Format
+ (TIFF), a widely used format for storing image data.  Included is the
+ shared library.
+
+Package: libtiff4-dev
+Section: libdevel
+Architecture: any
+Depends: libtiff4 (= ${Source-Version}), libc6-dev
+Conflicts: libtiff3g-dev, libtiff3-dev, libtiff-dev
+Provides: libtiff-dev
+Description: Tag Image File Format library, development files
+ libtiff is a library providing support for the Tag Image File Format
+ (TIFF), a widely used format for storing image data.  Included are the
+ development files, static library and the required headers.
+
+Package: libtiff-tools
+Section: graphics
+Architecture: any
+Depends: ${shlibs:Depends}
+Conflicts: libtiff3 (<< 3.4beta037-1), libtiff3-gif
+Replaces: libtiff3-gif
+Description: TIFF manipulation and conversion tools
+ libtiff is a library providing support for the Tag Image File Format
+ (TIFF), a widely used format for storing image data.  Included are
+ tools for converting TIFF images to and from other formats and tools
+ for doing simple manipulations of TIFF images.
