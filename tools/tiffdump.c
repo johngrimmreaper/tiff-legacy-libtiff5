@@ -316,6 +316,10 @@ ReadDirectory(int fd, unsigned ix, uint32 off)
 			continue;
 		}
 		space = dp->tdir_count * datawidth[dp->tdir_type];
+                if (space <= 0) {
+                    Error("Invalid count for tag %u", dp->tdir_tag);
+                    goto done;
+                }
 		if (space <= 4) {
 			switch (dp->tdir_type) {
 			case TIFF_FLOAT:
