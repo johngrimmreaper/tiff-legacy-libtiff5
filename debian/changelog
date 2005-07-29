@@ -1,3 +1,24 @@
+tiff (3.6.1-5ubuntu0.2) hoary-security; urgency=low
+
+  * SECURITY UPDATE: Fix Denial of Service vulnerability.
+  * libtiff/tif_strip.c, libtiff/tif_tile.c:
+    - Check for zero YCbCr subsampling values which cause a division by zero
+      crash.
+    - Applied upstream patch from 3.7.1.
+    - Ubuntu #12008.
+
+ -- Martin Pitt <martin.pitt@ubuntu.com>  Fri, 29 Jul 2005 09:00:59 +0000
+
+tiff (3.6.1-5ubuntu0.1) hoary-security; urgency=low
+
+  * SECURITY UPDATE: Fix buffer overflow.
+  * libtiff/tif_dirread.c: Backported upstream fix for 3.7.1 to properly check
+    the BitsPerSample tag.
+  * References:
+    CAN-2005-1544
+
+ -- Martin Pitt <martin.pitt@ubuntu.com>  Thu, 19 May 2005 07:57:52 +0000
+
 tiff (3.6.1-5) unstable; urgency=high
 
   * New maintainer (thanks Joy!)
