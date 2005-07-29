@@ -1,6 +1,50 @@
+tiff (3.6.1-1.1ubuntu1.4) warty-security; urgency=low
+
+  * SECURITY UPDATE: Fix Denial of Service vulnerability.
+  * libtiff/tif_strip.c, libtiff/tif_tile.c:
+    - Check for zero YCbCr subsampling values which cause a division by zero
+      crash.
+    - Applied upstream patch from 3.7.1.
+    - Ubuntu #12008.
+
+ -- Martin Pitt <martin.pitt@ubuntu.com>  Fri, 29 Jul 2005 09:08:07 +0000
+
+tiff (3.6.1-1.1ubuntu1.3) warty-security; urgency=low
+
+  * SECURITY UPDATE: Fix buffer overflow.
+  * libtiff/tif_dirread.c: Backported upstream fix for 3.7.1 to properly check
+    the BitsPerSample tag.
+  * References:
+    CAN-2005-1544
+
+ -- Martin Pitt <martin.pitt@ubuntu.com>  Wed, 18 May 2005 19:39:33 +0000
+
+tiff (3.6.1-1.1ubuntu1.2) warty-security; urgency=low
+
+  * SECURITY UPDATE: fix buffer overflow in tiffdump
+  * tools/tiffdump.c, ReadDirectory(): check for negative tag space values
+    before malloc()'ing them; stop reading and print error if negative
+  * References:
+    CAN-2004-1183
+
+ -- Martin Pitt <martin.pitt@canonical.com>  Thu,  6 Jan 2005 10:55:34 +0100
+
+tiff (3.6.1-1.1ubuntu1.1) warty-security; urgency=low
+
+  * SECURITY UPDATE: fix potential buffer overflow
+  * tif_dirread.c, tif_fax3.c: check that nmemb is not 0 in CheckMalloc() to
+    prevent buffer overflows on TIFF files with directory count of -1
+  * References:
+    CAN-2004-1308
+    http://www.idefense.com/application/poi/display?id=174
+  * Corrected CAN numbers in changelog entry of previous security upload
+    (3.6.1-1.1ubuntu1)
+
+ -- Martin Pitt <martin.pitt@canonical.com>  Wed, 22 Dec 2004 12:54:13 +0100
+
 tiff (3.6.1-1.1ubuntu1) warty; urgency=low
 
-  * SECURITY: Address CAN-2004-0803 and CAN-2004-0890.
+  * SECURITY: Address CAN-2004-0803, CAN-2004-0804, CAN-2004-0886.
     (Closes: #2344)
 
  -- Fabio M. Di Nitto <fabbione@fabbione.net>  Thu, 14 Oct 2004 07:57:59 +0200
