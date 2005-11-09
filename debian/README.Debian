@@ -1,16 +1,23 @@
 libtiff for Debian
 +----------------+
 
-This version of libtiff, 3.6.1, is installed with a different shared
-library soname from the upstream version.  This is because an
-accidental change to the library's ABI was introduced between 3.5.7
-and 3.6.1.  There are no source-level incompatibilities between 3.5.7
-and 3.6.1, so any application that worked with 3.5.7 should work fine
-when recompiled with the libtiff4 packages.
+This version of libtiff is installed with a different shared library
+soname from the upstream version.  This is because an accidental
+change to the library's ABI was introduced somewhere between 3.5.7 and
+3.6.1.  There are no source-level incompatibilities between 3.5.7 and
+the current version, so any application that worked with 3.5.7 should
+work fine when recompiled with the libtiff4 packages.
 
-For all the background and details, please see bug 236247 in the bug
-tracking system:
+libtiff version 3.7.1 introduced an experimental and somewhat volatile
+C++ interface.  To use it, you must link against -ltiffxx.  Please
+note that the API and ABI of the C++ library may be unstable for a
+while.
 
-	<http://bugs.debian.org/236247>
+Example tiff files are available:
 
- -- Jay Berkenbilt <ejb@ql.org>, Fri Jul 23 18:02:28 2004
+ ftp://ftp.remotesensing.org/pub/libtiff/pics-<version>.tar.gz
+
+These files may be useful for people testing software to make sure it
+can work with a wide variety of tiff files.
+
+ -- Jay Berkenbilt <qjb@debian.org>, Sat Jul  9 12:23:38 2005
