@@ -1,0 +1,132 @@
+--- html/man/gif2tiff.1.html.qdist	2005-03-06 06:03:07.000000000 -0500
++++ html/man/gif2tiff.1.html	2005-10-07 10:27:58.984735704 -0400
+@@ -54,7 +54,7 @@
+ <small>TIFF.</small> The <small>TIFF</small> image is
+ created as a palette image, with samples compressed with the
+ Lempel-Ziv &amp; Welch algorithm (<i>Compression</i>=5).
+-These characteristics can overriden, or explicitly specified
++These characteristics can overridden, or explicitly specified
+ with the options described below.</p>
+ </td>
+ </table>
+--- html/man/ppm2tiff.1.html.qdist	2005-03-06 06:03:12.000000000 -0500
++++ html/man/ppm2tiff.1.html	2005-10-07 10:27:58.963738896 -0400
+@@ -54,7 +54,7 @@
+ packed (<i>PlanarConfiguration</i>=1), compressed with the
+ Lempel-Ziv &amp; Welch algorithm (<i>Compression</i>=5), and
+ with each strip no more than 8 kilobytes. These
+-characteristics can be overriden, or explicitly specified
++characteristics can be overridden, or explicitly specified
+ with the options described below</p>
+ <!-- INDENTATION -->
+ <p>If the <small>PPM</small> file contains greyscale data,
+--- html/man/ras2tiff.1.html.qdist	2005-03-06 06:03:12.000000000 -0500
++++ html/man/ras2tiff.1.html	2005-10-07 10:27:58.934743304 -0400
+@@ -55,7 +55,7 @@
+ packed (<i>PlanarConfiguration</i>=1), compressed with the
+ Lempel-Ziv &amp; Welch algorithm (<i>Compression</i>=5), and
+ with each strip no more than 8 kilobytes. These
+-characteristics can overriden, or explicitly specified with
++characteristics can overridden, or explicitly specified with
+ the options described below.</p>
+ <!-- INDENTATION -->
+ <p>Any colormap information in the rasterfile is carried
+--- html/man/raw2tiff.1.html.qdist	2005-03-06 06:03:12.000000000 -0500
++++ html/man/raw2tiff.1.html	2005-10-07 10:28:26.944485176 -0400
+@@ -522,7 +522,7 @@
+ indicate the right line size. That is why you should be
+ cautious with the very large images, because guessing
+ process may take a while (depending on your system
+-perfomance). Of course, the utility can&rsquo;t guess the
++performance). Of course, the utility can&rsquo;t guess the
+ header size, number of bands and data type, so it should be
+ specified manually. If you don&rsquo;t know anything about
+ your image, just try with the several combinations of those
+--- html/man/sgi2tiff.1.html.qdist	2005-03-06 06:03:13.000000000 -0500
++++ html/man/sgi2tiff.1.html	2005-10-07 10:27:58.919745584 -0400
+@@ -55,7 +55,7 @@
+ packed (<i>PlanarConfiguration</i>=1), compressed with the
+ Lempel-Ziv &amp; Welch algorithm (<i>Compression</i>=5), and
+ with each strip no more than 8 kilobytes. These
+-characteristics can overriden, or explicitly specified with
++characteristics can overridden, or explicitly specified with
+ the options described below.</p>
+ </td>
+ </table>
+--- html/man/tiffsv.1.html.qdist	2005-03-06 06:03:19.000000000 -0500
++++ html/man/tiffsv.1.html	2005-10-07 10:27:58.896749080 -0400
+@@ -56,7 +56,7 @@
+ (<i>PlanarConfiguration</i>=1), compressed with the
+ Lempel-Ziv &amp; Welch algorithm (<i>Compression</i>=5), and
+ with each strip no more than 8 kilobytes. These
+-characteristics can be overriden, or explicitly specified
++characteristics can be overridden, or explicitly specified
+ with the options described below.</p>
+ </td>
+ </table>
+--- man/gif2tiff.1.qdist	1999-07-27 17:50:27.000000000 -0400
++++ man/gif2tiff.1	2005-10-07 10:27:58.874752424 -0400
+@@ -44,7 +44,7 @@
+ image is created as a palette image, with samples
+ compressed with the Lempel-Ziv & Welch algorithm (\c
+ .IR Compression =5).
+-These characteristics can overriden, or explicitly specified
++These characteristics can overridden, or explicitly specified
+ with the options described below.
+ .SH OPTIONS
+ .TP
+--- man/ppm2tiff.1.qdist	2003-05-05 06:41:17.000000000 -0400
++++ man/ppm2tiff.1	2005-10-07 10:27:58.832758808 -0400
+@@ -51,7 +51,7 @@
+ compressed with the Lempel-Ziv & Welch algorithm (\c
+ .IR Compression =5),
+ and with each strip no more than 8 kilobytes.
+-These characteristics can be overriden, or explicitly specified
++These characteristics can be overridden, or explicitly specified
+ with the options described below
+ .PP
+ If the
+--- man/ras2tiff.1.qdist	1999-07-27 17:50:28.000000000 -0400
++++ man/ras2tiff.1	2005-10-07 10:27:58.812761848 -0400
+@@ -46,7 +46,7 @@
+ compressed with the Lempel-Ziv & Welch algorithm (\c
+ .IR Compression =5),
+ and with each strip no more than 8 kilobytes.
+-These characteristics can overriden, or explicitly specified
++These characteristics can overridden, or explicitly specified
+ with the options described below.
+ .PP
+ Any colormap information in the rasterfile is carried over to the
+--- man/raw2tiff.1.qdist	2003-11-12 04:20:10.000000000 -0500
++++ man/raw2tiff.1	2005-10-07 10:28:26.231593552 -0400
+@@ -175,7 +175,7 @@
+ at the image center using several appropriate line sizes and the highest
+ absolute value of the coefficient will indicate the right line size. That is
+ why you should be cautious with the very large images, because guessing
+-process may take a while (depending on your system perfomance). Of course, the
++process may take a while (depending on your system performance). Of course, the
+ utility can't guess the header size, number of bands and data type, so it
+ should be specified manually. If you don't know anything about your image,
+ just try with the several combinations of those options.
+--- man/sgi2tiff.1.qdist	1999-07-27 17:50:28.000000000 -0400
++++ man/sgi2tiff.1	2005-10-07 10:27:58.760769752 -0400
+@@ -50,7 +50,7 @@
+ compressed with the Lempel-Ziv & Welch algorithm (\c
+ .IR Compression =5),
+ and with each strip no more than 8 kilobytes.
+-These characteristics can overriden, or explicitly specified
++These characteristics can overridden, or explicitly specified
+ with the options described below.
+ .SH OPTIONS
+ .TP
+--- man/tiffsv.1.qdist	1999-07-27 17:50:28.000000000 -0400
++++ man/tiffsv.1	2005-10-07 10:27:58.715776592 -0400
+@@ -46,7 +46,7 @@
+ compressed with the Lempel-Ziv & Welch algorithm (\c
+ .IR Compression =5),
+ and with each strip no more than 8 kilobytes.
+-These characteristics can be overriden, or explicitly specified
++These characteristics can be overridden, or explicitly specified
+ with the options described below.
+ .SH OPTIONS
+ .TP
