@@ -1,3 +1,28 @@
+tiff (3.6.1-5ubuntu0.3) hoary-security; urgency=low
+
+  * SECURITY UPDATE: DoS and arbitrary code execution with crafted TIFF files.
+  * Backported security relevant fixes from stable 3.8.1 release. See
+    http://bugzilla.remotesensing.org/show_bug.cgi?id=1102 for reproducer
+    images.
+  * libtiff/tif_dirread.c: Fix error reporting in TIFFFetchAnyArray()
+    (%d in format string without corresponding integer argument).
+    [CVE-2006-2024]
+  * libtiff/{tif_pixarlog.c, tif_fax3.c, tif_zip.c}: Properly
+    restore setfield/getfield methods in cleanup functions to avoid crash on
+    invalid files. [CVE-2006-2024]
+  * libtiff/{tif_predict.c, tif_predict.h}: Added new function
+    TIFFPredictorCleanup() to restore parent decode/encode/field methods.
+    [CVE-2006-2024]
+  * libtiff/tif_dirread.c: Check for integer overflow in TIFFFetchData().
+    [CVE-2006-2025]
+  * libtiff/tif_jpeg.c: Properly restore setfield/getfield methods in
+    cleanup functions to avoid double free(). [CVE-2006-2026]
+  * libtiff/tif_color.c: Check for out-of-bounds values in TIFFXYZToRGB().
+    [CVE-2006-2120]
+  * Added CVE to previous changelog.
+
+ -- Martin Pitt <martin.pitt@ubuntu.com>  Wed,  3 May 2006 11:24:44 +0000
+
 tiff (3.6.1-5ubuntu0.2) hoary-security; urgency=low
 
   * SECURITY UPDATE: Fix Denial of Service vulnerability.
@@ -6,6 +31,7 @@ tiff (3.6.1-5ubuntu0.2) hoary-security; urgency=low
       crash.
     - Applied upstream patch from 3.7.1.
     - Ubuntu #12008.
+    - CVE-2005-2452
 
  -- Martin Pitt <martin.pitt@ubuntu.com>  Fri, 29 Jul 2005 09:00:59 +0000
 
