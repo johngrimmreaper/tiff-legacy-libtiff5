@@ -1,3 +1,10 @@
+tiff (3.7.4-1ubuntu3) dapper; urgency=low
+
+  * debian/patches/fix_43286_crasher.patch:
+    - upstream change, fix a crasher (Ubuntu: #43286)
+
+ -- Sebastien Bacher <seb128@canonical.com>  Sun,  7 May 2006 13:21:05 +0200
+
 tiff (3.7.4-1ubuntu2) dapper; urgency=low
 
   * SECURITY UPDATE: DoS and arbitrary code execution with crafted TIFF files.
