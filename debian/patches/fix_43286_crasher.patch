@@ -4,8 +4,8 @@ RCS file: /cvs/maptools/cvsroot/libtiff/libtiff/tif_jpeg.c,v
 retrieving revision 1.43
 retrieving revision 1.44
 diff -u -r1.43 -r1.44
---- libtiff/tif_jpeg.c	7 Mar 2006 11:59:12 -0000	1.43
-+++ libtiff/tif_jpeg.c	15 Mar 2006 20:56:40 -0000	1.44
+--- a/libtiff/tif_jpeg.c	7 Mar 2006 11:59:12 -0000	1.43
++++ b/libtiff/tif_jpeg.c	15 Mar 2006 20:56:40 -0000	1.44
 @@ -1850,9 +1850,6 @@
  
  	assert(scheme == COMPRESSION_JPEG);
