@@ -1,3 +1,14 @@
+tiff (3.6.1-5ubuntu0.5) hoary-security; urgency=low
+
+  * SECURITY UPDATE: Arbitrary command execution with crafted long file names.
+  * tools/tiffsplit.c: Use snprintf instead of strcpy for copying the
+    user-specified file name into a statically sized buffer. [CVE-2006-2656]
+  * tools/tiff2pdf.c: Fix buffer overflow due to wrong printf for octal
+    signed char (it printed a signed integer, which overflew the buffer and
+    was wrong anyway).
+
+ -- Martin Pitt <martin.pitt@ubuntu.com>  Fri,  2 Jun 2006 16:24:59 +0000
+
 tiff (3.6.1-5ubuntu0.3) hoary-security; urgency=low
 
   * SECURITY UPDATE: DoS and arbitrary code execution with crafted TIFF files.
