@@ -1,3 +1,172 @@
+tiff (3.8.2-5) unstable; urgency=low
+
+  * Fix logic error that caused -q flag to be ignored when doing jpeg
+    compression with tiff2pdf.  (Closes: #373102)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Mon, 19 Jun 2006 18:55:38 -0400
+
+tiff (3.8.2-4) unstable; urgency=high
+
+  * SECURITY UPDATE: Arbitrary command execution with crafted TIF files.
+    Thanks to Martin Pitt.  (Closes: #371064)
+  * Add debian/patches/tiff2pdf-octal-printf.patch:
+    - tools/tiff2pdf.c: Fix buffer overflow due to wrong printf for octal
+      signed char (it printed a signed integer, which overflew the buffer and
+      was wrong anyway).
+    - CVE-2006-2193
+
+ -- Jay Berkenbilt <qjb@debian.org>  Wed,  7 Jun 2006 17:52:12 -0400
+
+tiff (3.8.2-3) unstable; urgency=high
+
+  * SECURITY UPDATE: Arbitrary command execution with crafted long file
+    names.  Thanks to Martin Pitt for forwarding this.
+    Add debian/patches/tiffsplit-fname-overflow.patch:
+    - tools/tiffsplit.c: Use snprintf instead of strcpy for copying the
+      user-specified file name into a statically sized buffer.
+    CVE-2006-2656.  (Closes: #369819)
+  * Update standards version to 3.7.2.  No changes required.
+  * Moved doc-base information to libtiff4 instead of libtiff4-dev.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Thu,  1 Jun 2006 21:24:21 -0400
+
+tiff (3.8.2-2) unstable; urgency=low
+
+  * Fix build dependencies to get OpenGL utility libraries after new Xorg
+    packaging.  (Closes: #365722)
+  * Updated standards version to 3.7.0; no changes required to package.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Tue,  2 May 2006 10:10:45 -0400
+
+tiff (3.8.2-1) unstable; urgency=low
+
+  * New upstream release
+
+ -- Jay Berkenbilt <qjb@debian.org>  Tue, 28 Mar 2006 21:42:33 -0500
+
+tiff (3.8.0-3) unstable; urgency=low
+
+  * Switched build dependency from xlibmesa-gl-dev to libgl1-mesa-dev
+    (incorporating Ubunutu patch)
+  * Incorporated patch from upstream to fix handling of RGBA tiffs in
+    tiff2pdf.  (Closes: #352849)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sun, 26 Feb 2006 13:21:17 -0500
+
+tiff (3.8.0-2) unstable; urgency=low
+
+  * Applied fixes from upstream to address a memory access violation
+    [CVE-2006-0405].  (Closes: #350715, #351223)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri,  3 Feb 2006 21:48:39 -0500
+
+tiff (3.8.0-1) unstable; urgency=low
+
+  * New upstream release.  (Closes: #349921)
+  * NOTE: The debian version of 3.8.0 includes a patch to correct a binary
+    incompatibility in the original 3.8.0 release.  This libtiff package
+    is binary compatible with 3.7.4 and will be binary compatible with the
+    upcoming 3.8.1 release.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 27 Jan 2006 21:38:58 -0500
+
+tiff (3.7.4-1) unstable; urgency=low
+
+  * New upstream release
+  * Fix typos in manual page (Closes: #327921, #327922, #327923, #327924)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri,  7 Oct 2005 10:25:49 -0400
+
+tiff (3.7.3-1) unstable; urgency=low
+
+  * New upstream release
+  * g++ 4.0 transition: libtiffxx0 is now libtiffxx0c2.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat,  9 Jul 2005 12:00:44 -0400
+
+tiff (3.7.2-3) unstable; urgency=high
+
+  * Fix for exploitable segmentation fault on files with bad BitsPerSample
+    values.  (Closes: #309739)
+    [libtiff/tif_dirread.c, CAN-2005-1544]
+    Thanks to Martin Pitt for the report.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Thu, 19 May 2005 05:41:28 -0400
+
+tiff (3.7.2-2) unstable; urgency=high
+
+  * Fix zero pagesize bug with tiff2ps -a2 and tiff2ps -a3.  Thanks to
+    Patrice Fournier for the patch.  (Closes: #303583)
+  * Note: uploading with urgency=high since this very small fix impacts
+    tools only (not the library), and we don't want to block tiff's many
+    reverse dependencies from transitioning to sarge.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sun, 10 Apr 2005 10:12:37 -0400
+
+tiff (3.7.2-1) unstable; urgency=low
+
+  * New upstream release
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 19 Mar 2005 14:51:06 -0500
+
+tiff (3.7.1-4) unstable; urgency=low
+
+  * Fix from upstream: include a better workaround for tiff files with
+    invalid strip byte counts.  (Closes: #183268)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Tue, 22 Feb 2005 19:20:14 -0500
+
+tiff (3.7.1-3) unstable; urgency=low
+
+  * Disable C++ new experimental interfaces for now; will reappear in a
+    future version in the separate libtiffxx0 package.
+
+ -- Jay Berkenbilt <ejb@ql.org>  Sat, 29 Jan 2005 13:32:37 -0500
+
+tiff (3.7.1+pre3.7.2-1) experimental; urgency=low
+
+  * New upstream release
+  * Separate experimental C++ interface into separate libtiffxx library.
+
+ -- Jay Berkenbilt <ejb@ql.org>  Sat, 29 Jan 2005 13:03:19 -0500
+
+tiff (3.7.1-2) unstable; urgency=low
+
+  * Make -dev package depend upon other -dev packages referenced in the
+    .la file created by libtool.  (Closes: #291136)
+  * tiff2ps: Allow one of -w and -h without the other.  (Closes: #244247)
+
+ -- Jay Berkenbilt <ejb@ql.org>  Wed, 19 Jan 2005 10:45:00 -0500
+
+tiff (3.7.1-1) unstable; urgency=low
+
+  * New upstream release
+  * Correct error in doc-base file (Closes: #285652)
+
+ -- Jay Berkenbilt <ejb@ql.org>  Wed,  5 Jan 2005 16:54:12 -0500
+
+tiff (3.7.0-2) experimental; urgency=low
+
+  * Replace hard-coded libc6-dev dependency with something friendlier to
+    porters (libc6-dev | libc-dev).  (Closes: #179727)
+  * Fixed upstream: proper netbsdelf*-gnu support in configure.  Actually
+    fixed in 3.7.0-1 but left out of changelog.  (Closes: #179728)
+  * Include opengl support; adds new libtiff-opengl package. (Closes: #219456)
+  * Fixed upstream: fax2ps now allows access to first page. (Closes: #244251)
+
+ -- Jay Berkenbilt <ejb@ql.org>  Sat, 11 Dec 2004 09:51:52 -0500
+
+tiff (3.7.0-1) experimental; urgency=low
+
+  * New upstream release (Closes: #276996)
+  * New maintainer (Thanks Joy!)
+  * Repackage using cdbs and simple-patchsys to fix some errors and
+    simplify patch management
+  * Fixed upstream: tiff2pdf ignores -z and -j (Closes: #280682)
+  * Fixed upstream: Memory leak in TIFFClientOpen (Closes: #256657)
+
+ -- Jay Berkenbilt <ejb@ql.org>  Fri, 26 Nov 2004 13:50:13 -0500
+
 tiff (3.6.1-5) unstable; urgency=high
 
   * New maintainer (thanks Joy!)
@@ -278,13 +447,9 @@ libtiff3 (3.4beta037-2) unstable; urgency=low
  -- Guy Maor <maor@ece.utexas.edu>  Fri, 26 Sep 1997 11:23:55 -0500
 
 libtiff3 (3.4beta037-1) unstable; urgency=low
-  
+
   * New upstream version, libc6 compile, policy 2.3.0.0 (5136, 7470, 7627, 8166
     8312, 9479, 9492, 9531, 11700, 11702).
   * Fix check for shared lib support (10805).
 
  -- Guy Maor <maor@ece.utexas.edu>  Tue, 23 Sep 1997 16:55:56 -0500
-
-Local variables:
-mode: debian-changelog
-End:
