@@ -99,6 +99,7 @@ TIFFReadDirectory(TIFF* tif)
 	toff_t nextdiroff;
 	char* cp;
 	int diroutoforderwarning = 0;
+	int compressionknown = 0;
 	toff_t* new_dirlist;
 
 	tif->tif_diroff = tif->tif_nextdiroff;
@@ -164,11 +165,17 @@ TIFFReadDirectory(TIFF* tif)
 	} else {
 		toff_t off = tif->tif_diroff;
 
-		if (off + sizeof (uint16) > tif->tif_size) {
-			TIFFError(module,
-			    "%.1000s: Can not read TIFF directory count",
-                            tif->tif_name);
-			return (0);
+		/*
+		 * Check for integer overflow when validating the dir_off, otherwise
+		 * a very high offset may cause an OOB read and crash the client.
+		 * -- taviso@google.com, 14 Jun 2006.
+		 */
+		if (off + sizeof (uint16) > tif->tif_size ||
+			off + sizeof (uint16) < off) {
+				TIFFError(module,
+				    "%.1000s: Can not read TIFF directory count",
+				    tif->tif_name);
+				return (0);
 		} else
 			_TIFFmemcpy(&dircount, tif->tif_base + off, sizeof (uint16));
 		off += sizeof (uint16);
@@ -283,12 +290,17 @@ TIFFReadDirectory(TIFF* tif)
                     TIFFWarning(module,
 			"%.1000s: unknown field with tag %d (0x%x) encountered",
                                 tif->tif_name, dp->tdir_tag,  dp->tdir_tag);
-
-                    TIFFMergeFieldInfo( tif,
-                                        _TIFFCreateAnonFieldInfo( tif,
-                                              dp->tdir_tag,
-					      (TIFFDataType) dp->tdir_type ),
-                                        1 );
+		/*
+		 * creating anonymous fields prior to knowing the compression
+		 * algorithm (ie, when the field info has been merged) could cause
+		 * crashes with pathological directories.
+		 * -- taviso@google.com 15 Jun 2006
+		 */
+			if (compressionknown)
+	                    TIFFMergeFieldInfo(tif, _TIFFCreateAnonFieldInfo(tif, dp->tdir_tag, 
+				(TIFFDataType) dp->tdir_type), 1 );
+			else goto ignore;
+		    
                     fix = 0;
                     while (fix < tif->tif_nfields &&
                            tif->tif_fieldinfo[fix]->field_tag < dp->tdir_tag)
@@ -343,6 +355,7 @@ TIFFReadDirectory(TIFF* tif)
 				    dp->tdir_type, dp->tdir_offset);
 				if (!TIFFSetField(tif, dp->tdir_tag, (int)v))
 					goto bad;
+				else compressionknown++;
 				break;
 			}
 			if (!TIFFFetchPerSampleShorts(tif, dp, &iv) ||
@@ -543,6 +556,7 @@ TIFFReadDirectory(TIFF* tif)
 	 * Attempt to deal with a missing StripByteCounts tag.
 	 */
 	if (!TIFFFieldSet(tif, FIELD_STRIPBYTECOUNTS)) {
+		const TIFFFieldInfo* fip = _TIFFFieldWithTag(tif, TIFFTAG_STRIPBYTECOUNTS);
 		/*
 		 * Some manufacturers violate the spec by not giving
 		 * the size of the strips.  In this case, assume there
@@ -559,7 +573,7 @@ TIFFReadDirectory(TIFF* tif)
 			"%.1000s: TIFF directory is missing required "
 			"\"%s\" field, calculating from imagelength",
 			tif->tif_name,
-		        _TIFFFieldWithTag(tif,TIFFTAG_STRIPBYTECOUNTS)->field_name);
+		        fip ? fip->field_name : "Unknown");
 		if (EstimateStripByteCounts(tif, dir, dircount) < 0)
 		    goto bad;
 /* 
@@ -573,6 +587,7 @@ TIFFReadDirectory(TIFF* tif)
       (td->td_compression == COMPRESSION_NONE && \
        td->td_stripbytecount[0] > TIFFGetFileSize(tif) - td->td_stripoffset[0]) )
 	} else if (td->td_nstrips == 1 && BYTECOUNTLOOKSBAD) {
+		const TIFFFieldInfo* fip = _TIFFFieldWithTag(tif, TIFFTAG_STRIPBYTECOUNTS);
 		/*
 		 * Plexus (and others) sometimes give a value
 		 * of zero for a tag when they don't know what
@@ -583,7 +598,7 @@ TIFFReadDirectory(TIFF* tif)
 		TIFFWarning(module,
 	"%.1000s: Bogus \"%s\" field, ignoring and calculating from imagelength",
                             tif->tif_name,
-		            _TIFFFieldWithTag(tif,TIFFTAG_STRIPBYTECOUNTS)->field_name);
+		            fip ? fip->field_name : "Unknown");
 		if(EstimateStripByteCounts(tif, dir, dircount) < 0)
 		    goto bad;
 	}
@@ -654,7 +669,13 @@ EstimateStripByteCounts(TIFF* tif, TIFFDirEntry* dir, uint16 dircount)
 
 	register TIFFDirEntry *dp;
 	register TIFFDirectory *td = &tif->tif_dir;
-	uint16 i;
+	
+	/* i is used to iterate over td->td_nstrips, so must be
+	 * at least the same width.
+	 * -- taviso@google.com 15 Jun 2006
+	 */
+
+	uint32 i;
 
 	if (td->td_stripbytecount)
 		_TIFFfree(td->td_stripbytecount);
@@ -731,10 +752,12 @@ MissingRequired(TIFF* tif, const char* tagname)
 static int
 CheckDirCount(TIFF* tif, TIFFDirEntry* dir, uint32 count)
 {
+	const TIFFFieldInfo* fip = _TIFFFieldWithTag(tif, dir->tdir_tag);
+
 	if (count != dir->tdir_count) {
 		TIFFWarning(tif->tif_name,
 	"incorrect count for field \"%s\" (%lu, expecting %lu); tag ignored",
-		    _TIFFFieldWithTag(tif, dir->tdir_tag)->field_name,
+		    fip ? fip->field_name : "Unknown",
 		    dir->tdir_count, count);
 		return (0);
 	}
@@ -748,6 +771,7 @@ static tsize_t
 TIFFFetchData(TIFF* tif, TIFFDirEntry* dir, char* cp)
 {
 	int w = TIFFDataWidth((TIFFDataType) dir->tdir_type);
+	const TIFFFieldInfo* fip = _TIFFFieldWithTag(tif, dir->tdir_tag);
 	tsize_t cc = dir->tdir_count * w;
 
 	/* Check for overflow. */
@@ -790,7 +814,7 @@ TIFFFetchData(TIFF* tif, TIFFDirEntry* dir, char* cp)
 	return (cc);
 bad:
 	TIFFError(tif->tif_name, "Error fetching data for field \"%s\"",
-	    _TIFFFieldWithTag(tif, dir->tdir_tag)->field_name);
+	    fip ? fip->field_name : "Unknown");
 	return ((tsize_t) 0);
 }
 
@@ -816,10 +840,12 @@ TIFFFetchString(TIFF* tif, TIFFDirEntry* dir, char* cp)
 static int
 cvtRational(TIFF* tif, TIFFDirEntry* dir, uint32 num, uint32 denom, float* rv)
 {
+	const TIFFFieldInfo* fip;
 	if (denom == 0) {
+		fip = _TIFFFieldWithTag(tif, dir->tdir_tag);
 		TIFFError(tif->tif_name,
 		    "%s: Rational with zero denominator (num = %lu)",
-		    _TIFFFieldWithTag(tif, dir->tdir_tag)->field_name, num);
+		    fip ? fip->field_name : "Unknown", num);
 		return (0);
 	} else {
 		if (dir->tdir_type == TIFF_RATIONAL)
@@ -936,6 +962,20 @@ TIFFFetchShortPair(TIFF* tif, TIFFDirEntry* dir)
 {
 	uint16 v[4];
 	int ok = 0;
+
+	/*
+	 * Prevent overflowing the v stack arrays below by performing a sanity
+	 * check on tdir_count, this should never be greater than two.
+	 * -- taviso@google.com 14 Jun 2006.
+	 */
+	if (dir->tdir_count > 2) {
+		const TIFFFieldInfo* fip = _TIFFFieldWithTag(tif, dir->tdir_tag);
+		TIFFWarning(tif->tif_name,
+				"unexpected count for field \"%s\", %lu, expected 2; ignored.",
+				fip ? fip->field_name : "Unknown",
+				dir->tdir_count);
+		return 0;
+	}
 
 	switch (dir->tdir_type) {
 	case TIFF_SHORT:
@@ -1102,14 +1142,15 @@ TIFFFetchAnyArray(TIFF* tif, TIFFDirEntry* dir, double* v)
 	case TIFF_DOUBLE:
 		return (TIFFFetchDoubleArray(tif, dir, (double*) v));
 	default:
+		{ const TIFFFieldInfo* fip = _TIFFFieldWithTag(tif, dir->tdir_tag);
 		/* TIFF_NOTYPE */
 		/* TIFF_ASCII */
 		/* TIFF_UNDEFINED */
 		TIFFError(tif->tif_name,
 		    "cannot read TIFF_ANY type %d for field \"%s\"",
 		    dir->tdir_type,
-		    _TIFFFieldWithTag(tif, dir->tdir_tag)->field_name);
-		return (0);
+		     fip ? fip->field_name : "Unknown");
+		return (0); }
 	}
 	return (1);
 }
@@ -1124,6 +1165,9 @@ TIFFFetchNormalTag(TIFF* tif, TIFFDirEntry* dp)
 	int ok = 0;
 	const TIFFFieldInfo* fip = _TIFFFieldWithTag(tif, dp->tdir_tag);
 
+	if (fip == NULL) {
+		return (0);
+	}
 	if (dp->tdir_count > 1) {		/* array of values */
 		char* cp = NULL;
 
@@ -1265,6 +1309,7 @@ TIFFFetchPerSampleShorts(TIFF* tif, TIFFDirEntry* dir, int* pl)
 {
 	int samples = tif->tif_dir.td_samplesperpixel;
 	int status = 0;
+	const TIFFFieldInfo* fip;
 
 	if (CheckDirCount(tif, dir, (uint32) samples)) {
 		uint16 buf[10];
@@ -1281,9 +1326,10 @@ TIFFFetchPerSampleShorts(TIFF* tif, TIFFDirEntry* dir, int* pl)
 
                         for (i = 1; i < check_count; i++)
 				if (v[i] != v[0]) {
+					fip = _TIFFFieldWithTag(tif, dir->tdir_tag);
 					TIFFError(tif->tif_name,
 		"Cannot handle different per-sample values for field \"%s\"",
-			   _TIFFFieldWithTag(tif, dir->tdir_tag)->field_name);
+			       fip ? fip->field_name : "Unknown");
 					goto bad;
 				}
 			*pl = v[0];
@@ -1306,6 +1352,7 @@ TIFFFetchPerSampleAnys(TIFF* tif, TIFFDirEntry* dir, double* pl)
 {
 	int samples = (int) tif->tif_dir.td_samplesperpixel;
 	int status = 0;
+	const TIFFFieldInfo* fip;
 
 	if (CheckDirCount(tif, dir, (uint32) samples)) {
 		double buf[10];
@@ -1322,9 +1369,10 @@ TIFFFetchPerSampleAnys(TIFF* tif, TIFFDirEntry* dir, double* pl)
 
                         for (i = 1; i < check_count; i++)
 				if (v[i] != v[0]) {
+					fip = _TIFFFieldWithTag(tif, dir->tdir_tag);
 					TIFFError(tif->tif_name,
-		"Cannot handle different per-sample values for field \"%s\"",
-			   _TIFFFieldWithTag(tif, dir->tdir_tag)->field_name);
+					    "Cannot handle different per-sample values for field \"%s\"",
+		    			    fip ? fip->field_name : "Unknown");
 					goto bad;
 				}
 			*pl = v[0];

@@ -40,6 +40,22 @@
 #define DATATYPE_UINT		2       /* !unsigned integer data */
 #define DATATYPE_IEEEFP		3       /* !IEEE floating point data */
 
+static char *
+CheckMalloc(TIFF* tif, size_t nmemb, size_t elem_size, const char* what)
+{
+	char	*cp = NULL;
+	tsize_t	bytes = nmemb * elem_size;
+
+	if (nmemb && elem_size && bytes / elem_size == nmemb)
+		cp = (char*) _TIFFmalloc(bytes);
+
+	if (cp == NULL)
+		TIFFError(tif->tif_name, "No space %s", what);
+	
+	return (cp);
+}
+
+
 static void
 setByteArray(void** vpp, void* vp, size_t nmemb, size_t elem_size)
 {
@@ -122,6 +138,7 @@ _TIFFVSetField(TIFF* tif, ttag_t tag, va_list ap)
 {
 	static const char module[] = "_TIFFVSetField";
 	
+	const TIFFFieldInfo* fip = _TIFFFindFieldInfo(tif, tag, TIFF_ANY);
 	TIFFDirectory* td = &tif->tif_dir;
 	int status = 1;
 	uint32 v32;
@@ -217,10 +234,12 @@ _TIFFVSetField(TIFF* tif, ttag_t tag, va_list ap)
 		break;
 	case TIFFTAG_ORIENTATION:
 		v = va_arg(ap, int);
+		const TIFFFieldInfo* fip;
 		if (v < ORIENTATION_TOPLEFT || ORIENTATION_LEFTBOT < v) {
+			fip = _TIFFFieldWithTag(tif, tag);
 			TIFFWarning(tif->tif_name,
 			    "Bad value %ld for \"%s\" tag ignored",
-			    v, _TIFFFieldWithTag(tif, tag)->field_name);
+			    v, fip ? fip->field_name : "Unknown");
 		} else
 			td->td_orientation = (uint16) v;
 		break;
@@ -498,12 +517,16 @@ _TIFFVSetField(TIFF* tif, ttag_t tag, va_list ap)
              * between compression schemes and codec-specific tags
              * are blindly copied.
              */
+	    /* 
+	     * better not dereference fip if it is NULL.
+	     * -- taviso@google.com 15 Jun 2006
+	     */
             if( fip == NULL || fip->field_bit != FIELD_CUSTOM )
             {
 		TIFFError(module,
 		    "%s: Invalid %stag \"%s\" (not supported by codec)",
 		    tif->tif_name, isPseudoTag(tag) ? "pseudo-" : "",
-		    _TIFFFieldWithTag(tif, tag)->field_name);
+		    fip ? fip->field_name : "Unknown");
 		status = 0;
 		break;
             }
@@ -560,7 +583,7 @@ _TIFFVSetField(TIFF* tif, ttag_t tag, va_list ap)
                 tv->count = 1;
             if( fip->field_passcount )
             {
-                tv->value = _TIFFmalloc(tv_size * tv->count);
+                tv->value = CheckMalloc(tif, tv_size, tv->count, "Tag Value");
 		if ( !tv->value ) {
 			va_end(ap);
 			return 0;
@@ -584,7 +607,7 @@ _TIFFVSetField(TIFF* tif, ttag_t tag, va_list ap)
                 /* not supporting "pass by value" types yet */
 		TIFFWarning(module, " ... pass by value not implemented.");
 
-                tv->value = _TIFFmalloc(tv_size * tv->count);
+                tv->value = CheckMalloc(tif, tv_size, tv->count, "Tag Value");
 		if ( !tv->value ) {
 			va_end(ap);
 			return 0;
@@ -595,7 +618,7 @@ _TIFFVSetField(TIFF* tif, ttag_t tag, va_list ap)
           }
 	}
 	if (status) {
-            TIFFSetFieldBit(tif, _TIFFFieldWithTag(tif, tag)->field_bit);
+            TIFFSetFieldBit(tif, fip->field_bit);
             tif->tif_flags |= TIFF_DIRTYDIRECT;
 	}
 
@@ -604,12 +627,12 @@ end:
 	return (status);
 badvalue:
 	TIFFError(module, "%.1000s: Bad value %d for \"%s\"",
-		  tif->tif_name, v, _TIFFFieldWithTag(tif, tag)->field_name);
+		  tif->tif_name, v, fip ? fip->field_name : "Unknown");
 	va_end(ap);
 	return (0);
 badvalue32:
 	TIFFError(module, "%.1000s: Bad value %ld for \"%s\"",
-		   tif->tif_name, v32, _TIFFFieldWithTag(tif, tag)->field_name);
+		   tif->tif_name, v32, fip ? fip->field_name : "Unknown");
 	va_end(ap);
 	return (0);
 badvaluedbl:
@@ -945,12 +968,16 @@ _TIFFVGetField(TIFF* tif, ttag_t tag, va_list ap)
              * If the client tries to get a tag that is not valid
              * for the image's codec then we'll arrive here.
              */
+	    /*
+	     * dont dereference fip if it's NULL.
+	     * -- taviso@google.com 15 Jun 2006
+	     */
             if( fip == NULL || fip->field_bit != FIELD_CUSTOM )
             {
                 TIFFError("_TIFFVGetField",
                           "%s: Invalid %stag \"%s\" (not supported by codec)",
                           tif->tif_name, isPseudoTag(tag) ? "pseudo-" : "",
-                          _TIFFFieldWithTag(tif, tag)->field_name);
+                          fip ? fip->field_name : "Unknown");
                 ret_val = 0;
                 break;
             }
