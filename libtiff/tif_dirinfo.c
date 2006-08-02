@@ -432,7 +432,8 @@ _TIFFFieldWithTag(TIFF* tif, ttag_t tag)
 	if (!fip) {
 		TIFFError("TIFFFieldWithTag",
 		    "Internal error, unknown tag 0x%x", (u_int) tag);
-		assert(fip != NULL);
+		/* assert(fip != NULL); */
+
 		/*NOTREACHED*/
 	}
 	return (fip);
