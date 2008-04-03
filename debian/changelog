@@ -1,3 +1,9 @@
+tiff (3.8.2-7ubuntu3) hardy; urgency=low
+
+  * Rebuild with recent g++ compiler version.
+
+ -- Matthias Klose <doko@ubuntu.com>  Thu, 03 Apr 2008 11:25:07 +0000
+
 tiff (3.8.2-7ubuntu2) gutsy; urgency=low
 
   * Fix package conflict.
