@@ -1,3 +1,31 @@
+tiff (3.8.2-10) unstable; urgency=low
+
+  * Fix segmentation fault on subsequent parts of a file with an invalid
+    directory tag.  (Closes: #475489)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Mon, 09 Jun 2008 11:02:53 -0400
+
+tiff (3.8.2-9) unstable; urgency=low
+
+  * Backported tiff2pdf from 4.0.0 beta 2.  This fixes many tiff2pdf bugs,
+    though unfortunately none of the ones opened in the debian bug
+    database!
+  * Added upstream homepage to debian control file.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 07 Jun 2008 22:52:27 -0400
+
+tiff (3.8.2-8) unstable; urgency=low
+
+  * Accepted tmpfile patch tiff2pdf to fix bug that has been fixed
+    upstream since upstream release appears stalled.  Thanks Jesse Long.
+    (Closes: #419773)
+  * Update standards version to 3.7.3; no changes required.
+  * ${Source-Version} -> ${binary:Version} in control
+  * Split documentation into separate libtiff-doc package.  (Closes:
+    #472189)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 22 Mar 2008 12:30:38 -0400
+
 tiff (3.8.2-7) unstable; urgency=high
 
   * Replace empty directories in /usr/share/doc with links during package
