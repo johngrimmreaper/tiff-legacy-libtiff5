@@ -13,7 +13,7 @@ include /usr/share/cdbs/1/rules/simple-patchsys.mk
 include /usr/share/cdbs/1/rules/debhelper.mk
 include /usr/share/cdbs/1/class/autotools.mk
 
-DEB_CONFIGURE_USER_FLAGS = --with-docdir="\$${prefix}/share/doc/libtiff4"
+DEB_CONFIGURE_USER_FLAGS = --with-docdir="\$${prefix}/share/doc/libtiff-doc"
 
 # As 0.4.21, cdbs creates but doesn't remove debian/compat.  It
 # creates it conditionally, so this doesn't have a trivial fix.
@@ -35,11 +35,4 @@ binary-post-install/%::
 	fi
 	if [ "$*" != "libtiff4" ]; then \
 	    sed -e s/PKG/$*/g < debian/all-preinst > debian/$*.preinst; \
-	fi
-
-# Point everyone's /usr/share/doc entry to libtiff4's
-binary-predeb/%::
-	if [ "$*" != "libtiff4" ]; then \
-	    $(RM) -r debian/$*/usr/share/doc/$*; \
-	    ln -s libtiff4 debian/$*/usr/share/doc/$*; \
 	fi
