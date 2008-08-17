@@ -3,8 +3,8 @@ Section: libs
 Priority: optional
 Maintainer: Jay Berkenbilt <qjb@debian.org>
 Uploaders: Josip Rodin <joy-packages@debian.org>
-Build-Depends: cdbs, debhelper (>= 4.1.0), zlib1g-dev, libjpeg62-dev, libxmu-dev, libglu1-mesa-dev, freeglut3-dev, libxi-dev
-Standards-Version: 3.7.3
+Build-Depends: cdbs, quilt, debhelper (>= 4.1.0), zlib1g-dev, libjpeg62-dev, libxmu-dev, libglu1-mesa-dev, freeglut3-dev, libxi-dev
+Standards-Version: 3.8.0
 Homepage: http://libtiff.maptools.org
 
 Package: libtiff4

@@ -1,5 +1,7 @@
---- man/fax2ps.1.qdist	2005-12-02 11:01:33.000000000 -0500
-+++ man/fax2ps.1	2008-03-22 12:54:20.659250962 -0400
+Index: tiff-3.8.2/man/fax2ps.1
+===================================================================
+--- tiff-3.8.2.orig/man/fax2ps.1	2008-08-17 13:03:49.038994710 -0400
++++ tiff-3.8.2/man/fax2ps.1	2008-08-17 13:03:52.510994390 -0400
 @@ -27,7 +27,7 @@
  .SH NAME
  fax2ps \- convert a
@@ -72,8 +74,10 @@
  .SH "SEE ALSO"
  .BR tiff2ps (1),
  .BR libtiff (3)
---- man/raw2tiff.1.qdist	2005-12-02 11:01:33.000000000 -0500
-+++ man/raw2tiff.1	2008-03-22 12:54:53.161608707 -0400
+Index: tiff-3.8.2/man/raw2tiff.1
+===================================================================
+--- tiff-3.8.2.orig/man/raw2tiff.1	2008-08-17 13:03:49.042994359 -0400
++++ tiff-3.8.2/man/raw2tiff.1	2008-08-17 13:03:52.519034963 -0400
 @@ -184,7 +184,7 @@
  in some cases. But for most ordinary images guessing method will work fine.
  .SH "SEE ALSO"
@@ -83,8 +87,10 @@
  .BR tiffcp (1),
  .BR tiffmedian (1),
  .BR libtiff (3)
---- man/tiff2pdf.1.qdist	2005-12-02 11:01:33.000000000 -0500
-+++ man/tiff2pdf.1	2008-03-22 13:03:41.700168805 -0400
+Index: tiff-3.8.2/man/tiff2pdf.1
+===================================================================
+--- tiff-3.8.2.orig/man/tiff2pdf.1	2008-08-17 13:03:49.046994376 -0400
++++ tiff-3.8.2/man/tiff2pdf.1	2008-08-17 13:03:52.522727821 -0400
 @@ -207,18 +207,14 @@
  The following example would generate the file output.pdf from input.tiff.
  .PP
@@ -117,8 +123,10 @@
  .RE
  .SH BUGS
  Please report bugs via the web interface at 
---- man/tiff2ps.1.qdist	2005-12-02 11:01:33.000000000 -0500
-+++ man/tiff2ps.1	2008-03-22 12:57:55.674878669 -0400
+Index: tiff-3.8.2/man/tiff2ps.1
+===================================================================
+--- tiff-3.8.2.orig/man/tiff2ps.1	2008-08-17 13:03:49.050994382 -0400
++++ tiff-3.8.2/man/tiff2ps.1	2008-08-17 13:03:52.522727821 -0400
 @@ -27,7 +27,7 @@
  .SH NAME
  tiff2ps \- convert a
@@ -259,8 +267,10 @@
  This conversion results in output that is six times
  bigger than the original image and which takes a long time
  to send to a printer over a serial line.
---- man/TIFFClose.3tiff.qdist	2005-12-02 11:01:33.000000000 -0500
-+++ man/TIFFClose.3tiff	2008-03-22 12:51:38.147484835 -0400
+Index: tiff-3.8.2/man/TIFFClose.3tiff
+===================================================================
+--- tiff-3.8.2.orig/man/TIFFClose.3tiff	2008-08-17 13:03:49.058994404 -0400
++++ tiff-3.8.2/man/TIFFClose.3tiff	2008-08-17 13:03:52.522727821 -0400
 @@ -40,7 +40,7 @@
  current directory (if modified); and all resources are reclaimed.
  .SH DIAGNOSTICS
@@ -270,8 +280,10 @@
  routine.
  Likewise, warning messages are directed to the
  .BR TIFFWarning (3TIFF)
---- man/tiffcmp.1.qdist	2005-12-02 11:01:33.000000000 -0500
-+++ man/tiffcmp.1	2008-03-22 12:58:15.176299413 -0400
+Index: tiff-3.8.2/man/tiffcmp.1
+===================================================================
+--- tiff-3.8.2.orig/man/tiffcmp.1	2008-08-17 13:03:49.062994301 -0400
++++ tiff-3.8.2/man/tiffcmp.1	2008-08-17 13:03:52.522727821 -0400
 @@ -77,7 +77,7 @@
  in some exotic cases. 
  .SH "SEE ALSO"
@@ -281,8 +293,10 @@
  .BR tiffcp (1),
  .BR tiffmedian (1),
  .BR libtiff (3TIFF)
---- man/tiffsplit.1.qdist	2005-12-02 11:01:33.000000000 -0500
-+++ man/tiffsplit.1	2008-03-22 13:01:44.691597840 -0400
+Index: tiff-3.8.2/man/tiffsplit.1
+===================================================================
+--- tiff-3.8.2.orig/man/tiffsplit.1	2008-08-17 13:03:49.070994233 -0400
++++ tiff-3.8.2/man/tiffsplit.1	2008-08-17 13:03:52.522727821 -0400
 @@ -50,7 +50,7 @@
  (e.g. 
  .IR xaaa.tif ,
