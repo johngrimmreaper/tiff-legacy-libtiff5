@@ -1,3 +1,20 @@
+tiff (3.8.2-11) unstable; urgency=high
+
+  * Apply security patches (CVE-2008-2327)
+  * Convert patch system to quilt
+  * Create README.source
+  * Set standards version to 3.8.0
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sun, 17 Aug 2008 13:16:37 -0400
+
+tiff (3.8.2-10+lenny1) testing-security; urgency=high
+
+  * Apply patches from Drew Yao of Apple Product Security to fix
+    CVE-2008-2327, a potential buffer underflow in the LZW decoder
+    (tif_lzw.c).
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sun, 17 Aug 2008 11:56:01 -0400
+
 tiff (3.8.2-10) unstable; urgency=low
 
   * Fix segmentation fault on subsequent parts of a file with an invalid
@@ -25,6 +42,14 @@ tiff (3.8.2-8) unstable; urgency=low
     #472189)
 
  -- Jay Berkenbilt <qjb@debian.org>  Sat, 22 Mar 2008 12:30:38 -0400
+
+tiff (3.8.2-7+etch1) stable-security; urgency=high
+
+  * Apply patches from Drew Yao of Apple Product Security to fix
+    CVE-2008-2327, a potential buffer underflow in the LZW decoder
+    (tif_lzw.c).
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sun, 17 Aug 2008 11:56:01 -0400
 
 tiff (3.8.2-7) unstable; urgency=high
 
