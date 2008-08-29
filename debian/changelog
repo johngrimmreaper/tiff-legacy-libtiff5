@@ -1,3 +1,10 @@
+tiff (3.7.4-1ubuntu3.3) dapper-security; urgency=low
+
+  * SECURITY UPDATE: arbitrary code execution via LZW overflow.
+  * Add debian/patches/CVE-2008-2327.patch: thanks to Jay Berkenbilt.
+
+ -- Kees Cook <kees@ubuntu.com>  Fri, 29 Aug 2008 11:59:21 -0700
+
 tiff (3.7.4-1ubuntu3.2) dapper-security; urgency=low
 
   * SECURITY UPDATE: Arbitrary code execution with crafted TIFF files, found
