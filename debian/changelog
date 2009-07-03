@@ -1,3 +1,13 @@
+tiff (3.7.4-1ubuntu3.4) dapper-security; urgency=low
+
+  * SECURITY UPDATE: denial of service via buffer underflow in the
+    LZWDecodeCompat function (LP: #380149)
+    - debian/patches/CVE-2009-2285.patch: abort if code is bigger than
+      CODE_CLEAR in libtiff/tif_lzw.c.
+    - CVE-2009-2285
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Fri, 03 Jul 2009 15:19:54 -0400
+
 tiff (3.7.4-1ubuntu3.3) dapper-security; urgency=low
 
   * SECURITY UPDATE: arbitrary code execution via LZW overflow.
