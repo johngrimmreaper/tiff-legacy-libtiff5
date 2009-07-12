@@ -1,3 +1,12 @@
+tiff (3.8.2-13) unstable; urgency=high
+
+  * Apply patches to fix CVE-2009-2347, which covers two integer overflow
+    conditions.
+  * LZW patch from last update addressed CVE-2009-2285.  Renamed the patch
+    to make this clearer.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sun, 12 Jul 2009 18:03:33 -0400
+
 tiff (3.8.2-12) unstable; urgency=low
 
   * Apply patch to fix crash in lzw decoder that can be caused by certain
