@@ -1,3 +1,13 @@
+tiff (3.8.2-11ubuntu0.9.04.3) jaunty-security; urgency=low
+
+  * SECURITY UPDATE: arbitrary code execution via integer overflows in
+    tiff2rgba and rgb2ycbcr
+    - debian/patches/CVE-2009-2347.patch: check for integer overflows in
+      tools/rgb2ycbcr.c and tools/tiff2rgba.c.
+    - CVE-2009-2347
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Mon, 13 Jul 2009 08:51:22 -0400
+
 tiff (3.8.2-11ubuntu0.9.04.1) jaunty-security; urgency=low
 
   * SECURITY UPDATE: denial of service via buffer underflow in the

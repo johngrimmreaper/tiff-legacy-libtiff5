@@ -7,3 +7,4 @@ man-errors.patch
 tiffsplit-fname-overflow.patch
 CVE-2006-3459-3465.patch
 CVE-2009-2285.patch
+CVE-2009-2347.patch
