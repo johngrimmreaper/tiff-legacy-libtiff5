@@ -1,3 +1,13 @@
+tiff (3.7.4-1ubuntu3.6) dapper-security; urgency=low
+
+  * SECURITY UPDATE: arbitrary code execution via integer overflows in
+    tiff2rgba and rgb2ycbcr
+    - debian/patches/CVE-2009-2347.patch: check for integer overflows in
+      tools/rgb2ycbcr.c and tools/tiff2rgba.c.
+    - CVE-2009-2347
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Mon, 13 Jul 2009 09:31:11 -0400
+
 tiff (3.7.4-1ubuntu3.4) dapper-security; urgency=low
 
   * SECURITY UPDATE: denial of service via buffer underflow in the
