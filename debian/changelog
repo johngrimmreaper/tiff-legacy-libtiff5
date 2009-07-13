@@ -1,3 +1,15 @@
+tiff (3.8.2-11.2) stable-security; urgency=high
+
+  * Revised patch for CVE-2009-2347, new patch for CVE-2009-2285
+
+ -- Moritz Muehlenhoff <jmm@debian.org>  Mon, 13 Jul 2009 17:12:10 +0000
+
+tiff (3.8.2-11.1) stable-security; urgency=high
+
+  * CVE-2009-2347
+
+ -- Moritz Muehlenhoff <jmm@debian.org>  Sun, 12 Jul 2009 15:58:58 +0000
+
 tiff (3.8.2-11) unstable; urgency=high
 
   * Apply security patches (CVE-2008-2327)
