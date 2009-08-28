@@ -16,6 +16,9 @@ incompatibility, but it was fixed within a few days of 3.8.0's
 release, and the binary incompatible never appeared in any debian
 version of the tiff packages.
 
+libtiff version 3.9.0 is binary compatible with all versions going
+back to 3.6.1, even though this was not true of 3.9.0beta.
+
 Example tiff files are available:
 
  ftp://ftp.remotesensing.org/pub/libtiff/pics-<version>.tar.gz
@@ -23,4 +26,4 @@ Example tiff files are available:
 These files may be useful for people testing software to make sure it
 can work with a wide variety of tiff files.
 
- -- Jay Berkenbilt <qjb@debian.org>, Tue, 28 Mar 2006 21:39:25 -0500
+ -- Jay Berkenbilt <qjb@debian.org>, Fri, 21 Aug 2009 11:38:52 -0400

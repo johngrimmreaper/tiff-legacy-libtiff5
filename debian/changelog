@@ -1,3 +1,33 @@
+tiff (3.9.1-1) unstable; urgency=low
+
+  * New upstream release
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 28 Aug 2009 15:44:23 -0400
+
+tiff (3.9.0-2) unstable; urgency=low
+
+  * Fix critical bug that could cause corrupt files to be written in some
+    cases.  (Closes: #543079)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 28 Aug 2009 13:38:03 -0400
+
+tiff (3.9.0-1) unstable; urgency=low
+
+  * New upstream release.  All previous security patches have been
+    integrated.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 21 Aug 2009 11:40:49 -0400
+
+tiff (3.9.0beta+deb1-1) experimental; urgency=low
+
+  * New upstream release (binary compatible with 3.8.2) -- release based
+    on 3.9 branch from upstream CVS; see README.Debian for details.
+    (Closes: #537118)
+  * Updated standards to 3.8.3; no changes required.
+  * Stopped using tarball in tarball packaging.  (Closes: #538565)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Wed, 19 Aug 2009 20:33:10 -0400
+
 tiff (3.8.2-13) unstable; urgency=high
 
   * Apply patches to fix CVE-2009-2347, which covers two integer overflow
