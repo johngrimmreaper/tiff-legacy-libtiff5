@@ -1,3 +1,41 @@
+tiff (4.0.0~beta4-1) experimental; urgency=low
+
+  * New upstream release.  All debian patches incorporated among many
+    other fixes and enhancements.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 28 Aug 2009 11:30:09 -0400
+
+tiff (4.0.0~beta3-2) experimental; urgency=low
+
+  * Fixed previously incorrect patch to lzw problem.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Mon, 24 Aug 2009 14:45:10 -0400
+
+tiff (4.0.0~beta3-1) experimental; urgency=low
+
+  * New upstream release.  This version is not binary compatible with the
+    3.x series, nor is it entirely source compatible, but most
+    applications should port easily.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 21 Aug 2009 13:39:37 -0400
+
+tiff (3.9.0-1) unstable; urgency=low
+
+  * New upstream release.  All previous security patches have been
+    integrated.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 21 Aug 2009 11:40:49 -0400
+
+tiff (3.9.0beta+deb1-1) experimental; urgency=low
+
+  * New upstream release (binary compatible with 3.8.2) -- release based
+    on 3.9 branch from upstream CVS; see README.Debian for details.
+    (Closes: #537118)
+  * Updated standards to 3.8.3; no changes required.
+  * Stopped using tarball in tarball packaging.  (Closes: #538565)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Wed, 19 Aug 2009 20:33:10 -0400
+
 tiff (3.8.2-13) unstable; urgency=high
 
   * Apply patches to fix CVE-2009-2347, which covers two integer overflow

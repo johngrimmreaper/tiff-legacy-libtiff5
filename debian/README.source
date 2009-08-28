@@ -16,22 +16,19 @@ Changes in the tag name to type mapping also result in binary
 incompatibility because of the field setting and getting functions
 using variable arguments.
 
- -- Jay Berkenbilt <qjb@debian.org>, Tue Mar 28 21:37:40 2006
+The tiff packages get a fair number of security-related bug reports.
+In the interest of keeping the quality of the tiff software as high as
+possible, it's good for the debian and Red Hat maintainers to be in
+touch.  As of this writing, the Red Hat maintaner, Tom Lane, agrees.
+The latest Red Hat package can be found here:
 
+http://download.fedora.redhat.com/pub/fedora/linux/development/source/SRPMS/
 
-EXTRACTING SOURCES
-==================
+You can also see their CVS:
 
-This package uses tarball-in-tarball packaging.  This will be changed
-after the next upstream release.  In the mean time, to extract the
-sources to an unpatched tree, run
+http://cvs.fedoraproject.org/viewvc/rpms/libtiff/
 
-./debian/rules pre-build
-
-Follow the boiler-plate instructions below for working with patches
-with one exception: before running any quilt commands, you must cd to
-build-tree/tiff-3.8.2.  The QUILT_PATCHES variable must be set
-relative to the actual root of the source package as indicated.
+ -- Jay Berkenbilt <qjb@debian.org>, Sun, 23 Aug 2009 12:25:08 -0400
 
 
 BOILER-PLATE TEXT
