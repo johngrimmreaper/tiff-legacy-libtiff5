@@ -1,4 +1,4 @@
-/* $Id: tiffiop.h,v 1.73 2008/04/14 09:05:26 dron Exp $ */
+/* $Id: tiffiop.h,v 1.73 2008-04-14 09:05:26 dron Exp $ */
 
 /*
  * Copyright (c) 1988-1997 Sam Leffler
