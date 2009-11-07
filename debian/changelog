@@ -1,3 +1,9 @@
+tiff (3.9.2-1) unstable; urgency=low
+
+  * New upstream release
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 06 Nov 2009 22:52:06 -0500
+
 tiff (3.9.1-1) unstable; urgency=low
 
   * New upstream release
