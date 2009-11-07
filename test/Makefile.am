@@ -43,10 +43,7 @@ TESTS = $(check_PROGRAMS) $(TESTSCRIPTS)
 
 # Tests which are expected to fail
 XFAIL_TESTS = \
-	tiffcrop-doubleflip-minisblack-2c-8b-alpha.sh \
-	tiffcrop-extract-minisblack-2c-8b-alpha.sh \
-	tiffcrop-extractz14-minisblack-2c-8b-alpha.sh \
-	tiffcrop-R90-minisblack-2c-8b-alpha.sh
+	tiffcrop-extractz14-logluv-3c-16b.sh
 
 # Extra files which should be cleaned by 'make clean'
 CLEANFILES = test_packbits.tif o-*
@@ -56,6 +53,12 @@ check_PROGRAMS = ascii_tag long_tag short_tag strip_rw rewrite
 
 # Test scripts to execute
 TESTSCRIPTS = \
+	bmp2tiff_palette.sh \
+	bmp2tiff_rgb.sh \
+	gif2tiff.sh \
+	ppm2tiff_pbm.sh \
+	ppm2tiff_pgm.sh \
+	ppm2tiff_ppm.sh \
 	tiffcp-g3.sh \
 	tiffcp-g3-1d.sh \
 	tiffcp-g3-1d-fill.sh \
@@ -139,11 +142,26 @@ TIFFIMAGES = \
 	images/rgb-3c-16b.tiff \
 	images/rgb-3c-8b.tiff
 
+BMPIMAGES = \
+	images/palette-1c-8b.bmp \
+	images/rgb-3c-8b.bmp
+
+GIFIMAGES = \
+	images/palette-1c-8b.gif
+
+PNMIMAGES = \
+	images/minisblack-1c-8b.pgm \
+	images/miniswhite-1c-1b.pbm \
+	images/rgb-3c-8b.ppm
+
 # This list should include all of the files in the 'images'
 # subdirectory which are intended to be distributed.  This may include
 # files which are not currently used by the tests.
 IMAGES_EXTRA_DIST = \
 	images/README.txt \
+	$(BMPIMAGES) \
+	$(GIFIMAGES) \
+	$(PNMIMAGES) \
 	$(TIFFIMAGES)
 
 noinst_HEADERS = tifftest.h
@@ -234,7 +252,7 @@ generate-tiffcrop-extract-tests:
 	  echo ". \$${srcdir:-.}/common.sh" ; \
 	  echo "infile=\"\$$srcdir/$$file\"" ; \
 	  echo "outfile=\"o-tiffcrop-extract-$$base.tiff\"" ; \
-	  echo "f_test_convert \"\$$TIFFCROP -U px -E top -X 100 -Y 100\" \$$infile \$$outfile" ; \
+	  echo "f_test_convert \"\$$TIFFCROP -U px -E top -X 60 -Y 60\" \$$infile \$$outfile" ; \
 	  echo "f_tiffinfo_validate \$$outfile" ; \
 	) > $$testscript ; \
 	chmod +x $$testscript ; \

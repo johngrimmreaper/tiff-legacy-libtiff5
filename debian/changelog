@@ -1,3 +1,9 @@
+tiff (4.0.0~beta5-1) experimental; urgency=low
+
+  * New upstream release
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 06 Nov 2009 22:58:07 -0500
+
 tiff (4.0.0~beta4-1) experimental; urgency=low
 
   * New upstream release.  All debian patches incorporated among many
@@ -18,6 +24,25 @@ tiff (4.0.0~beta3-1) experimental; urgency=low
     applications should port easily.
 
  -- Jay Berkenbilt <qjb@debian.org>  Fri, 21 Aug 2009 13:39:37 -0400
+
+tiff (3.9.2-1) unstable; urgency=low
+
+  * New upstream release
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 06 Nov 2009 22:52:06 -0500
+
+tiff (3.9.1-1) unstable; urgency=low
+
+  * New upstream release
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 28 Aug 2009 15:44:23 -0400
+
+tiff (3.9.0-2) unstable; urgency=low
+
+  * Fix critical bug that could cause corrupt files to be written in some
+    cases.  (Closes: #543079)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 28 Aug 2009 13:38:03 -0400
 
 tiff (3.9.0-1) unstable; urgency=low
 
