@@ -1,7 +1,7 @@
-Index: tiff-3.9.1/man/raw2tiff.1
+Index: tiff-3.9.2/man/raw2tiff.1
 ===================================================================
---- tiff-3.9.1.orig/man/raw2tiff.1	2006-04-20 08:17:19.000000000 -0400
-+++ tiff-3.9.1/man/raw2tiff.1	2009-08-28 15:45:17.246273372 -0400
+--- tiff-3.9.2.orig/man/raw2tiff.1	2009-11-06 22:53:54.058618733 -0500
++++ tiff-3.9.2/man/raw2tiff.1	2009-11-06 22:54:37.062119256 -0500
 @@ -187,7 +187,7 @@
  in some cases. But for most ordinary images guessing method will work fine.
  .SH "SEE ALSO"
@@ -11,10 +11,10 @@ Index: tiff-3.9.1/man/raw2tiff.1
  .BR tiffcp (1),
  .BR tiffmedian (1),
  .BR libtiff (3)
-Index: tiff-3.9.1/man/TIFFClose.3tiff
+Index: tiff-3.9.2/man/TIFFClose.3tiff
 ===================================================================
---- tiff-3.9.1.orig/man/TIFFClose.3tiff	2005-11-02 06:07:18.000000000 -0500
-+++ tiff-3.9.1/man/TIFFClose.3tiff	2009-08-28 15:45:17.246273372 -0400
+--- tiff-3.9.2.orig/man/TIFFClose.3tiff	2009-11-06 22:53:54.070619076 -0500
++++ tiff-3.9.2/man/TIFFClose.3tiff	2009-11-06 22:54:37.062119256 -0500
 @@ -40,7 +40,7 @@
  current directory (if modified); and all resources are reclaimed.
  .SH DIAGNOSTICS
@@ -24,10 +24,10 @@ Index: tiff-3.9.1/man/TIFFClose.3tiff
  routine.
  Likewise, warning messages are directed to the
  .BR TIFFWarning (3TIFF)
-Index: tiff-3.9.1/man/tiffcmp.1
+Index: tiff-3.9.2/man/tiffcmp.1
 ===================================================================
---- tiff-3.9.1.orig/man/tiffcmp.1	2006-04-20 08:17:19.000000000 -0400
-+++ tiff-3.9.1/man/tiffcmp.1	2009-08-28 15:45:17.246273372 -0400
+--- tiff-3.9.2.orig/man/tiffcmp.1	2009-11-06 22:53:54.078618820 -0500
++++ tiff-3.9.2/man/tiffcmp.1	2009-11-06 22:54:37.066118897 -0500
 @@ -78,7 +78,7 @@
  in some exotic cases. 
  .SH "SEE ALSO"
@@ -37,10 +37,10 @@ Index: tiff-3.9.1/man/tiffcmp.1
  .BR tiffcp (1),
  .BR tiffmedian (1),
  .BR libtiff (3TIFF)
-Index: tiff-3.9.1/man/tiffsplit.1
+Index: tiff-3.9.2/man/tiffsplit.1
 ===================================================================
---- tiff-3.9.1.orig/man/tiffsplit.1	2005-11-02 06:07:19.000000000 -0500
-+++ tiff-3.9.1/man/tiffsplit.1	2009-08-28 15:45:17.254272763 -0400
+--- tiff-3.9.2.orig/man/tiffsplit.1	2009-11-06 22:53:54.090618862 -0500
++++ tiff-3.9.2/man/tiffsplit.1	2009-11-06 22:54:37.070118376 -0500
 @@ -50,7 +50,7 @@
  (e.g. 
  .IR xaaa.tif ,
