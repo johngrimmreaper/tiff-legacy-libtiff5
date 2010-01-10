@@ -1,2 +1,4 @@
+ycbcr-read-scanline.patch
 soname.patch
 man-errors.patch
+man-spelling.patch
