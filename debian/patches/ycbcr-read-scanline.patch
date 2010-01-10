@@ -1,0 +1,96 @@
+Description: fix TIFFReadScanline with ycbcr JPEG images
+ Patch from upstream CVS from Relase-v3-9-2 to 2010-01-10
+Origin: upstream
+Bug: http://bugzilla.maptools.org/show_bug.cgi?id=1936
+Bug-Debian: http://bugs.debian.org/510792
+Forwarded: not-needed
+
+Index: tiff-3.9.2/ChangeLog
+===================================================================
+--- tiff-3.9.2.orig/ChangeLog	2009-11-04 12:12:17.000000000 -0500
++++ tiff-3.9.2/ChangeLog	2010-01-10 09:40:52.752917618 -0500
+@@ -1,3 +1,16 @@
++2010-01-06  Frank Warmerdam  <warmerdam@pobox.com>
++
++	* libtiff/tif_dir.c: Ensure tile and scanline sizes are reset
++	when moving to new directories. 
++	http://bugzilla.maptools.org/show_bug.cgi?id=1936
++
++2009-12-03  Frank Warmerdam  <warmerdam@pobox.com>
++
++	* libtiff/tif_jpeg.c: Fix a couple of issues that trigger failures in
++	some cases when using TIFFReadScanline() with JPEG compressed 
++	subsampled ycbcr images.
++	http://bugzilla.maptools.org/show_bug.cgi?id=1936
++
+ 2009-11-04  Bob Friesenhahn  <bfriesen@simple.dallas.tx.us>
+ 
+ 	* libtiff 3.9.2 released.
+Index: tiff-3.9.2/libtiff/tif_dir.c
+===================================================================
+--- tiff-3.9.2.orig/libtiff/tif_dir.c	2008-12-31 19:10:43.000000000 -0500
++++ tiff-3.9.2/libtiff/tif_dir.c	2010-01-10 09:40:52.752917618 -0500
+@@ -1,4 +1,4 @@
+-/* $Id: tif_dir.c,v 1.75.2.2 2009-01-01 00:10:43 bfriesen Exp $ */
++/* $Id: tif_dir.c,v 1.75.2.3 2010-01-07 04:05:39 fwarmerdam Exp $ */
+ 
+ /*
+  * Copyright (c) 1988-1997 Sam Leffler
+@@ -1099,6 +1099,11 @@
+ 	 * Should we also be clearing stuff like INSUBIFD?
+ 	 */
+ 	tif->tif_flags &= ~TIFF_ISTILED;
++        /*
++         * Clear other directory-specific fields.
++         */
++        tif->tif_tilesize = -1;
++        tif->tif_scanlinesize = -1;
+ 
+ 	return (1);
+ }
+Index: tiff-3.9.2/libtiff/tif_jpeg.c
+===================================================================
+--- tiff-3.9.2.orig/libtiff/tif_jpeg.c	2009-08-30 12:21:46.000000000 -0400
++++ tiff-3.9.2/libtiff/tif_jpeg.c	2010-01-10 09:40:52.980917084 -0500
+@@ -1,4 +1,4 @@
+-/* $Id: tif_jpeg.c,v 1.50.2.4 2009-08-30 16:21:46 bfriesen Exp $ */
++/* $Id: tif_jpeg.c,v 1.50.2.5 2009-12-04 01:04:00 fwarmerdam Exp $ */
+ 
+ /*
+  * Copyright (c) 1994-1997 Sam Leffler
+@@ -1613,7 +1613,11 @@
+ 	 * Must recalculate cached tile size in case sampling state changed.
+ 	 * Should we really be doing this now if image size isn't set? 
+ 	 */
+-	tif->tif_tilesize = isTiled(tif) ? TIFFTileSize(tif) : (tsize_t) -1;
++        if( tif->tif_tilesize > 0 )
++            tif->tif_tilesize = isTiled(tif) ? TIFFTileSize(tif) : (tsize_t) -1;
++
++        if(tif->tif_scanlinesize > 0 )
++            tif->tif_scanlinesize = TIFFScanlineSize(tif); 
+ }
+ 
+ static int
+@@ -1741,13 +1745,21 @@
+ 			return;
+     }
+     else
+-	{
++    {
+         if( !TIFFFillStrip( tif, 0 ) )
+             return;
+     }
+ 
+     TIFFSetField( tif, TIFFTAG_YCBCRSUBSAMPLING, 
+                   (uint16) sp->h_sampling, (uint16) sp->v_sampling );
++
++    /*
++    ** We want to clear the loaded strip so the application has time
++    ** to set JPEGCOLORMODE or other behavior modifiers.  This essentially
++    ** undoes the JPEGPreDecode triggers by TIFFFileStrip().  (#1936)
++    */
++    tif->tif_curstrip = -1;
++
+ #endif /* CHECK_JPEG_YCBCR_SUBSAMPLING */
+ }
+ 
