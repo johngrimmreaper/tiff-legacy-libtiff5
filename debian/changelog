@@ -1,3 +1,11 @@
+tiff (3.9.2-3) unstable; urgency=low
+
+  * Depend on libjpeg-dev instead of libjpeg62-dev.  (Closes: #569242)
+  * Change source format to '3.0 (quilt)'
+  * Update standards version to 3.8.4.  No changes required.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Wed, 10 Feb 2010 19:20:20 -0500
+
 tiff (3.9.2-2) unstable; urgency=low
 
   * Include patch from upstream to fix problems with TIFFReadScanline()
