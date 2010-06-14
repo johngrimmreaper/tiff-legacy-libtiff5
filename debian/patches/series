@@ -2,3 +2,7 @@ ycbcr-read-scanline.patch
 soname.patch
 man-errors.patch
 man-spelling.patch
+CVE-2010-2065.patch
+CVE-2010-2067.patch
+CVE-2010-1411.patch
+fix-64bit-flip.patch

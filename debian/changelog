@@ -1,3 +1,14 @@
+tiff (3.9.2-3ubuntu1) maverick; urgency=low
+
+  * SECURITY UPDATE: arbitrary code execution via multiple integer
+    overflows.  Backported upstream fixes:
+    - debian/patches/CVE-2010-1411.patch
+    - debian/patches/CVE-2010-2065.patch
+    - debian/patches/CVE-2010-2067.patch
+    - debian/patches/fix-64bit-flip.patch
+
+ -- Kees Cook <kees@ubuntu.com>  Mon, 14 Jun 2010 13:19:59 -0700
+
 tiff (3.9.2-3) unstable; urgency=low
 
   * Depend on libjpeg-dev instead of libjpeg62-dev.  (Closes: #569242)
