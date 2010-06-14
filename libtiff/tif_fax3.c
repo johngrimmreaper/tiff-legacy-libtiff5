@@ -493,7 +493,16 @@ Fax3SetupState(TIFF* tif)
 	    td->td_compression == COMPRESSION_CCITTFAX4
 	);
 
-	nruns = needsRefLine ? 2*TIFFroundup(rowpixels,32) : rowpixels;
+	if (needsRefLine) {
+		/* integer overflow check */
+		if ((uint32)rowpixels > 0xffffffff - 32 || TIFFroundup(rowpixels,32) > 0xffffffff / 2)
+			return (0);
+		nruns = 2*TIFFroundup(rowpixels,32);
+	} else
+		nruns = rowpixels;
+	/* integer overflow check */
+	if (nruns > (0xffffffff - 3) / 2)
+		return (0);
 	nruns += 3;
 	dsp->runs = (uint32*) _TIFFCheckMalloc(tif, 2*nruns, sizeof (uint32),
 					  "for Group 3/4 run arrays");
