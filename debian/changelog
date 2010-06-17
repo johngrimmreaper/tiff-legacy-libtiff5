@@ -1,3 +1,12 @@
+tiff (3.8.2-13ubuntu0.3) karmic-security; urgency=low
+
+  * SECURITY UPDATE: arbitrary code execution and crashes via multiple
+    integer overflows.  Backported upstream fixes:
+    - debian/patches/CVE-2010-1411.patch
+    - debian/patches/fix-unknown-tags.patch
+
+ -- Kees Cook <kees@ubuntu.com>  Thu, 17 Jun 2010 11:01:21 -0700
+
 tiff (3.8.2-13) unstable; urgency=high
 
   * Apply patches to fix CVE-2009-2347, which covers two integer overflow
