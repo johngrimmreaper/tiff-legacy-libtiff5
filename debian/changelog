@@ -1,3 +1,16 @@
+tiff (3.9.2-2ubuntu0.3) lucid-security; urgency=low
+
+  * SECURITY UPDATE: arbitrary code execution and crashes via multiple
+    integer overflows.  Backported upstream fixes:
+    - debian/patches/CVE-2010-1411.patch
+    - debian/patches/CVE-2010-2065.patch
+    - debian/patches/CVE-2010-2067.patch
+    - debian/patches/fix-64bit-flip.patch
+    - debian/patches/fix-ycbcr-oob-read.patch
+    - debian/patches/fix-unknown-tags.patch
+
+ -- Kees Cook <kees@ubuntu.com>  Thu, 17 Jun 2010 10:55:00 -0700
+
 tiff (3.9.2-2) unstable; urgency=low
 
   * Include patch from upstream to fix problems with TIFFReadScanline()
