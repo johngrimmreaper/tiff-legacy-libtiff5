@@ -1,0 +1,178 @@
+diff -Nur -x '*.orig' -x '*~' tiff-3.7.4/build-tree/tiff-3.7.4/libtiff/tif_dirinfo.c tiff-3.7.4.new/build-tree/tiff-3.7.4/libtiff/tif_dirinfo.c
+--- tiff-3.7.4/libtiff/tif_dirinfo.c	2010-06-17 12:20:57.827649365 -0700
++++ tiff-3.7.4/libtiff/tif_dirinfo.c	2010-06-17 12:23:56.173899467 -0700
+@@ -437,8 +437,8 @@
+         return strcmp(ta->field_name, tb->field_name);
+ }
+ 
+-void
+-_TIFFMergeFieldInfo(TIFF* tif, const TIFFFieldInfo info[], int n)
++int
++_TIFFMergeFieldInfo_check(TIFF* tif, const TIFFFieldInfo info[], int n)
+ {
+ 	TIFFFieldInfo** tp;
+ 	int i;
+@@ -453,7 +453,11 @@
+ 		tif->tif_fieldinfo = (TIFFFieldInfo**)
+ 		    _TIFFmalloc(n * sizeof (TIFFFieldInfo*));
+ 	}
+-	assert(tif->tif_fieldinfo != NULL);
++	if (!tif->tif_fieldinfo) {
++		TIFFError("_TIFFMergeFieldInfo",
++			     "Failed to allocate field info array");
++		return 0;
++	}
+ 	tp = &tif->tif_fieldinfo[tif->tif_nfields];
+ 	for (i = 0; i < n; i++)
+ 		tp[i] = (TIFFFieldInfo*) &info[i];	/* XXX */
+@@ -461,6 +465,15 @@
+         /* Sort the field info by tag number */
+         qsort(tif->tif_fieldinfo, tif->tif_nfields += n,
+ 	      sizeof (TIFFFieldInfo*), tagCompare);
++
++	return n;
++}
++
++void
++_TIFFMergeFieldInfo(TIFF* tif, const TIFFFieldInfo info[], int n)
++{
++	if (!_TIFFMergeFieldInfo_check(tif, info, n))
++		assert(tif->tif_fieldinfo != NULL);
+ }
+ 
+ void
+diff -Nur -x '*.orig' -x '*~' tiff-3.7.4/build-tree/tiff-3.7.4/libtiff/tif_dirread.c tiff-3.7.4.new/build-tree/tiff-3.7.4/libtiff/tif_dirread.c
+--- tiff-3.7.4/libtiff/tif_dirread.c	2010-06-17 12:20:57.827649365 -0700
++++ tiff-3.7.4/libtiff/tif_dirread.c	2010-06-17 12:23:30.894208474 -0700
+@@ -40,6 +40,7 @@
+ extern	void TIFFCvtIEEEFloatToNative(TIFF*, uint32, float*);
+ extern	void TIFFCvtIEEEDoubleToNative(TIFF*, uint32, double*);
+ #endif
++extern int _TIFFMergeFieldInfo_check(TIFF* tif, const TIFFFieldInfo info[], int n);
+ 
+ static	int EstimateStripByteCounts(TIFF*, TIFFDirEntry*, uint16);
+ static	void MissingRequired(TIFF*, const char*);
+@@ -85,6 +86,7 @@
+ 	char* cp;
+ 	int diroutoforderwarning = 0;
+ 	int compressionknown = 0;
++	int haveunknowntags = 0;
+ 	toff_t* new_dirlist;
+ 
+ 	tif->tif_diroff = tif->tif_nextdiroff;
+@@ -244,8 +246,10 @@
+ 	fix = 0;
+ 	for (dp = dir, n = dircount; n > 0; n--, dp++) {
+ 
+-		if (fix >= tif->tif_nfields || dp->tdir_tag == IGNORE)
++		if (dp->tdir_tag == IGNORE)
+ 			continue;
++		if (fix >= tif->tif_nfields)
++			fix = 0;
+                
+ 		/*
+ 		 * Silicon Beach (at least) writes unordered
+@@ -267,25 +271,9 @@
+ 		if (fix >= tif->tif_nfields ||
+ 		    tif->tif_fieldinfo[fix]->field_tag != dp->tdir_tag) {
+ 
+-                    TIFFWarning(module,
+-                        "%s: unknown field with tag %d (0x%x) encountered",
+-                                tif->tif_name, dp->tdir_tag, dp->tdir_tag,
+-                                dp->tdir_type);
+-		/*
+-		 * creating anonymous fields prior to knowing the compression
+-		 * algorithm (ie, when the field info has been merged) could cause
+-		 * crashes with pathological directories.
+-		 * -- taviso@google.com 15 Jun 2006
+-		 */
+-			if (compressionknown)
+-	                    TIFFMergeFieldInfo(tif, _TIFFCreateAnonFieldInfo(tif, dp->tdir_tag, 
+-				(TIFFDataType) dp->tdir_type), 1 );
+-			else goto ignore;
+-		    
+-                    fix = 0;
+-                    while (fix < tif->tif_nfields &&
+-                           tif->tif_fieldinfo[fix]->field_tag < dp->tdir_tag)
+-			fix++;
++                    /* Unknown tag ... we'll deal with it below */
++                    haveunknowntags = 1;
++                    continue;
+ 		}
+ 		/*
+ 		 * Null out old tags that we ignore.
+@@ -375,6 +363,74 @@
+ 	}
+ 
+ 	/*
++	 * If we saw any unknown tags, make an extra pass over the directory
++	 * to deal with them.  This must be done separately because the tags
++	 * could have become known when we registered a codec after finding
++	 * the Compression tag.  In a correctly-sorted directory there's
++	 * no problem because Compression will come before any codec-private
++	 * tags, but if the sorting is wrong that might not hold.
++	 */
++	if (haveunknowntags) {
++	    fix = 0;
++	    for (dp = dir, n = dircount; n > 0; n--, dp++) {
++		if (dp->tdir_tag == IGNORE)
++			continue;
++		if (fix >= tif->tif_nfields ||
++		    dp->tdir_tag < tif->tif_fieldinfo[fix]->field_tag)
++			fix = 0;			/* O(n^2) */
++		while (fix < tif->tif_nfields &&
++		    tif->tif_fieldinfo[fix]->field_tag < dp->tdir_tag)
++			fix++;
++		if (fix >= tif->tif_nfields ||
++		    tif->tif_fieldinfo[fix]->field_tag != dp->tdir_tag) {
++
++					TIFFWarning(module,
++                        "%s: unknown field with tag %d (0x%x) encountered",
++						       tif->tif_name,
++						       dp->tdir_tag,
++						       dp->tdir_tag);
++
++					if (!_TIFFMergeFieldInfo_check(tif,
++						_TIFFCreateAnonFieldInfo(tif,
++						dp->tdir_tag,
++						(TIFFDataType) dp->tdir_type),
++						1))
++					{
++					TIFFWarning(module,
++			"Registering anonymous field with tag %d (0x%x) failed",
++						       dp->tdir_tag,
++						       dp->tdir_tag);
++					dp->tdir_tag = IGNORE;
++					continue;
++					}
++			fix = 0;
++			while (fix < tif->tif_nfields &&
++			       tif->tif_fieldinfo[fix]->field_tag < dp->tdir_tag)
++				fix++;
++		}
++		/*
++		 * Check data type.
++		 */
++		fip = tif->tif_fieldinfo[fix];
++		while (dp->tdir_type != (unsigned short) fip->field_type
++		    && fix < tif->tif_nfields) {
++			if (fip->field_type == TIFF_ANY)	/* wildcard */
++				break;
++			fip = tif->tif_fieldinfo[++fix];
++			if (fix >= tif->tif_nfields ||
++			    fip->field_tag != dp->tdir_tag) {
++				TIFFWarning(module,
++			"%s: wrong data type %d for \"%s\"; tag ignored",
++					    tif->tif_name, dp->tdir_type,
++					    tif->tif_fieldinfo[fix-1]->field_name);
++				dp->tdir_tag = IGNORE;
++				break;
++			}
++		}
++	    }
++	}
++
++	/*
+ 	 * Allocate directory structure and setup defaults.
+ 	 */
+ 	if (!TIFFFieldSet(tif, FIELD_IMAGEDIMENSIONS)) {
