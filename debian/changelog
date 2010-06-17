@@ -1,3 +1,12 @@
+tiff (3.8.2-11ubuntu0.9.04.6) jaunty-security; urgency=low
+
+  * SECURITY UPDATE: arbitrary code execution and crashes via multiple
+    integer overflows.  Backported upstream fixes:
+    - debian/patches/CVE-2010-1411.patch
+    - debian/patches/fix-unknown-tags.patch
+
+ -- Kees Cook <kees@ubuntu.com>  Thu, 17 Jun 2010 11:57:12 -0700
+
 tiff (3.8.2-11ubuntu0.9.04.3) jaunty-security; urgency=low
 
   * SECURITY UPDATE: arbitrary code execution via integer overflows in
