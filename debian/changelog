@@ -1,3 +1,9 @@
+tiff (4.0.0~beta6-1) experimental; urgency=low
+
+  * New upstream release
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 18 Jun 2010 21:42:57 -0400
+
 tiff (4.0.0~beta5-2) experimental; urgency=low
 
   * Depend on libjpeg-dev instead of libjpeg62-dev.
@@ -32,6 +38,12 @@ tiff (4.0.0~beta3-1) experimental; urgency=low
     applications should port easily.
 
  -- Jay Berkenbilt <qjb@debian.org>  Fri, 21 Aug 2009 13:39:37 -0400
+
+tiff (3.9.4-1) unstable; urgency=low
+
+  * New upstream release
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 18 Jun 2010 21:28:11 -0400
 
 tiff (3.9.2-3) unstable; urgency=low
 
