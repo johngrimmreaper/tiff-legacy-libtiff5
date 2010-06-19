@@ -3,10 +3,10 @@ Author: Jay Berkenbilt <qjb@debian.org>
 Bug: http://bugzilla.maptools.org/show_bug.cgi?id=2144
 Forwarded: yes
 
-Index: tiff-3.9.2/man/TIFFReadDirectory.3tiff
+Index: tiff-3.9.4/man/TIFFReadDirectory.3tiff
 ===================================================================
---- tiff-3.9.2.orig/man/TIFFReadDirectory.3tiff	2010-01-10 10:47:55.953418087 -0500
-+++ tiff-3.9.2/man/TIFFReadDirectory.3tiff	2010-01-10 10:49:36.624917271 -0500
+--- tiff-3.9.4.orig/man/TIFFReadDirectory.3tiff	2010-06-18 21:30:30.143663951 -0400
++++ tiff-3.9.4/man/TIFFReadDirectory.3tiff	2010-06-18 21:30:38.643662552 -0400
 @@ -119,20 +119,20 @@
  An unknown tag was encountered in the directory;
  the library ignores all such tags.
@@ -32,10 +32,10 @@ Index: tiff-3.9.2/man/TIFFReadDirectory.3tiff
  The image has multiple tiles, but is missing the tag that
  specifies the file offset to each tile of data.
  There is no way for the library to recover from this error.
-Index: tiff-3.9.2/man/TIFFWriteDirectory.3tiff
+Index: tiff-3.9.4/man/TIFFWriteDirectory.3tiff
 ===================================================================
---- tiff-3.9.2.orig/man/TIFFWriteDirectory.3tiff	2010-01-10 10:48:05.232917961 -0500
-+++ tiff-3.9.2/man/TIFFWriteDirectory.3tiff	2010-01-10 10:49:48.460917410 -0500
+--- tiff-3.9.4.orig/man/TIFFWriteDirectory.3tiff	2010-06-18 21:30:30.151662814 -0400
++++ tiff-3.9.4/man/TIFFWriteDirectory.3tiff	2010-06-18 21:30:38.643662552 -0400
 @@ -61,7 +61,7 @@
  but instead of place it at it's old location (as 
  .IR TIFFWriteDirectory
@@ -45,16 +45,3 @@ Index: tiff-3.9.2/man/TIFFWriteDirectory.3tiff
  is particularly important in cases where the size of the directory and
  pointed to data has grown, so it won't fit in the space available at the
  old location.
-Index: tiff-3.9.2/man/tiffcrop.1
-===================================================================
---- tiff-3.9.2.orig/man/tiffcrop.1	2010-01-10 10:47:48.545417065 -0500
-+++ tiff-3.9.2/man/tiffcrop.1	2010-01-10 10:49:18.961950111 -0500
-@@ -520,7 +520,7 @@
- Not all images can be converted from one compression scheme to another.
- Data with some photometric interpretations and/or bit depths are tied to 
- specific compression schemes and vice-versa, e.g. Group 3/4 compression
--is only usable for bilevel data. JPEG compression is only useable on 8
-+is only usable for bilevel data. JPEG compression is only usable on 8
- bit per sample data (or 12 bit if 
- .I LibTIFF
- was compiled with 12 bit JPEG support). Support for OJPEG compressed 

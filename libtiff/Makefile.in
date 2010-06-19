@@ -316,7 +316,6 @@ libdir = @libdir@
 libexecdir = @libexecdir@
 localedir = @localedir@
 localstatedir = @localstatedir@
-lt_ECHO = @lt_ECHO@
 mandir = @mandir@
 mkdir_p = @mkdir_p@
 oldincludedir = @oldincludedir@
@@ -413,10 +412,10 @@ EXTRA_SRCS = \
 
 lib_LTLIBRARIES = libtiff.la $(am__append_2)
 libtiff_la_LDFLAGS = -no-undefined -version-number \
-	4:3:2 $(am__append_3)
+	4:3:3 $(am__append_3)
 libtiff_la_LIBADD = $(LIBPORT)
 libtiffxx_la_LDFLAGS = -no-undefined -version-number \
-	0:0:6 $(am__append_4)
+	0:0:7 $(am__append_4)
 libtiffxx_la_LIBADD = $(LIBTIFF) $(LIBPORT)
 libtiffxx_la_DEPENDENCIES = libtiff.la
 mkg3states_SOURCES = mkg3states.c tif_fax3.h
