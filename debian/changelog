@@ -1,3 +1,11 @@
+tiff (4.0.0~beta6-2) experimental; urgency=low
+
+  * Incorporate changes from 3.9.4-{2,3} including updating standards
+    version to 3.9.1 along with associated fixes.  (CVE-2010-2233 was
+    already fixed in this version.)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 14 Aug 2010 16:36:44 -0400
+
 tiff (4.0.0~beta6-1) experimental; urgency=low
 
   * New upstream release
@@ -38,6 +46,24 @@ tiff (4.0.0~beta3-1) experimental; urgency=low
     applications should port easily.
 
  -- Jay Berkenbilt <qjb@debian.org>  Fri, 21 Aug 2009 13:39:37 -0400
+
+tiff (3.9.4-3) unstable; urgency=low
+
+  * Updated control file to remove obsolete Conflicts/Replaces for ancient
+    packages.
+  * Empty dependency_libs in all .la files as part of the .la file.  This
+    also resolves the problem of having hard-coded paths in the .la file.
+    (Closes: #509016)
+  * Updated standards version to 3.9.1.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 14 Aug 2010 16:28:49 -0400
+
+tiff (3.9.4-2) unstable; urgency=high
+
+  * Incorporated patch to fix CVE-2010-2233, which fixes a specific
+    failure of tif_getimage on 64-bit platforms.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 13 Aug 2010 20:16:29 -0400
 
 tiff (3.9.4-1) unstable; urgency=low
 
