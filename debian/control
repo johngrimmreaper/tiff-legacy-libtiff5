@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: Jay Berkenbilt <qjb@debian.org>
 Uploaders: Josip Rodin <joy-packages@debian.org>
 Build-Depends: cdbs, debhelper (>= 5), zlib1g-dev, libjpeg-dev, libxmu-dev, libglu1-mesa-dev, freeglut3-dev, libxi-dev
-Standards-Version: 3.8.4
+Standards-Version: 3.9.1
 Homepage: http://libtiff.maptools.org
 
 Package: libtiff4
@@ -18,8 +18,6 @@ Description: Tag Image File Format (TIFF) library
 Package: libtiffxx0c2
 Architecture: any
 Depends: ${misc:Depends}, ${shlibs:Depends}
-Conflicts: libtiffxx0
-Replaces: libtiffxx0
 Description: Tag Image File Format (TIFF) library -- C++ interface
  libtiff is a library providing support for the Tag Image File Format
  (TIFF), a widely used format for storing image data.  This package
@@ -29,7 +27,7 @@ Package: libtiff4-dev
 Section: libdevel
 Architecture: any
 Depends: ${misc:Depends}, libtiff4 (= ${binary:Version}), libtiffxx0c2 (= ${binary:Version}), libc6-dev | libc-dev, zlib1g-dev, libjpeg-dev
-Conflicts: libtiff3g-dev, libtiff3-dev, libtiff-dev
+Conflicts: libtiff-dev
 Provides: libtiff-dev
 Description: Tag Image File Format library (TIFF), development files
  libtiff is a library providing support for the Tag Image File Format
@@ -41,8 +39,6 @@ Section: graphics
 Architecture: any
 Depends: ${misc:Depends}, ${shlibs:Depends}
 Suggests: libtiff-opengl
-Conflicts: libtiff3 (<< 3.4beta037-1), libtiff3-gif
-Replaces: libtiff3-gif
 Description: TIFF manipulation and conversion tools
  libtiff is a library providing support for the Tag Image File Format
  (TIFF), a widely used format for storing image data.  This package
@@ -54,7 +50,6 @@ Package: libtiff-opengl
 Section: graphics
 Architecture: any
 Depends: ${misc:Depends}, ${shlibs:Depends}
-Replaces: libtiff-tools (<< 3.7.0-2)
 Description: TIFF manipulation and conversion tools
  libtiff is a library providing support for the Tag Image File Format
  (TIFF), a widely used format for storing image data.  This package
