@@ -1,3 +1,14 @@
+tiff (3.9.4-3) unstable; urgency=low
+
+  * Updated control file to remove obsolete Conflicts/Replaces for ancient
+    packages.
+  * Empty dependency_libs in all .la files as part of the .la file.  This
+    also resolves the problem of having hard-coded paths in the .la file.
+    (Closes: #509016)
+  * Updated standards version to 3.9.1.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 14 Aug 2010 16:28:49 -0400
+
 tiff (3.9.4-2) unstable; urgency=high
 
   * Incorporated patch to fix CVE-2010-2233, which fixes a specific
