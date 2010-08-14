@@ -1,3 +1,10 @@
+tiff (3.9.4-2) unstable; urgency=high
+
+  * Incorporated patch to fix CVE-2010-2233, which fixes a specific
+    failure of tif_getimage on 64-bit platforms.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 13 Aug 2010 20:16:29 -0400
+
 tiff (3.9.4-1) unstable; urgency=low
 
   * New upstream release
