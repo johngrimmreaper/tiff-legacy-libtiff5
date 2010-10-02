@@ -1,3 +1,10 @@
+tiff (4.0.0~beta6-3) experimental; urgency=low
+
+  * Incorporated fix to CVE-2010-2483, "fix crash on OOB reads in
+    putcontig8bitYCbCr11tile", from 3.9.4-4.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 02 Oct 2010 13:31:41 -0400
+
 tiff (4.0.0~beta6-2) experimental; urgency=low
 
   * Incorporate changes from 3.9.4-{2,3} including updating standards
@@ -46,6 +53,13 @@ tiff (4.0.0~beta3-1) experimental; urgency=low
     applications should port easily.
 
  -- Jay Berkenbilt <qjb@debian.org>  Fri, 21 Aug 2009 13:39:37 -0400
+
+tiff (3.9.4-4) unstable; urgency=high
+
+  * Incorporated fix to CVE-2010-2483, "fix crash on OOB reads in
+    putcontig8bitYCbCr11tile".  (Closes: #595064)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 02 Oct 2010 13:17:12 -0400
 
 tiff (3.9.4-3) unstable; urgency=low
 
