@@ -1,3 +1,4 @@
+libtiff-scanlinesize.patch
 soname.patch
 man-errors.patch
 man-spelling.patch
