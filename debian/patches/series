@@ -4,3 +4,8 @@ man-errors.patch
 man-spelling.patch
 tif_getimage.c-CVE-2010-2233.patch
 fix-ycbcr-oob-read.patch
+CVE-2010-2482.patch
+CVE-2010-2595.patch
+CVE-2010-2597.patch
+CVE-2010-2630.patch
+CVE-2011-0192.patch
