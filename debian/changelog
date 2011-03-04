@@ -1,3 +1,32 @@
+tiff (3.8.2-7ubuntu3.7) hardy-security; urgency=low
+
+  * SECURITY UPDATE: denial of service via invalid ReferenceBlackWhite
+    values
+    - debian/patches/z_CVE-2010-2595.patch: validate values in
+      libtiff/tif_color.c.
+    - CVE-2010-2595
+  * SECURITY UPDATE: denial of service via devide-by-zero (LP: #593067)
+    - debian/patches/z_CVE-2010-2597.patch: properly initialize fields in
+      libtiff/tif_strip.c.
+    - CVE-2010-2597
+    - CVE-2010-2598
+  * SECURITY UPDATE: denial of service via out-of-order tags
+    - debian/patches/z_CVE-2010-2630.patch: correctly handle order in
+      libtiff/tif_dirread.c.
+    - CVE-2010-2630
+  * SECURITY UPDATE: denial of service and possible code exection via
+    YCBCRSUBSAMPLING tag
+    - debian/patches/z_CVE-2011-0191.patch: validate td_ycbcrsubsampling in
+      libtiff/tif_dir.c.
+    - CVE-2011-0191
+  * SECURITY UPDATE: denial of service and possible code execution via
+    buffer overflow in Fax4Decode
+    - debian/patches/z_CVE-2011-0192.patch: check length in
+      libtiff/tif_fax3.h.
+    - CVE-2011-0192
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Fri, 04 Mar 2011 10:08:57 -0500
+
 tiff (3.8.2-7ubuntu3.6) hardy-security; urgency=low
 
   * SECURITY UPDATE: arbitrary code execution and crashes via multiple
