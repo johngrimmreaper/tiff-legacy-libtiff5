@@ -10,3 +10,8 @@ CVE-2009-2285-lzw.patch
 CVE-2009-2347.patch
 CVE-2010-1411.patch
 fix-unknown-tags.patch
+CVE-2010-2595.patch
+CVE-2010-2597.patch
+CVE-2010-2630.patch
+CVE-2011-0191.patch
+CVE-2011-0192.patch
