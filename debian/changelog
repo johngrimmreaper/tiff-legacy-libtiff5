@@ -1,3 +1,11 @@
+tiff (3.9.4-5ubuntu3) natty; urgency=low
+
+  * debian/patches/CVE-2011-0192.patch: update for regression in
+    processing of certain CCITTFAX4 files (LP: #731540).
+    - http://bugzilla.maptools.org/show_bug.cgi?id=2297
+
+ -- Kees Cook <kees@ubuntu.com>  Mon, 14 Mar 2011 10:41:44 -0700
+
 tiff (3.9.4-5ubuntu2) natty; urgency=low
 
   * SECURITY UPDATE: denial of service via invalid td_stripbytecount field
