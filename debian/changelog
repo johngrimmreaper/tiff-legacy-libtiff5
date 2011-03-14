@@ -1,3 +1,11 @@
+tiff (3.9.4-2ubuntu0.2) maverick-security; urgency=low
+
+  * debian/patches/CVE-2011-0192.patch: update for regression in
+    processing of certain CCITTFAX4 files (LP: #731540).
+    - http://bugzilla.maptools.org/show_bug.cgi?id=2297
+
+ -- Kees Cook <kees@ubuntu.com>  Mon, 14 Mar 2011 10:40:32 -0700
+
 tiff (3.9.4-2ubuntu0.1) maverick-security; urgency=low
 
   * SECURITY UPDATE: denial of service via invalid td_stripbytecount field
