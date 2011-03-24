@@ -1,3 +1,14 @@
+tiff (3.9.4-5ubuntu4) natty; urgency=low
+
+  * Enable multiarch build (LP: #733501)
+    - debian/control: update depends for multiarch toolchain
+    - debian/*.install: update /usr/lib paths
+    - debian/rules:
+      - add --libdir to DEB_CONFIGURE_EXTRA_FLAGS
+      - update library path for .la files
+
+ -- Kees Cook <kees@ubuntu.com>  Wed, 23 Mar 2011 22:08:57 -0700
+
 tiff (3.9.4-5ubuntu3) natty; urgency=low
 
   * debian/patches/CVE-2011-0192.patch: update for regression in
