@@ -1,3 +1,13 @@
+tiff (3.9.4-2ubuntu0.3) maverick-security; urgency=low
+
+  * SECURITY UPDATE: arbitrary code execution via crafted
+    THUNDER_2BITDELTAS data
+    - debian/patches/CVE-2011-1167.patch: validate bitspersample and
+      make sure npixels is sane in libtiff/tif_thunder.c.
+    - CVE-2011-1167
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Wed, 30 Mar 2011 13:02:48 -0400
+
 tiff (3.9.4-2ubuntu0.2) maverick-security; urgency=low
 
   * debian/patches/CVE-2011-0192.patch: update for regression in
