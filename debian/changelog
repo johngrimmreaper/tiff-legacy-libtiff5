@@ -1,3 +1,13 @@
+tiff (3.7.4-1ubuntu3.11) dapper-security; urgency=low
+
+  * SECURITY UPDATE: arbitrary code execution via crafted
+    THUNDER_2BITDELTAS data
+    - debian/patches/z_CVE-2011-1167.patch: validate bitspersample and
+      make sure npixels is sane in libtiff/tif_thunder.c.
+    - CVE-2011-1167
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Wed, 30 Mar 2011 13:34:17 -0400
+
 tiff (3.7.4-1ubuntu3.10) dapper-security; urgency=low
 
   * debian/patches/CVE-2011-0192.patch: update for regression in
