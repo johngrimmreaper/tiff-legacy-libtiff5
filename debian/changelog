@@ -1,3 +1,10 @@
+tiff (3.9.4-9) unstable; urgency=high
+
+  * CVE-2011-1167: correct potential buffer overflow with thunder encoded
+    files with wrong bitspersample set.  (Closes: #619614)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 02 Apr 2011 10:59:38 -0400
+
 tiff (3.9.4-8) unstable; urgency=low
 
   * Enable PIE (position independent executable) build for security
