@@ -1,4 +1,4 @@
-/* $Id: tiffdump.c,v 1.22 2010-03-10 18:56:50 bfriesen Exp $ */
+/* $Id: tiffdump.c,v 1.25 2011-04-02 20:54:09 bfriesen Exp $ */
 
 /*
  * Copyright (c) 1988-1997 Sam Leffler
@@ -80,7 +80,7 @@ const char* sshortfmt = "%s%d";		/* SSHORT */
 const char* longfmt = "%s%lu";		/* LONG */
 const char* slongfmt = "%s%ld";		/* SLONG */
 const char* ifdfmt = "%s%#04lx";	/* IFD offset */
-#if defined(__WIN32__) && defined(_MSC_VER)
+#if defined(__WIN32__) && (defined(_MSC_VER) || defined(__MINGW32__))
 const char* long8fmt = "%s%I64u";	/* LONG8 */
 const char* slong8fmt = "%s%I64d";	/* SLONG8 */
 const char* ifd8fmt = "%s%#08I64x";	/* IFD offset8*/
@@ -167,15 +167,18 @@ dump(int fd, uint64 diroff)
 	lseek(fd, (off_t) 0, 0);
 	if (read(fd, (char*) &hdr, sizeof (TIFFHeaderCommon)) != sizeof (TIFFHeaderCommon))
 		ReadError("TIFF header");
-	if (hdr.common.tiff_magic != TIFF_BIGENDIAN && hdr.common.tiff_magic != TIFF_LITTLEENDIAN &&
+	if (hdr.common.tiff_magic != TIFF_BIGENDIAN
+	    && hdr.common.tiff_magic != TIFF_LITTLEENDIAN &&
 #if HOST_BIGENDIAN
-	    // MDI is sensitive to the host byte order, unlike TIFF
-	    MDI_BIGENDIAN != hdr.common.tiff_magic )
+	    /* MDI is sensitive to the host byte order, unlike TIFF */
+	    MDI_BIGENDIAN != hdr.common.tiff_magic
 #else
-	    MDI_LITTLEENDIAN != hdr.common.tiff_magic )
+	    MDI_LITTLEENDIAN != hdr.common.tiff_magic
 #endif
+	   ) {
 		Fatal("Not a TIFF or MDI file, bad magic number %u (%#x)",
 		    hdr.common.tiff_magic, hdr.common.tiff_magic);
+	}
 	if (hdr.common.tiff_magic == TIFF_BIGENDIAN
 	    || hdr.common.tiff_magic == MDI_BIGENDIAN)
 		swabflag = !bigendian;
@@ -333,7 +336,7 @@ ReadDirectory(int fd, unsigned int ix, uint64 off)
 				TIFFSwabLong8(&nextdiroff);
 		}
 	}
-#if defined(__WIN32__) && defined(_MSC_VER)
+#if defined(__WIN32__) && (defined(_MSC_VER) || defined(__MINGW32__))
 	printf("Directory %u: offset %I64u (%#I64x) next %I64u (%#I64x)\n", ix,
 	    (unsigned __int64)off, (unsigned __int64)off,
 	    (unsigned __int64)nextdiroff, (unsigned __int64)nextdiroff);
@@ -380,7 +383,7 @@ ReadDirectory(int fd, unsigned int ix, uint64 off)
 				TIFFSwabLong8(&count);
 			dp += sizeof(uint64);
 		}
-#if defined(__WIN32__) && defined(_MSC_VER)
+#if defined(__WIN32__) && (defined(_MSC_VER) || defined(__MINGW32__))
 		printf("%I64u<", (unsigned __int64)count);
 #else
 		printf("%llu<", (unsigned long long)count);
@@ -438,11 +441,12 @@ ReadDirectory(int fd, unsigned int ix, uint64 off)
 			if (datamem) {
 #if defined(__WIN32__) && defined(_MSC_VER)
 				if (_lseeki64(fd, (__int64)dataoffset, SEEK_SET)
-				    != (__int64)dataoffset) {
+				    != (__int64)dataoffset)
 #else
 				if (lseek(fd, (off_t)dataoffset, 0) !=
-				    (off_t)dataoffset) {
+				    (off_t)dataoffset)
 #endif
+				{
 					Error(
 				"Seek error accessing tag %u value", tag);
 					_TIFFfree(datamem);

@@ -1,3 +1,12 @@
+tiff (4.0.0~beta7-1) experimental; urgency=low
+
+  * New upstream release including many security fixes and other
+    improvements
+  * Updated changelog with changes from 3.x series.
+  * Updated standards version to 3.9.2.  No changes required.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 16 Apr 2011 13:45:33 -0400
+
 tiff (4.0.0~beta6-3) experimental; urgency=low
 
   * Incorporated fix to CVE-2010-2483, "fix crash on OOB reads in
@@ -53,6 +62,47 @@ tiff (4.0.0~beta3-1) experimental; urgency=low
     applications should port easily.
 
  -- Jay Berkenbilt <qjb@debian.org>  Fri, 21 Aug 2009 13:39:37 -0400
+
+tiff (3.9.5-1) unstable; urgency=low
+
+  * New upstream release.  All security patches are fully incorporated
+    into this version, as are many other bug fixes.
+  * Updated standards version to 3.9.2.  No changes needed.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 16 Apr 2011 13:15:51 -0400
+
+tiff (3.9.4-9) unstable; urgency=high
+
+  * CVE-2011-1167: correct potential buffer overflow with thunder encoded
+    files with wrong bitspersample set.  (Closes: #619614)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 02 Apr 2011 10:59:38 -0400
+
+tiff (3.9.4-8) unstable; urgency=low
+
+  * Enable PIE (position independent executable) build for security
+    hardening.  Patch from Ubuntu.  (Closes: #613759)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 19 Mar 2011 10:22:32 -0400
+
+tiff (3.9.4-7) unstable; urgency=high
+
+  * Incorporate revised fix to CVE-2011-0192.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sun, 13 Mar 2011 14:33:38 -0400
+
+tiff (3.9.4-6) unstable; urgency=high
+
+  * Incorporated fix to CVE-2011-0192, "Buffer overflow in Fax4Decode".
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 26 Feb 2011 18:44:23 -0500
+
+tiff (3.9.4-5) unstable; urgency=high
+
+  * Incorporated fix to CVE-2010-3087, a potential denial of service
+    exploitable with a specially crafted TIFF file.  (Closes: #600188)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sun, 17 Oct 2010 16:44:08 -0400
 
 tiff (3.9.4-4) unstable; urgency=high
 
