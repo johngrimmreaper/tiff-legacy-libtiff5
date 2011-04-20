@@ -1,3 +1,12 @@
+tiff (3.9.4-5ubuntu6) natty; urgency=low
+
+  * SECURITY UPDATE: arbitrary code execution via malformed JPEG
+    - debian/patches/CVE-2009-5022.patch: check width in
+      libtiff/tif_ojpeg.c.
+    - CVE-2009-5022
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Wed, 20 Apr 2011 13:00:47 -0400
+
 tiff (3.9.4-5ubuntu5) natty; urgency=low
 
   * SECURITY UPDATE: arbitrary code execution via crafted
