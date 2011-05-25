@@ -1,3 +1,24 @@
+tiff (3.9.5-1ubuntu1) oneiric; urgency=low
+
+  * Merge from debian unstable. Remaining changes:
+    - Enable multiarch build
+      - debian/control: update depends for multiarch toolchain
+      - debian/*.install: update /usr/lib paths
+      - debian/rules:
+        - add --libdir to DEB_CONFIGURE_EXTRA_FLAGS
+        - update library path for .la files
+    - debian/{control,rules}: enable PIE build for security hardening
+  * Dropped patches:
+    - CVE-2010-2482.patch: upstream
+    - CVE-2010-2595.patch: upstream
+    - CVE-2010-2597.patch: upstream
+    - CVE-2010-2630.patch: upstream
+    - CVE-2011-0192.patch: upstream
+    - CVE-2011-1167.patch: upstream
+    - CVE-2009-5022.patch: upstream
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Wed, 25 May 2011 15:10:36 -0400
+
 tiff (3.9.5-1) unstable; urgency=low
 
   * New upstream release.  All security patches are fully incorporated
@@ -31,6 +52,80 @@ tiff (3.9.4-6) unstable; urgency=high
   * Incorporated fix to CVE-2011-0192, "Buffer overflow in Fax4Decode".
 
  -- Jay Berkenbilt <qjb@debian.org>  Sat, 26 Feb 2011 18:44:23 -0500
+
+tiff (3.9.4-5ubuntu6) natty; urgency=low
+
+  * SECURITY UPDATE: arbitrary code execution via malformed JPEG
+    - debian/patches/CVE-2009-5022.patch: check width in
+      libtiff/tif_ojpeg.c.
+    - CVE-2009-5022
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Wed, 20 Apr 2011 13:00:47 -0400
+
+tiff (3.9.4-5ubuntu5) natty; urgency=low
+
+  * SECURITY UPDATE: arbitrary code execution via crafted
+    THUNDER_2BITDELTAS data
+    - debian/patches/CVE-2011-1167.patch: validate bitspersample and
+      make sure npixels is sane in libtiff/tif_thunder.c.
+    - CVE-2011-1167
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Wed, 30 Mar 2011 12:54:02 -0400
+
+tiff (3.9.4-5ubuntu4) natty; urgency=low
+
+  * Enable multiarch build (LP: #733501)
+    - debian/control: update depends for multiarch toolchain
+    - debian/*.install: update /usr/lib paths
+    - debian/rules:
+      - add --libdir to DEB_CONFIGURE_EXTRA_FLAGS
+      - update library path for .la files
+
+ -- Kees Cook <kees@ubuntu.com>  Wed, 23 Mar 2011 22:08:57 -0700
+
+tiff (3.9.4-5ubuntu3) natty; urgency=low
+
+  * debian/patches/CVE-2011-0192.patch: update for regression in
+    processing of certain CCITTFAX4 files (LP: #731540).
+    - http://bugzilla.maptools.org/show_bug.cgi?id=2297
+
+ -- Kees Cook <kees@ubuntu.com>  Mon, 14 Mar 2011 10:41:44 -0700
+
+tiff (3.9.4-5ubuntu2) natty; urgency=low
+
+  * SECURITY UPDATE: denial of service via invalid td_stripbytecount field
+    (LP: #597246)
+    - debian/patches/CVE-2010-2482.patch: look for missing strip byte
+      counts in libtiff/tif_ojpeg.c, tools/tiffsplit.c.
+    - CVE-2010-2482
+  * SECURITY UPDATE: denial of service via invalid ReferenceBlackWhite
+    values
+    - debian/patches/CVE-2010-2595.patch: validate values in
+      libtiff/tif_color.c.
+    - CVE-2010-2595
+  * SECURITY UPDATE: denial of service via devide-by-zero (LP: #593067)
+    - debian/patches/CVE-2010-2597.patch: properly initialize fields in
+      libtiff/tif_strip.c.
+    - CVE-2010-2597
+    - CVE-2010-2598
+  * SECURITY UPDATE: denial of service via out-of-order tags
+    - debian/patches/CVE-2010-2630.patch: correctly handle order in
+      libtiff/tif_dirread.c.
+    - CVE-2010-2630
+  * SECURITY UPDATE: denial of service and possible code execution via
+    buffer overflow in Fax4Decode
+    - debian/patches/CVE-2011-0192.patch: check length in
+      libtiff/tif_fax3.h.
+    - CVE-2011-0192
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Thu, 03 Mar 2011 10:52:21 -0500
+
+tiff (3.9.4-5ubuntu1) natty; urgency=low
+
+  * debian/{control,rules}: enable PIE build for security hardening
+    (Closes: #613759).
+
+ -- Kees Cook <kees@ubuntu.com>  Wed, 16 Feb 2011 16:44:31 -0800
 
 tiff (3.9.4-5) unstable; urgency=high
 
