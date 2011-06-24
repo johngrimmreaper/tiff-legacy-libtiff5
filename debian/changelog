@@ -1,3 +1,22 @@
+tiff (3.9.4-5+squeeze3) stable-security; urgency=high
+
+  * Redo CVE-2011-0192 to fix regression. (Closes: #630042)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 24 Jun 2011 05:28:13 -0400
+
+tiff (3.9.4-5+squeeze2) stable-security; urgency=high
+
+  * CVE-2009-5022: Buffer overflow in OJPEG support. (Closes: #624287)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 07 May 2011 10:21:28 -0400
+
+tiff (3.9.4-5+squeeze1) stable-security; urgency=high
+
+  * CVE-2011-0192: Buffer overflow in Fax4Decode
+  * CVE-2011-1167: Buffer overflow with thunder encoded files
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 02 Apr 2011 12:04:21 -0400
+
 tiff (3.9.4-5) unstable; urgency=high
 
   * Incorporated fix to CVE-2010-3087, a potential denial of service
