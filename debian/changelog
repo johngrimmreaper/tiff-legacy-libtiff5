@@ -1,3 +1,11 @@
+tiff (3.9.5-2) unstable; urgency=low
+
+  * Implemented mulitarch and and PIE build for security hardening by
+    integrating the changes from the Ubuntu tiff packages.  Thanks to Marc
+    Deslauriers and anyone else who did the actual work.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 17 Sep 2011 10:15:39 -0400
+
 tiff (3.9.5-1) unstable; urgency=low
 
   * New upstream release.  All security patches are fully incorporated
