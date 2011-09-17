@@ -1,3 +1,9 @@
+tiff (4.0.0~beta7-2) experimental; urgency=low
+
+  * Incorporated changes from 3.9.5-2: security hardening and multiarch
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 17 Sep 2011 10:28:53 -0400
+
 tiff (4.0.0~beta7-1) experimental; urgency=low
 
   * New upstream release including many security fixes and other
@@ -62,6 +68,14 @@ tiff (4.0.0~beta3-1) experimental; urgency=low
     applications should port easily.
 
  -- Jay Berkenbilt <qjb@debian.org>  Fri, 21 Aug 2009 13:39:37 -0400
+
+tiff (3.9.5-2) unstable; urgency=low
+
+  * Implemented mulitarch and and PIE build for security hardening by
+    integrating the changes from the Ubuntu tiff packages.  Thanks to Marc
+    Deslauriers and anyone else who did the actual work.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 17 Sep 2011 10:15:39 -0400
 
 tiff (3.9.5-1) unstable; urgency=low
 
