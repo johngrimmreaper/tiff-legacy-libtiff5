@@ -1,5 +1,7 @@
 #!/usr/bin/make -f
 
+export DEB_BUILD_HARDENING=1
+
 # Variables used by cdbs
 VERSION := $(shell dpkg-parsechangelog | \
              awk '/Version:/ {print $$2}' | cut -d- -f 1)
@@ -12,7 +14,8 @@ export DEB_BUILD_HARDENING=1
 include /usr/share/cdbs/1/rules/debhelper.mk
 include /usr/share/cdbs/1/class/autotools.mk
 
-DEB_CONFIGURE_USER_FLAGS = --with-docdir="\$${prefix}/share/doc/libtiff-doc"
+DEB_CONFIGURE_USER_FLAGS = --with-docdir="\$${prefix}/share/doc/libtiff-doc" \
+	--libdir="\$${prefix}/lib/$(DEB_HOST_MULTIARCH)"
 
 # As 0.4.21, cdbs creates but doesn't remove debian/compat.  It
 # creates it conditionally, so this doesn't have a trivial fix.
@@ -29,7 +32,7 @@ binary-post-install/libtiff-tools::
 # Empty dependency_libs from all .la files
 binary-post-install/libtiff4-dev::
 	sed -i "s,^dependency_libs=.*,dependency_libs=''," \
-	   debian/libtiff4-dev/usr/lib/*.la
+	   debian/libtiff4-dev/usr/lib/*/*.la
 
 # Install lintian override files and create preinst
 binary-post-install/%::

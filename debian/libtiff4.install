@@ -1,1 +1,1 @@
-debian/tmp/usr/lib/libtiff.so.*
+debian/tmp/usr/lib/*/libtiff.so.*
