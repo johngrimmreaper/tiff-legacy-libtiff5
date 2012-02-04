@@ -30,9 +30,9 @@ binary-post-install/libtiff-tools::
 	$(RM) debian/libtiff-tools/usr/share/man/man1/tiffgt.1*
 
 # Empty dependency_libs from all .la files
-binary-post-install/libtiff-dev::
+binary-post-install/libtiff5-dev::
 	sed -i "s,^dependency_libs=.*,dependency_libs=''," \
-	   debian/libtiff-dev/usr/lib/*/*.la
+	   debian/libtiff5-dev/usr/lib/*/*.la
 
 # Install lintian override files and create preinst
 binary-post-install/%::

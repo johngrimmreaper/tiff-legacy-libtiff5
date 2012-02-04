@@ -1,3 +1,11 @@
+tiff (4.0.0-2) experimental; urgency=low
+
+  * Rename libtiff-dev -> libtiff5-dev to avoid premature transition for
+    packages that explicitly depend on libtiff-dev.  At some future time,
+    libtiff5-dev will provide or be renamed back to libtiff-dev.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 04 Feb 2012 09:41:19 -0500
+
 tiff (4.0.0-1) experimental; urgency=low
 
   * New upstream release
