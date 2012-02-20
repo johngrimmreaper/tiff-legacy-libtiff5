@@ -1,3 +1,10 @@
+tiff (4.0.1-1) unstable; urgency=low
+
+  * New upstream release
+  * Point watch file to new download location
+
+ -- Jay Berkenbilt <qjb@debian.org>  Mon, 20 Feb 2012 09:43:54 -0500
+
 tiff (4.0.0-2) experimental; urgency=low
 
   * Rename libtiff-dev -> libtiff5-dev to avoid premature transition for
