@@ -1,3 +1,9 @@
+tiff (3.9.4-5+squeeze4) stable-security; urgency=high
+
+  * CVE-2012-1173
+
+ -- Moritz Muehlenhoff <jmm@debian.org>  Mon, 02 Apr 2012 15:40:46 +0000
+
 tiff (3.9.4-5+squeeze3) stable-security; urgency=high
 
   * Redo CVE-2011-0192 to fix regression. (Closes: #630042)
