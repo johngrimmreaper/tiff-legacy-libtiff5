@@ -1,3 +1,17 @@
+tiff (3.9.4-5ubuntu6.1) natty-security; urgency=low
+
+  * SECURITY UPDATE: denial of service and possible code execution via
+    tiffdump
+    - debian/patches/CVE-2010-4665.patch: prevent integer overflow in
+      tools/tiffdump.c.
+    - CVE-2010-4665
+  * SECURITY UPDATE: arbitrary code execution via size overflow
+    - debian/patches/CVE-2012-1173.patch: use TIFFSafeMultiply in
+      libtiff/tif_getimage.c, fix TIFFSafeMultiply in libtiff/tiffiop.h.
+    - CVE-2012-1173
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Mon, 02 Apr 2012 10:55:03 -0400
+
 tiff (3.9.4-5ubuntu6) natty; urgency=low
 
   * SECURITY UPDATE: arbitrary code execution via malformed JPEG
