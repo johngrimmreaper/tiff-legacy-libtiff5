@@ -1,3 +1,12 @@
+tiff (3.9.5-2ubuntu1) precise; urgency=low
+
+  * SECURITY UPDATE: arbitrary code execution via size overflow
+    - debian/patches/CVE-2012-1173.patch: use TIFFSafeMultiply in
+      libtiff/tif_getimage.c, fix TIFFSafeMultiply in libtiff/tiffiop.h.
+    - CVE-2012-1173
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Mon, 02 Apr 2012 10:27:24 -0400
+
 tiff (3.9.5-2) unstable; urgency=low
 
   * Implemented mulitarch and and PIE build for security hardening by
