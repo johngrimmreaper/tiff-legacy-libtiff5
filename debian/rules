@@ -17,10 +17,8 @@ DEB_CONFIGURE_USER_FLAGS = --with-docdir="\$${prefix}/share/doc/libtiff-doc" \
 	--libdir="\$${prefix}/lib/$(DEB_HOST_MULTIARCH)" \
 	--enable-ld-version-script
 
-# As 0.4.21, cdbs creates but doesn't remove debian/compat.  It
-# creates it conditionally, so this doesn't have a trivial fix.
 clean::
-	$(RM) debian/compat *.cdbs-config_list
+	$(RM) *.cdbs-config_list
 	$(RM) debian/*.preinst
 
 # tiffgt is in libtiff-opengl so libtiff-tools doesn't have to have
