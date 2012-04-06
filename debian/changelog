@@ -1,3 +1,12 @@
+tiff (4.0.1-2) unstable; urgency=high
+
+  * Incorporated fix to CVE-2012-1173, a problem in the parsing of the
+    TileSize entry, which could result in the execution of arbitrary code
+    if a malformed image is opened.
+  * Updated standards to 3.9.3
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 06 Apr 2012 10:10:48 -0400
+
 tiff (4.0.1-1) unstable; urgency=low
 
   * New upstream release
