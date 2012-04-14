@@ -2,7 +2,7 @@ Source: tiff
 Section: libs
 Priority: optional
 Maintainer: Jay Berkenbilt <qjb@debian.org>
-Build-Depends: cdbs (>= 0.4.90ubuntu9), debhelper (>= 8.1.2ubuntu2), zlib1g-dev, libjpeg-dev, libxmu-dev, libglu1-mesa-dev, freeglut3-dev, libxi-dev, hardening-wrapper
+Build-Depends: cdbs (>= 0.4.90ubuntu9), debhelper (>= 8.1.2ubuntu2), zlib1g-dev, libjpeg-dev, libxmu-dev, libglu1-mesa-dev, freeglut3-dev, libxi-dev, libjbig-dev, liblzma-dev, hardening-wrapper
 Standards-Version: 3.9.3
 Homepage: http://libtiff.maptools.org
 
@@ -29,7 +29,7 @@ Description: Tag Image File Format (TIFF) library -- C++ interface
 Package: libtiff5-dev
 Section: libdevel
 Architecture: any
-Depends: ${misc:Depends}, libtiff5 (= ${binary:Version}), libtiffxx5 (= ${binary:Version}), libc6-dev | libc-dev, zlib1g-dev, libjpeg-dev
+Depends: ${misc:Depends}, libtiff5 (= ${binary:Version}), libtiffxx5 (= ${binary:Version}), libc6-dev | libc-dev, zlib1g-dev, libjpeg-dev, libjbig-dev, liblzma-dev
 Replaces: libtiff4-dev, libtiff-dev (<< 4.0.0-2)
 Conflicts: libtiff4-dev, libtiff-dev (<< 4.0.0-2)
 Description: Tag Image File Format library (TIFF), development files
