@@ -3,9 +3,6 @@
 export DEB_BUILD_HARDENING=1
 
 # Variables used by cdbs
-VERSION := $(shell dpkg-parsechangelog | \
-             awk '/Version:/ {print $$2}' | cut -d- -f 1)
-DEB_TAR_SRCDIR = tiff-$(VERSION)
 DEB_COMPRESS_EXCLUDE = html
 export CPPFLAGS = -D_REENTRANT
 
@@ -32,12 +29,8 @@ binary-post-install/libtiff5-dev::
 	sed -i "s,^dependency_libs=.*,dependency_libs=''," \
 	   debian/libtiff5-dev/usr/lib/*/*.la
 
-# Install lintian override files and create preinst
+# Create preinst
 binary-post-install/%::
-	if [ -f debian/$*.lintian ]; then \
-	    mkdir -p debian/$*/usr/share/lintian/overrides && \
-	    cp -p debian/$*.lintian debian/$*/usr/share/lintian/overrides/$*; \
-	fi
 	if [ "$*" != "libtiff5" ]; then \
 	    sed -e s/PKG/$*/g < debian/all-preinst > debian/$*.preinst; \
 	fi

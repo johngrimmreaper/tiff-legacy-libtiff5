@@ -1,3 +1,15 @@
+tiff (4.0.1-5) unstable; urgency=low
+
+  * Fix shlibs again.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sun, 22 Apr 2012 11:41:44 -0400
+
+tiff (4.0.1-4) unstable; urgency=low
+
+  * Use >= instead of > in shlibs file.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sun, 22 Apr 2012 10:57:02 -0400
+
 tiff (4.0.1-3) unstable; urgency=low
 
   * Support JBIG now that patents have expired. (Closes: #667835)
