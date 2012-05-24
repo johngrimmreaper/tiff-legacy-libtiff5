@@ -1,3 +1,11 @@
+tiff (4.0.1-7) unstable; urgency=low
+
+  * Add new temporary package libtiff5-alt-dev, which provides libtiff5
+    development files in a location that doesn't conflict with
+    libtiff4-dev.  See README.Debian for details.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Thu, 24 May 2012 15:24:36 -0400
+
 tiff (4.0.1-6) unstable; urgency=low
 
   * Include pkg-config files
