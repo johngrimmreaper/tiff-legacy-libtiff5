@@ -1,3 +1,10 @@
+tiff (4.0.1-8) unstable; urgency=low
+
+  * Call glFlush() in tiffgt to fix display problems.  From
+    https://bugs.launchpad.net/ubuntu/+source/tiff/+bug/797166.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 16 Jun 2012 21:20:04 -0400
+
 tiff (4.0.1-7) unstable; urgency=low
 
   * Add new temporary package libtiff5-alt-dev, which provides libtiff5
