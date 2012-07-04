@@ -1,3 +1,18 @@
+tiff (3.9.2-2ubuntu0.9) lucid-security; urgency=low
+
+  * SECURITY UPDATE: possible arbitrary code execution via buffer overflow
+    due to type-conversion flaw (LP: #1016324)
+    - debian/patches/CVE-2012-2088.patch: check for overflows in
+      libtiff/tif_strip.c and libtiff/tif_tile.c.
+    - CVE-2012-2088
+  * SECURITY UPDATE: possible arbitrary code execution via integer
+    overflows in tiff2pdf (LP: #1016324)
+    - debian/patches/CVE-2012-2113.patch: check for overflows in
+      tools/tiff2pdf.c.
+    - CVE-2012-2113
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Wed, 04 Jul 2012 11:03:33 -0400
+
 tiff (3.9.2-2ubuntu0.8) lucid-security; urgency=low
 
   * SECURITY UPDATE: denial of service and possible code execution via
