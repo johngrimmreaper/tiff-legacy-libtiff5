@@ -1,3 +1,13 @@
+tiff (3.8.2-7ubuntu3.13) hardy-security; urgency=low
+
+  * SECURITY UPDATE: possible arbitrary code execution via heap overflow
+    in tiff2pdf.
+    - debian/patches/z_CVE-2012-3401.patch: properly set t2p->t2p_error in
+      tools/tiff2pdf.c.
+    - CVE-2012-3401
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Mon, 16 Jul 2012 10:06:03 -0400
+
 tiff (3.8.2-7ubuntu3.12) hardy-security; urgency=low
 
   * SECURITY UPDATE: possible arbitrary code execution via buffer overflow
