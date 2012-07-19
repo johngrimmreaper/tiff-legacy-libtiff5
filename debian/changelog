@@ -1,3 +1,13 @@
+tiff (4.0.2-1ubuntu2) quantal; urgency=low
+
+  * SECURITY UPDATE: possible arbitrary code execution via heap overflow
+    in tiff2pdf.
+    - debian/patches/CVE-2012-3401.patch: properly set t2p->t2p_error in
+      tools/tiff2pdf.c.
+    - CVE-2012-3401
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Thu, 19 Jul 2012 10:04:36 -0400
+
 tiff (4.0.2-1ubuntu1) quantal; urgency=low
 
   * debian/control:
