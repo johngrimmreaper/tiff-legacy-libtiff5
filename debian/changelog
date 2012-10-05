@@ -1,3 +1,16 @@
+tiff (4.0.2-4) unstable; urgency=high
+
+  * Previous change was uploaded with the wrong CVE number.  I updated the
+    last changelog entry.  The correct CVE number is CVE-2012-4447.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 05 Oct 2012 17:33:44 -0400
+
+tiff (4.0.2-3) unstable; urgency=high
+
+  * Add fix for CVE-2012-4447, a buffer overrun.  (Closes: #688944)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Fri, 05 Oct 2012 17:04:38 -0400
+
 tiff (4.0.2-2) unstable; urgency=high
 
   * SECURITY UPDATE: possible arbitrary code execution via heap overflow
