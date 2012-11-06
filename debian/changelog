@@ -1,3 +1,10 @@
+tiff (4.0.2-4ubuntu1) raring; urgency=low
+
+  * Resynchronize on Debian, remaining change
+  * debian/control: Have libtiff5-dev Provide libtiff-dev
+
+ -- Sebastien Bacher <seb128@ubuntu.com>  Tue, 06 Nov 2012 13:21:39 +0100
+
 tiff (4.0.2-4) unstable; urgency=high
 
   * Previous change was uploaded with the wrong CVE number.  I updated the
