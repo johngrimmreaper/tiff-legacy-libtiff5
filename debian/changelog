@@ -1,3 +1,18 @@
+tiff (3.9.5-2ubuntu1.3) precise-security; urgency=low
+
+  * SECURITY UPDATE: denial of service and possible code execution via
+    PixarLog compression format
+    - debian/patches/CVE-2012-4447.patch: fix buffer size in
+      libtiff/tif_pixarlog.c.
+    - CVE-2012-4447
+  * SECURITY UPDATE: denial of service and possible code execution via
+    crafted PPM image
+    - debian/patches/CVE-2012-4564.patch: check scanline_size in
+      tools/ppm2tiff.c.
+    - CVE-2012-4564
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Wed, 14 Nov 2012 11:29:16 -0500
+
 tiff (3.9.5-2ubuntu1.2) precise-security; urgency=low
 
   * SECURITY UPDATE: possible arbitrary code execution via heap overflow
