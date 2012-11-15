@@ -1,3 +1,13 @@
+tiff (4.0.2-4ubuntu2) raring; urgency=low
+
+  * SECURITY UPDATE: denial of service and possible code execution via
+    crafted PPM image
+    - debian/patches/CVE-2012-4564.patch: check scanline_size in
+      tools/ppm2tiff.c.
+    - CVE-2012-4564
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Thu, 15 Nov 2012 08:56:17 -0500
+
 tiff (4.0.2-4ubuntu1) raring; urgency=low
 
   * Resynchronize on Debian, remaining change
