@@ -1,3 +1,13 @@
+tiff (3.8.2-7ubuntu3.16) hardy-security; urgency=low
+
+  * SECURITY UPDATE: denial of service and possible code execution via
+    PAGENUMBER, HALFTONEHINTS, YCBCRSUBSAMPLING, and DOTRANGE tags.
+    - debian/patches/z_CVE-2012-5581.patch: remove special cases of tags,
+      improve DOTRANGE tag case
+    - CVE-2012-5581
+
+ -- Seth Arnold <seth.arnold@canonical.com>  Mon, 03 Dec 2012 22:14:50 -0800
+
 tiff (3.8.2-7ubuntu3.14) hardy-security; urgency=low
 
   * SECURITY UPDATE: denial of service and possible code execution via
