@@ -1,3 +1,11 @@
+tiff (4.0.2-6) unstable; urgency=high
+
+  * Fix /usr/share/doc symlink to directory transition.  When upgrading
+    from very old versions (pre 3.8.2-8), /usr/share/doc may contain
+    symbolic links that should be removed.  (Closes: #687645)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 26 Jan 2013 12:28:19 -0500
+
 tiff (4.0.2-5) unstable; urgency=high
 
   * Add fix for CVE-2012-4564, a heap-buffer overflow.  Thanks Adrian La
