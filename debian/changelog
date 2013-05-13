@@ -1,3 +1,21 @@
+tiff (4.0.2-1ubuntu2.2) quantal-security; urgency=low
+
+  * SECURITY UPDATE: denial of service and possible code execution via heap
+    overflow in tp_process_jpeg_strip().
+    - debian/patches/CVE-2013-1960.patch: improve tp_process_jpeg_strip()
+      logic in tools/tiff2pdf.c.
+    - CVE-2013-1960
+  * SECURITY UPDATE: denial of service via stack overflow with malformed
+    image-length and resolution.
+    - debian/patches/CVE-2013-1961.patch: replace use of sprintf() with
+      snprintf() in contrib/dbs/xtiff/xtiff.c, libtiff/tif_codec.c,
+      libtiff/tif_dirinfo.c, tools/rgb2ycbcr.c, tools/tiff2bw.c,
+      tools/tiff2pdf.c, tools/tiff2ps.c, tools/tiffcrop.c,
+      tools/tiffdither.c.
+    - CVE-2013-1961
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Mon, 13 May 2013 10:43:48 -0400
+
 tiff (4.0.2-1ubuntu2.1) quantal-security; urgency=low
 
   * SECURITY UPDATE: denial of service and possible code execution via
