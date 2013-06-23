@@ -1,10 +1,20 @@
+tiff (4.0.3-1) unstable; urgency=low
+
+  * Acknowledge/incorporate NMU.  Thanks!
+  * New upstream version.  Patches incorporated:
+     CVE-2012-3401.patch
+     CVE-2012-4447.patch
+  * Add build dependency on autotools-dev to help porters.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sun, 23 Jun 2013 10:39:04 -0400
+
 tiff (4.0.2-6+nmu1) unstable; urgency=high
 
   * Non-maintainer upload by the Security Team.
   * Fix cve-2013-1960: heap-based buffer overlow in tiff2pdf
     (closes: #706675).
   * Fix cve-2013-1961: stack-based buffer overflow in tiff2pdf
-    (closes: #706674). 
+    (closes: #706674).
 
  -- Michael Gilbert <mgilbert@debian.org>  Mon, 17 Jun 2013 01:27:17 +0000
 
