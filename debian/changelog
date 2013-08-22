@@ -1,3 +1,10 @@
+tiff (4.0.3-2) unstable; urgency=high
+
+  * Incorporated fixes to security issues CVE-2013-4231, CVE-2013-4232.
+    (Closes: #719303)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Thu, 22 Aug 2013 11:52:58 -0400
+
 tiff (4.0.3-1) unstable; urgency=low
 
   * Acknowledge/incorporate NMU.  Thanks!
