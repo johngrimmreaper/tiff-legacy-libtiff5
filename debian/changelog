@@ -1,3 +1,21 @@
+tiff (4.0.2-6+deb7u2) stable-security; urgency=high
+
+  * Incorporated fixes to security issues CVE-2013-4231, CVE-2013-4232.
+    (Closes: #719303)
+  * Incorporated fix to CVE-2013-4244.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 24 Aug 2013 11:25:11 -0400
+
+tiff (4.0.2-6+deb7u1) stable-security; urgency=high
+
+  * Non-maintainer upload by the Security Team.
+  * Fix cve-2013-1960: heap-based buffer overlow in tiff2pdf
+    (closes: #706675).
+  * Fix cve-2013-1961: stack-based buffer overflow in tiff2pdf
+    (closes: #706674). 
+
+ -- Michael Gilbert <mgilbert@debian.org>  Mon, 17 Jun 2013 01:27:17 +0000
+
 tiff (4.0.2-6) unstable; urgency=high
 
   * Fix /usr/share/doc symlink to directory transition.  When upgrading
