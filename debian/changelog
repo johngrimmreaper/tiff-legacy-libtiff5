@@ -1,3 +1,9 @@
+tiff (4.0.3-3) unstable; urgency=high
+
+  * Incorporated fixes to security issues CVE-2013-4244.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 24 Aug 2013 11:20:00 -0400
+
 tiff (4.0.3-2) unstable; urgency=high
 
   * Incorporated fixes to security issues CVE-2013-4231, CVE-2013-4232.
