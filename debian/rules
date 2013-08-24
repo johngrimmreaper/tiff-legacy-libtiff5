@@ -16,6 +16,7 @@ include /usr/share/cdbs/1/class/autotools.mk
 
 DEB_CONFIGURE_USER_FLAGS = --with-docdir="\$${prefix}/share/doc/libtiff-doc" \
 	--libdir="\$${prefix}/lib/$(DEB_HOST_MULTIARCH)" \
+	--includedir="\$${prefix}/include/$(DEB_HOST_MULTIARCH)" \
 	--enable-ld-version-script
 
 clean::
@@ -45,9 +46,9 @@ binary-post-install/libtiff5-alt-dev::
 	sed -i "s,^dependency_libs=.*,dependency_libs=''," \
 	   debian/libtiff5-alt-dev/usr/lib/*/*.la
 	rm -rf debian/libtiff5-alt-dev/usr/share/man
-	mkdir debian/libtiff5-alt-dev/usr/include/libtiff5-alt
-	mv debian/libtiff5-alt-dev/usr/include/tiff* \
-	   debian/libtiff5-alt-dev/usr/include/libtiff5-alt
+	mkdir debian/libtiff5-alt-dev/usr/include/$(DEB_HOST_MULTIARCH)/libtiff5-alt
+	mv debian/libtiff5-alt-dev/usr/include/$(DEB_HOST_MULTIARCH)/tiff* \
+	   debian/libtiff5-alt-dev/usr/include/$(DEB_HOST_MULTIARCH)/libtiff5-alt
 	LDIR=$(wildcard debian/libtiff5-alt-dev/usr/lib/*); \
 	mkdir $$LDIR/libtiff5-alt; \
 	mv $$LDIR/lib* $$LDIR/libtiff5-alt; \

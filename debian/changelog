@@ -1,3 +1,9 @@
+tiff (4.0.3-4) unstable; urgency=low
+
+  * Complete Multi-Arch conversion for dev packages.  (Closes: #689085)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 24 Aug 2013 11:50:20 -0400
+
 tiff (4.0.3-3) unstable; urgency=high
 
   * Incorporated fixes to security issues CVE-2013-4244.
