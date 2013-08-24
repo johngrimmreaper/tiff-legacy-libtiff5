@@ -1,3 +1,21 @@
+tiff (3.9.4-5+squeeze10) oldstable-security; urgency=high
+
+  * Incorporated fixes to security issues CVE-2013-4231, CVE-2013-4232.
+    (Closes: #719303)
+  * Incorporated fix to CVE-2013-4244.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 24 Aug 2013 11:23:03 -0400
+
+tiff (3.9.4-5+squeeze9) oldstable-security; urgency=high
+
+  * Non-maintainer upload by the Security Team.
+  * Fix cve-2013-1960: heap-based buffer overlow in tiff2pdf
+    (closes: #706675).
+  * Fix cve-2013-1961: stack-based buffer overflow in tiff2pdf
+    (closes: #706674). 
+
+ -- Michael Gilbert <mgilbert@debian.org>  Mon, 17 Jun 2013 01:41:22 +0000
+
 tiff (3.9.4-5+squeeze8) stable-security; urgency=high
 
   * Add fix for CVE-2012-5581, reimplementing DOTRANGE handling to make it
