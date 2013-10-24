@@ -1,3 +1,10 @@
+tiff (4.0.3-5ubuntu1) trusty; urgency=low
+
+  * Merge from debian. Remaining changes:
+    - debian/control: Have libtiff5-dev Provide libtiff-dev
+
+ -- Jackson Doak <noskcaj@ubuntu.com>  Thu, 24 Oct 2013 19:37:42 +1100
+
 tiff (4.0.3-5) unstable; urgency=low
 
   * Replace shlibs file with symbols file
@@ -58,6 +65,41 @@ tiff (4.0.2-5) unstable; urgency=high
     Duca for doing all the work to prepare this upload.  (Closes: #692345)
 
  -- Jay Berkenbilt <qjb@debian.org>  Sat, 17 Nov 2012 12:40:25 -0500
+
+tiff (4.0.2-4ubuntu3) saucy; urgency=low
+
+  * SECURITY UPDATE: denial of service and possible code execution via heap
+    overflow in tp_process_jpeg_strip().
+    - debian/patches/CVE-2013-1960.patch: improve tp_process_jpeg_strip()
+      logic in tools/tiff2pdf.c.
+    - CVE-2013-1960
+  * SECURITY UPDATE: denial of service via stack overflow with malformed
+    image-length and resolution.
+    - debian/patches/CVE-2013-1961.patch: replace use of sprintf() with
+      snprintf() in contrib/dbs/xtiff/xtiff.c, libtiff/tif_codec.c,
+      libtiff/tif_dirinfo.c, tools/rgb2ycbcr.c, tools/tiff2bw.c,
+      tools/tiff2pdf.c, tools/tiff2ps.c, tools/tiffcrop.c,
+      tools/tiffdither.c.
+    - CVE-2013-1961
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Mon, 13 May 2013 10:34:05 -0400
+
+tiff (4.0.2-4ubuntu2) raring; urgency=low
+
+  * SECURITY UPDATE: denial of service and possible code execution via
+    crafted PPM image
+    - debian/patches/CVE-2012-4564.patch: check scanline_size in
+      tools/ppm2tiff.c.
+    - CVE-2012-4564
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Thu, 15 Nov 2012 08:56:17 -0500
+
+tiff (4.0.2-4ubuntu1) raring; urgency=low
+
+  * Resynchronize on Debian, remaining change
+  * debian/control: Have libtiff5-dev Provide libtiff-dev
+
+ -- Sebastien Bacher <seb128@ubuntu.com>  Tue, 06 Nov 2012 13:21:39 +0100
 
 tiff (4.0.2-4) unstable; urgency=high
 
