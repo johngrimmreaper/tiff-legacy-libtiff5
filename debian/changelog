@@ -1,3 +1,13 @@
+tiff (4.0.3-6) unstable; urgency=low
+
+  * Update standards to 3.9.5.  No changes required.
+  * libtiff4 -> libtiff5 transition.  libtiff5-dev now provides
+    libtiff-dev.  libtiff5-alt-dev and libtiff4-dev are transitional
+    packages that depend on libtiff5-dev.  They will both be removed
+    before jessie.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Wed, 04 Dec 2013 14:36:36 -0500
+
 tiff (4.0.3-5) unstable; urgency=low
 
   * Replace shlibs file with symbols file
