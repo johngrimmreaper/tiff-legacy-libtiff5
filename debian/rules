@@ -11,6 +11,7 @@ CPPFLAGS += -D_REENTRANT
 export CPPFLAGS
 
 # Include cdbs rules files.
+include /usr/share/cdbs/1/rules/autoreconf.mk
 include /usr/share/cdbs/1/rules/debhelper.mk
 include /usr/share/cdbs/1/class/autotools.mk
 
