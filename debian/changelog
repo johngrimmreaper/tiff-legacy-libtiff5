@@ -1,3 +1,9 @@
+tiff (4.0.3-7) unstable; urgency=medium
+
+  * Use dh-autoreconf to support new architectures in Ubuntu.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Mon, 23 Dec 2013 09:58:47 -0500
+
 tiff (4.0.3-6) unstable; urgency=low
 
   * Update standards to 3.9.5.  No changes required.
