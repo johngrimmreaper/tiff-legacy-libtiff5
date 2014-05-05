@@ -1,3 +1,13 @@
+tiff (4.0.3-8ubuntu1) utopic; urgency=medium
+
+  * SECURITY UPDATE: denial of service and possible code execution in
+    gif2tiff tool
+    - debian/patches/CVE-2013-4243.patch: check width and height in
+      tools/gif2tiff.c.
+    - CVE-2013-4243
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Mon, 05 May 2014 15:02:45 -0400
+
 tiff (4.0.3-8) unstable; urgency=medium
 
   * Remove libtiff5-alt-dev transitional package now that no one is
