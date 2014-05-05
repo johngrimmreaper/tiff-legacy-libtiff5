@@ -1,3 +1,26 @@
+tiff (4.0.2-4ubuntu3.1) saucy-security; urgency=medium
+
+  * SECURITY UPDATE: denial of service via buffer overflow in gif2tiff
+    - debian/patches/CVE-2013-4231.patch: validate datasize in
+      tools/gif2tiff.c.
+    - CVE-2013-4231
+  * SECURITY UPDATE: denial of service via use-after-free in tiff2pdf
+    - debian/patches/CVE-2013-4232.patch: properly exit on error in
+      tools/tiff2pdf.c.
+    - CVE-2013-4232
+  * SECURITY UPDATE: denial of service and possible code execution in
+    gif2tiff tool
+    - debian/patches/CVE-2013-4243.patch: check width and height in
+      tools/gif2tiff.c.
+    - CVE-2013-4243
+  * SECURITY UPDATE: denial of service and possible code execution in
+    gif2tiff tool LZW decompressor
+    - debian/patches/CVE-2013-4244.patch: validate code size in
+      tools/gif2tiff.c.
+    - CVE-2013-4244
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Mon, 05 May 2014 15:30:09 -0400
+
 tiff (4.0.2-4ubuntu3) saucy; urgency=low
 
   * SECURITY UPDATE: denial of service and possible code execution via heap
