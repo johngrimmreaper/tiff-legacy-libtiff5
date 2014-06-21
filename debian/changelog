@@ -1,3 +1,10 @@
+tiff (4.0.2-6+deb7u3) stable-security; urgency=high
+
+  * Fix for CVE-2013-4243 (validation for gif2tiff) from Red Hat. (Closes:
+    #742917)
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sat, 21 Jun 2014 18:12:58 -0400
+
 tiff (4.0.2-6+deb7u2) stable-security; urgency=high
 
   * Incorporated fixes to security issues CVE-2013-4231, CVE-2013-4232.
