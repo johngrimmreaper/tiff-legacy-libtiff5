@@ -1,3 +1,12 @@
+tiff (4.0.3-10) unstable; urgency=medium
+
+  * Remove libtiff4-dev, completing the tiff transition. Packages that
+    still declare build dependencies on libtiff4-dev must now build depend
+    on libtiff-dev instead, or if a versioned dependency is required,
+    libtiff5-dev with a specific version.
+
+ -- Jay Berkenbilt <qjb@debian.org>  Sun, 29 Jun 2014 17:32:18 -0400
+
 tiff (4.0.3-9) unstable; urgency=medium
 
   * Fix for CVE-2013-4243 (validation for gif2tiff) from Red Hat. (Closes:
