@@ -1,3 +1,9 @@
+tiff (4.0.3-10build1) utopic; urgency=medium
+
+  * No-change rebuild to get debug symbols on all architectures.
+
+ -- Brian Murray <brian@ubuntu.com>  Tue, 21 Oct 2014 13:48:40 -0700
+
 tiff (4.0.3-10) unstable; urgency=medium
 
   * Remove libtiff4-dev, completing the tiff transition. Packages that
