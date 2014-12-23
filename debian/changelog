@@ -1,3 +1,10 @@
+tiff (4.0.3-11) unstable; urgency=medium
+
+  * Don't crash on JPEG => non-JPEG conversion (Closes: #741451)
+  * Thanks Tomasz Buchert <tomasz.buchert@inria.fr> for preparing the fix!
+
+ -- Jay Berkenbilt <qjb@debian.org>  Tue, 23 Dec 2014 15:51:40 -0500
+
 tiff (4.0.3-10) unstable; urgency=medium
 
   * Remove libtiff4-dev, completing the tiff transition. Packages that
