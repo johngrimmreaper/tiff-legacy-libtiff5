@@ -1,3 +1,11 @@
+tiff (4.0.3-12.1) unstable; urgency=medium
+
+  * NMU as discussed with Ondrej, the future adopter of tiff
+  * Fix multiple security issues, exact details will be recorded in the
+    Debian security tracker
+
+ -- Moritz Muehlenhoff <jmm@debian.org>  Sat, 21 Feb 2015 13:06:08 +0100
+
 tiff (4.0.3-12) unstable; urgency=high
 
   * Fix integer overflow in bmp2tiff. CVE-2014-9330. (Closes: #773987)
