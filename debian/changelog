@@ -1,3 +1,9 @@
+tiff (4.0.3-12.2) unstable; urgency=medium
+
+  * Add another patch for CVE-2014-8128 (Bug #2501)
+
+ -- Moritz Muehlenhoff <jmm@debian.org>  Fri, 13 Mar 2015 23:54:02 +0100
+
 tiff (4.0.3-12.1) unstable; urgency=medium
 
   * NMU as discussed with Ondrej, the future adopter of tiff
