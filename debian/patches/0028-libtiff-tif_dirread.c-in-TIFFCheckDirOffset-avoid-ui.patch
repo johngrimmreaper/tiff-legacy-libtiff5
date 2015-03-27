@@ -1,0 +1,38 @@
+From: erouault <erouault>
+Date: Sat, 3 Jan 2015 18:03:40 +0000
+Subject: * libtiff/tif_dirread.c: in TIFFCheckDirOffset(),
+ avoid uint16 overflow when reading more than 65535 directories,
+ and effectively error out when reaching that limit.
+
+---
+ libtiff/tif_dirread.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/libtiff/tif_dirread.c b/libtiff/tif_dirread.c
+index 5bfb95b..a0958c9 100644
+--- a/libtiff/tif_dirread.c
++++ b/libtiff/tif_dirread.c
+@@ -4390,6 +4390,11 @@ TIFFCheckDirOffset(TIFF* tif, uint64 diroff)
+ 
+ 	if (diroff == 0)			/* no more directories */
+ 		return 0;
++	if (tif->tif_dirnumber == 65535) {
++	    TIFFErrorExt(tif->tif_clientdata, "TIFFCheckDirOffset",
++			 "Cannot handle more than 65535 TIFF directories");
++	    return 0;
++	}
+ 
+ 	for (n = 0; n < tif->tif_dirnumber && tif->tif_dirlist; n++) {
+ 		if (tif->tif_dirlist[n] == diroff)
+@@ -4409,7 +4414,10 @@ TIFFCheckDirOffset(TIFF* tif, uint64 diroff)
+ 		    tif->tif_dirnumber, 2 * sizeof(uint64), "for IFD list");
+ 		if (!new_dirlist)
+ 			return 0;
+-		tif->tif_dirlistsize = 2 * tif->tif_dirnumber;
++		if( tif->tif_dirnumber >= 32768 )
++		    tif->tif_dirlistsize = 65535;
++		else
++		    tif->tif_dirlistsize = 2 * tif->tif_dirnumber;
+ 		tif->tif_dirlist = new_dirlist;
+ 	}
+ 

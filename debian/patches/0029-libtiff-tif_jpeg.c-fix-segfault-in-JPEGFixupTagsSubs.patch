@@ -1,0 +1,21 @@
+From: erouault <erouault>
+Date: Thu, 20 Nov 2014 14:34:51 +0000
+Subject: * libtiff/tif_jpeg.c: fix segfault in JPEGFixupTagsSubsampling() on
+ corrupted image where tif->tif_dir.td_stripoffset == NULL (bug #2471)
+
+---
+ libtiff/tif_jpeg.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/libtiff/tif_jpeg.c b/libtiff/tif_jpeg.c
+index 3c8d3bf..612059a 100644
+--- a/libtiff/tif_jpeg.c
++++ b/libtiff/tif_jpeg.c
+@@ -729,6 +729,7 @@ JPEGFixupTagsSubsampling(TIFF* tif)
+         _TIFFFillStriles( tif );
+         
+         if( tif->tif_dir.td_stripbytecount == NULL
++            || tif->tif_dir.td_stripoffset == NULL
+             || tif->tif_dir.td_stripbytecount[0] == 0 )
+         {
+             /* Do not even try to check if the first strip/tile does not

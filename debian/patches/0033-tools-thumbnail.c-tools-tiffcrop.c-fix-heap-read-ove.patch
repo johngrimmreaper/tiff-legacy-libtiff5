@@ -1,0 +1,67 @@
+From: erouault <erouault>
+Date: Sun, 7 Dec 2014 22:33:06 +0000
+Subject: tools/thumbnail.c,
+ tools/tiffcrop.c: fix heap read over-run found with Valgrind and
+ Address Sanitizer on test suite
+
+---
+ tools/thumbnail.c | 7 ++++++-
+ tools/tiffcrop.c  | 9 +++++++--
+ 2 files changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/tools/thumbnail.c b/tools/thumbnail.c
+index a2be9b4..8026997 100644
+--- a/tools/thumbnail.c
++++ b/tools/thumbnail.c
+@@ -610,12 +610,17 @@ generateThumbnail(TIFF* in, TIFF* out)
+     rowsize = TIFFScanlineSize(in);
+     rastersize = sh * rowsize;
+     fprintf(stderr, "rastersize=%u\n", (unsigned int)rastersize);
+-    raster = (unsigned char*)_TIFFmalloc(rastersize);
++	/* +3 : add a few guard bytes since setrow() can read a bit */
++	/* outside buffer */
++    raster = (unsigned char*)_TIFFmalloc(rastersize+3);
+     if (!raster) {
+ 	    TIFFError(TIFFFileName(in),
+ 		      "Can't allocate space for raster buffer.");
+ 	    return 0;
+     }
++    raster[rastersize] = 0;
++    raster[rastersize+1] = 0;
++    raster[rastersize+2] = 0;
+     rp = raster;
+     for (s = 0; s < ns; s++) {
+ 	(void) TIFFReadEncodedStrip(in, s, rp, -1);
+diff --git a/tools/tiffcrop.c b/tools/tiffcrop.c
+index a9c3f3b..0492333 100644
+--- a/tools/tiffcrop.c
++++ b/tools/tiffcrop.c
+@@ -6001,8 +6001,10 @@ loadImage(TIFF* in, struct image_data *image, struct dump_opts *dump, unsigned c
+     }
+  
+   read_buff = *read_ptr;
++  /* +3 : add a few guard bytes since reverseSamples16bits() can read a bit */
++  /* outside buffer */
+   if (!read_buff)
+-    read_buff = (unsigned char *)_TIFFmalloc(buffsize);
++    read_buff = (unsigned char *)_TIFFmalloc(buffsize+3);
+   else
+     {
+     if (prev_readsize < buffsize)
+@@ -6011,12 +6013,15 @@ loadImage(TIFF* in, struct image_data *image, struct dump_opts *dump, unsigned c
+       if (!new_buff)
+         {
+ 	free (read_buff);
+-        read_buff = (unsigned char *)_TIFFmalloc(buffsize);
++        read_buff = (unsigned char *)_TIFFmalloc(buffsize+3);
+         }
+       else
+         read_buff = new_buff;
+       }
+     }
++  read_buff[buffsize] = 0;
++  read_buff[buffsize+1] = 0;
++  read_buff[buffsize+2] = 0;
+ 
+   if (!read_buff)
+     {
