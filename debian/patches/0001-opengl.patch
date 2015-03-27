@@ -1,0 +1,20 @@
+From: Jay Berkenbilt <qjb@debian.org>
+Date: Fri, 27 Mar 2015 11:49:34 +0100
+Subject: opengl
+
+---
+ tools/tiffgt.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/tools/tiffgt.c b/tools/tiffgt.c
+index de42039..942a03c 100644
+--- a/tools/tiffgt.c
++++ b/tools/tiffgt.c
+@@ -287,6 +287,7 @@ static void
+ raster_draw(void)
+ {
+   glDrawPixels(img.width, img.height, GL_RGBA, GL_UNSIGNED_BYTE, (const GLvoid *) raster);
++  glFlush();
+ }
+ 
+ static void

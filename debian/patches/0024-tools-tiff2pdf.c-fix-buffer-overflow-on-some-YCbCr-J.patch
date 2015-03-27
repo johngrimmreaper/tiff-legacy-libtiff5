@@ -1,0 +1,26 @@
+From: erouault <erouault>
+Date: Wed, 24 Dec 2014 16:32:28 +0000
+Subject: * tools/tiff2pdf.c: fix buffer overflow on some YCbCr JPEG
+ compressed images. http://bugzilla.maptools.org/show_bug.cgi?id=2445
+
+---
+ tools/tiff2pdf.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/tools/tiff2pdf.c b/tools/tiff2pdf.c
+index e1f3bd5..78d43d0 100644
+--- a/tools/tiff2pdf.c
++++ b/tools/tiff2pdf.c
+@@ -1958,9 +1958,11 @@ void t2p_read_tiff_size(T2P* t2p, TIFF* input){
+ 			}
+ 			for(i=0;i<stripcount;i++){
+ 				k = checkAdd64(k, sbc[i], t2p);
+-				k -=4; /* don't use SOI or EOI of strip */
++				k -=2; /* don't use EOI of strip */
++				k +=2; /* add space for restart marker */
+ 			}
+ 			k = checkAdd64(k, 2, t2p); /* use EOI of last strip */
++			k = checkAdd64(k, 6, t2p); /* for DRI marker of first strip */
+ 			t2p->tiff_datasize = (tsize_t) k;
+ 			if ((uint64) t2p->tiff_datasize != k) {
+ 				TIFFError(TIFF2PDF_MODULE, "Integer overflow");
