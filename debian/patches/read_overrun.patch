@@ -1,0 +1,68 @@
+From 5ef99cbffd5d5042fbd11f5e36d1b602e58c578d Mon Sep 17 00:00:00 2001
+From: erouault <erouault>
+Date: Sun, 7 Dec 2014 22:33:06 +0000
+Subject: [PATCH] tools/thumbnail.c, tools/tiffcrop.c: fix heap read over-run
+ found with Valgrind and Address Sanitizer on test suite
+
+---
+ ChangeLog         | 5 +++++
+ tools/thumbnail.c | 7 ++++++-
+ tools/tiffcrop.c  | 9 +++++++--
+ 3 files changed, 18 insertions(+), 3 deletions(-)
+
+Index: tiff-3.9.2/tools/thumbnail.c
+===================================================================
+--- tiff-3.9.2.orig/tools/thumbnail.c	2015-03-30 09:32:56.093604223 -0400
++++ tiff-3.9.2/tools/thumbnail.c	2015-03-30 09:32:56.089604185 -0400
+@@ -590,12 +590,17 @@
+     rowsize = TIFFScanlineSize(in);
+     rastersize = sh * rowsize;
+     fprintf(stderr, "rastersize=%u\n", (unsigned int)rastersize);
+-    raster = (unsigned char*)_TIFFmalloc(rastersize);
++	/* +3 : add a few guard bytes since setrow() can read a bit */
++	/* outside buffer */
++    raster = (unsigned char*)_TIFFmalloc(rastersize+3);
+     if (!raster) {
+ 	    TIFFError(TIFFFileName(in),
+ 		      "Can't allocate space for raster buffer.");
+ 	    return 0;
+     }
++    raster[rastersize] = 0;
++    raster[rastersize+1] = 0;
++    raster[rastersize+2] = 0;
+     rp = raster;
+     for (s = 0; s < ns; s++) {
+ 	(void) TIFFReadEncodedStrip(in, s, rp, -1);
+Index: tiff-3.9.2/tools/tiffcrop.c
+===================================================================
+--- tiff-3.9.2.orig/tools/tiffcrop.c	2015-03-30 09:32:56.093604223 -0400
++++ tiff-3.9.2/tools/tiffcrop.c	2015-03-30 09:32:56.089604185 -0400
+@@ -5809,8 +5809,10 @@
+     }
+ 
+   read_buff = *read_ptr;
++  /* +3 : add a few guard bytes since reverseSamples16bits() can read a bit */
++  /* outside buffer */
+   if (!read_buff)
+-    read_buff = (unsigned char *)_TIFFmalloc(buffsize);
++    read_buff = (unsigned char *)_TIFFmalloc(buffsize+3);
+   else
+     {
+     if (prev_readsize < buffsize)
+@@ -5819,12 +5821,15 @@
+       if (!new_buff)
+         {
+ 	free (read_buff);
+-        read_buff = (unsigned char *)_TIFFmalloc(buffsize);
++        read_buff = (unsigned char *)_TIFFmalloc(buffsize+3);
+         }
+       else
+         read_buff = new_buff;
+       }
+     }
++  read_buff[buffsize] = 0;
++  read_buff[buffsize+1] = 0;
++  read_buff[buffsize+2] = 0;
+ 
+   if (!read_buff)
+     {
