@@ -34,6 +34,8 @@
 # include <unistd.h>
 #endif
 
+#include "tiffiop.h"
+
 #ifdef HAVE_FCNTL_H
 # include <fcntl.h>
 #endif
@@ -285,7 +287,7 @@ ReadDirectory(int fd, unsigned ix, off_t off)
 	}
 	if (swabflag)
 		TIFFSwabShort(&dircount);
-	dir = (TIFFDirEntry *)_TIFFmalloc(dircount * sizeof (TIFFDirEntry));
+	dir = (TIFFDirEntry *)_TIFFmalloc(TIFFSafeMultiply(tsize_t,dircount,sizeof (TIFFDirEntry)));
 	if (dir == NULL) {
 		Fatal("No space for TIFF directory");
 		goto done;
