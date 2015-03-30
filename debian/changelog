@@ -1,3 +1,15 @@
+tiff (4.0.3-12.3ubuntu1) vivid; urgency=medium
+
+  * SECURITY UPDATE: Backport more security-relevant commits
+    - debian/patches/CVE-2014-81xx-9.patch
+    - debian/patches/CVE-2014-9655-1.patch
+    - debian/patches/CVE-2014-9655-3.patch
+    - debian/patches/read_overrun.patch
+    - debian/patches/estimatestripbytecounts_return_code.patch
+    - debian/patches/CVE-2014-8130.patch
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Mon, 30 Mar 2015 10:19:49 -0400
+
 tiff (4.0.3-12.3) unstable; urgency=medium
 
   * Add another (final) patch for CVE-2014-8128 (Bug #2499). Thanks to
