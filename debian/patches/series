@@ -20,7 +20,7 @@ CVE-2014-81xx-11.patch
 CVE-2014-9655-1.patch
 CVE-2014-9655-2.patch
 CVE-2014-9655-3.patch
-CVE-2014-8128-5.patch
+#CVE-2014-8128-5.patch
 read_overrun.patch
 estimatestripbytecounts_return_code.patch
 CVE-2014-8130.patch
