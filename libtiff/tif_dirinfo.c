@@ -270,10 +270,6 @@ tiffFieldInfo[] = {
       0,	0,	"StoNits" },
     { TIFFTAG_INTEROPERABILITYIFD, 1, 1, TIFF_LONG,	FIELD_CUSTOM,
       0,	0,	"InteroperabilityIFDOffset" },
-    { TIFFTAG_CONSECUTIVEBADFAXLINES, 1, 1, TIFF_LONG,  FIELD_CUSTOM,
-      1,	0,	"ConsecutiveBadFaxLines" },
-    { TIFFTAG_PREDICTOR, 1, 1,		TIFF_SHORT,	FIELD_CUSTOM,
-      0,	0,	"Predictor" },
 /* begin DNG tags */
     { TIFFTAG_DNGVERSION,	4, 4,	TIFF_BYTE,	FIELD_CUSTOM, 
       0,	0,	"DNGVersion" },
