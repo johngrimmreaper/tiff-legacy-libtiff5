@@ -1,3 +1,12 @@
+tiff (4.0.3-12.3ubuntu2) vivid; urgency=medium
+
+  * SECURITY REGRESSION: regression when saving TIFF files with compression
+    predictor (LP: #1439186)
+    - debian/patches/CVE-2014-8128-5.patch: disable until proper upstream
+      fix is available.
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Wed, 01 Apr 2015 14:02:39 -0400
+
 tiff (4.0.3-12.3ubuntu1) vivid; urgency=medium
 
   * SECURITY UPDATE: Backport more security-relevant commits
