@@ -1,3 +1,15 @@
+tiff (4.0.3-13) unstable; urgency=medium
+
+  * Thanks Jay for maintaining tiff for so long
+  * Add me as a new maintainer, and add László Böszörményi to Uploaders
+  * Cleanup debian a bit:
+   - Run wrap-and-sortize -a)
+   - Update d/copyright to Copyright Format 1.0
+   - Remove files related to libtiff4->libtiff5 transition
+  * Add C++ symbols file for libtiffxx5
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 05 May 2015 08:37:59 +0200
+
 tiff (4.0.3-12.3) unstable; urgency=medium
 
   * Add another (final) patch for CVE-2014-8128 (Bug #2499). Thanks to

@@ -1,8 +1,21 @@
 Source: tiff
 Section: libs
 Priority: optional
-Maintainer: Jay Berkenbilt <qjb@debian.org>
-Build-Depends: cdbs (>= 0.4.106~), debhelper (>> 9), dh-autoreconf, dpkg-dev (>= 1.16.1~), autotools-dev, zlib1g-dev, libjpeg-dev, libxmu-dev, libglu1-mesa-dev, freeglut3-dev, libxi-dev, libjbig-dev, liblzma-dev
+Maintainer: Ondřej Surý <ondrej@debian.org>
+Uploaders: László Böszörményi <gcs@debian.org>
+Build-Depends: autotools-dev,
+               cdbs (>= 0.4.106~),
+               debhelper (>> 9),
+               dh-autoreconf,
+               dpkg-dev (>= 1.16.1~),
+               freeglut3-dev,
+               libglu1-mesa-dev,
+               libjbig-dev,
+               libjpeg-dev,
+               liblzma-dev,
+               libxi-dev,
+               libxmu-dev,
+               zlib1g-dev
 Standards-Version: 3.9.5
 Homepage: http://libtiff.maptools.org
 
@@ -10,7 +23,8 @@ Package: libtiff5
 Architecture: any
 Multi-Arch: same
 Pre-Depends: ${misc:Pre-Depends}
-Depends: ${misc:Depends}, ${shlibs:Depends}
+Depends: ${misc:Depends},
+         ${shlibs:Depends}
 Description: Tag Image File Format (TIFF) library
  libtiff is a library providing support for the Tag Image File Format
  (TIFF), a widely used format for storing image data.  This package
@@ -20,7 +34,8 @@ Package: libtiffxx5
 Architecture: any
 Multi-Arch: same
 Pre-Depends: ${misc:Pre-Depends}
-Depends: ${misc:Depends}, ${shlibs:Depends}
+Depends: ${misc:Depends},
+         ${shlibs:Depends}
 Description: Tag Image File Format (TIFF) library -- C++ interface
  libtiff is a library providing support for the Tag Image File Format
  (TIFF), a widely used format for storing image data.  This package
@@ -31,9 +46,18 @@ Section: libdevel
 Architecture: any
 Multi-Arch: same
 Pre-Depends: ${misc:Pre-Depends}
-Depends: ${misc:Depends}, libtiff5 (= ${binary:Version}), libtiffxx5 (= ${binary:Version}), libc6-dev | libc-dev, zlib1g-dev, libjpeg-dev, libjbig-dev, liblzma-dev
-Replaces: libtiff5-alt-dev (<< 4.0.3-6~), libtiff4-dev (<< 4.0.3-6~)
-Conflicts: libtiff5-alt-dev (<< 4.0.3-6~), libtiff4-dev (<< 4.0.3-6~)
+Depends: libc6-dev | libc-dev,
+         libjbig-dev,
+         libjpeg-dev,
+         liblzma-dev,
+         libtiff5 (= ${binary:Version}),
+         libtiffxx5 (= ${binary:Version}),
+         zlib1g-dev,
+         ${misc:Depends}
+Replaces: libtiff4-dev (<< 4.0.3-6~),
+          libtiff5-alt-dev (<< 4.0.3-6~)
+Conflicts: libtiff4-dev (<< 4.0.3-6~),
+           libtiff5-alt-dev (<< 4.0.3-6~)
 Provides: libtiff-dev
 Description: Tag Image File Format library (TIFF), development files
  libtiff is a library providing support for the Tag Image File Format
@@ -43,7 +67,8 @@ Description: Tag Image File Format library (TIFF), development files
 Package: libtiff-tools
 Section: graphics
 Architecture: any
-Depends: ${misc:Depends}, ${shlibs:Depends}
+Depends: ${misc:Depends},
+         ${shlibs:Depends}
 Suggests: libtiff-opengl
 Description: TIFF manipulation and conversion tools
  libtiff is a library providing support for the Tag Image File Format
@@ -55,7 +80,8 @@ Description: TIFF manipulation and conversion tools
 Package: libtiff-opengl
 Section: graphics
 Architecture: any
-Depends: ${misc:Depends}, ${shlibs:Depends}
+Depends: ${misc:Depends},
+         ${shlibs:Depends}
 Description: TIFF manipulation and conversion tools
  libtiff is a library providing support for the Tag Image File Format
  (TIFF), a widely used format for storing image data.  This package
