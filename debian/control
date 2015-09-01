@@ -2,12 +2,10 @@ Source: tiff
 Section: libs
 Priority: optional
 Maintainer: Ondřej Surý <ondrej@debian.org>
-Uploaders: László Böszörményi <gcs@debian.org>
+Uploaders: Laszlo Boszormenyi (GCS) <gcs@debian.org>
 Build-Depends: autotools-dev,
-               cdbs (>= 0.4.106~),
                debhelper (>> 9),
                dh-autoreconf,
-               dpkg-dev (>= 1.16.1~),
                freeglut3-dev,
                libglu1-mesa-dev,
                libjbig-dev,
@@ -16,8 +14,10 @@ Build-Depends: autotools-dev,
                libxi-dev,
                libxmu-dev,
                zlib1g-dev
-Standards-Version: 3.9.5
+Standards-Version: 3.9.6
 Homepage: http://libtiff.maptools.org
+Vcs-Git: git://anonscm.debian.org/collab-maint/tiff.git
+Vcs-Browser: http://anonscm.debian.org/gitweb/?p=collab-maint/tiff.git
 
 Package: libtiff5
 Architecture: any
