@@ -32,3 +32,6 @@
 0032-tools-tiff2pdf.c-t2p_read_tiff_init-TIFFTAG_TRANSFER.patch
 0033-tools-thumbnail.c-tools-tiffcrop.c-fix-heap-read-ove.patch
 0034-tools-tiff2pdf.c-Assure-that-memory-size-calculation.patch
+0035-CVE-2015-8665_and_CVE-2015-8683.patch
+0036-CVE-2015-8781_CVE-2015-8782_CVE-2015-8783.patch
+0037-CVE-2015-8784.patch
