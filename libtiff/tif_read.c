@@ -243,7 +243,7 @@ TIFFReadRawStrip(TIFF* tif, tstrip_t strip, tdata_t buf, tsize_t size)
 		return ((tsize_t) -1);
 	}
 	bytecount = td->td_stripbytecount[strip];
-	if (bytecount <= 0) {
+	if ((int64)bytecount <= 0) {
 		TIFFErrorExt(tif->tif_clientdata, tif->tif_name,
 		    "%lu: Invalid strip byte count, strip %lu",
 		    (unsigned long) bytecount, (unsigned long) strip);
@@ -273,7 +273,7 @@ TIFFFillStrip(TIFF* tif, tstrip_t strip)
 		 * So we are using uint32 instead of tsize_t here.
 		 */
 		uint32 bytecount = td->td_stripbytecount[strip];
-		if (bytecount <= 0) {
+		if ((int64)bytecount <= 0) {
 			TIFFErrorExt(tif->tif_clientdata, module,
 			    "%s: Invalid strip byte count %lu, strip %lu",
 			    tif->tif_name, (unsigned long) bytecount,
@@ -508,7 +508,7 @@ TIFFFillTile(TIFF* tif, ttile_t tile)
 		 * So we are using uint32 instead of tsize_t here.
 		 */
 		uint32 bytecount = td->td_stripbytecount[tile];
-		if (bytecount <= 0) {
+		if ((int64)bytecount <= 0) {
 			TIFFErrorExt(tif->tif_clientdata, tif->tif_name,
 			    "%lu: Invalid tile byte count, tile %lu",
 			    (unsigned long) bytecount, (unsigned long) tile);
