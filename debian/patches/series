@@ -26,3 +26,6 @@ CVE-2014-9655-3.patch
 read_overrun.patch
 estimatestripbytecounts_return_code.patch
 CVE-2014-8130.patch
+CVE-2015-8665-8683.patch
+CVE-2015-8781-8782-8783.patch
+CVE-2015-8784.patch

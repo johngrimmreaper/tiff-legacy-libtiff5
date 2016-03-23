@@ -1,3 +1,23 @@
+tiff (4.0.3-12.3ubuntu2.1) wily-security; urgency=medium
+
+  * SECURITY UPDATE: out-of-bounds reads in TIFFRGBAImage
+    - debian/patches/CVE-2015-8665-8683.patch: fix out-of-bounds reads in
+      libtiff/tif_getimage.c.
+    - CVE-2015-8665
+    - CVE-2015-8683
+  * SECURITY UPDATE: out-of-bounds writes in decode function
+    - debian/patches/CVE-2015-8781-8782-8783.patch: fix out-of-bounds
+      writes and an out-of-bounds read in libtiff/tif_luv.c.
+    - CVE-2015-8781
+    - CVE-2015-8782
+    - CVE-2015-8783
+  * SECURITY UPDATE: out-of-bounds write in NeXTDecode()
+    - debian/patches/CVE-2015-8784.patch: fix out-of-bounds write in
+      libtiff/tif_next.c.
+    - CVE-2015-8784
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Wed, 23 Mar 2016 10:23:06 -0400
+
 tiff (4.0.3-12.3ubuntu2) vivid; urgency=medium
 
   * SECURITY REGRESSION: regression when saving TIFF files with compression
