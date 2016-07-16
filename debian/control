@@ -1,8 +1,8 @@
 Source: tiff
 Section: libs
 Priority: optional
-Maintainer: Ondřej Surý <ondrej@debian.org>
-Uploaders: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Uploaders: Ondřej Surý <ondrej@debian.org>
 Build-Depends: autotools-dev,
                debhelper (>> 9),
                dh-autoreconf,
@@ -14,7 +14,7 @@ Build-Depends: autotools-dev,
                libxi-dev,
                libxmu-dev,
                zlib1g-dev
-Standards-Version: 3.9.6
+Standards-Version: 3.9.8
 Homepage: http://libtiff.maptools.org
 Vcs-Git: git://anonscm.debian.org/collab-maint/tiff.git
 Vcs-Browser: http://anonscm.debian.org/gitweb/?p=collab-maint/tiff.git

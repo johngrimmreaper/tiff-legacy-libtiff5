@@ -1,3 +1,7 @@
 01-CVE-2015-8665_and_CVE-2015-8683.patch
 02-fix_potential_out-of-bound_writes_in_decode_functions.patch
 03-fix_potential_out-of-bound_write_in_NeXTDecode.patch
+04-CVE-2016-5314_CVE-2016-5316_CVE-2016-5320_CVE-2016-5875.patch
+05-CVE-2016-6223.patch
+06-CVE-2016-5321.patch
+07-CVE-2016-5323.patch
