@@ -1,3 +1,8 @@
+2016-08-15 Even Rouault <even.rouault at spatialys.com>
+
+	* tools/rgb2ycbcr.c: validate values of -v and -h parameters to
+	avoid potential divide by zero. Fixes CVE-2016-3623 (bugzilla #2569)
+
 2016-07-11 Even Rouault <even.rouault at spatialys.com>
 
 	* tools/tiffcrop.c: Avoid access outside of stack allocated array
