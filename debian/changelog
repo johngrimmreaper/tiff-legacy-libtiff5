@@ -1,3 +1,20 @@
+tiff (4.0.6-3) unstable; urgency=high
+
+  * Fix architecture independent only build (closes: #806118).
+  * Fix CVE-2015-8668 , CVE-2016-3619 , CVE-2016-3620 (closes: #820363),
+    CVE-2016-3621 (closes: #820364) and CVE-2016-5319 with removing bmp2tiff
+    (closes: #820364).
+  * Fix CVE-2016-3186 and CVE-2016-5102 with removing gif2tiff.
+  * Fix CVE-2016-3631 (closes: #820366), CVE-2016-3632 , CVE-2016-3633 ,
+    CVE-2016-3634 and CVE-2016-8331 with removing thumbnail.
+  * Backport upstream fix for CVE-2016-3623 and CVE-2016-3624 .
+  * Backport upstream fix for CVE-2016-5652 (closes: #842361).
+  * Backport upstream fix for CVE-2016-3658 .
+  * Removed vulnerable, unsupported tools (closes: #827484, #842046).
+  * Comment out Vcs fields for now.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Mon, 31 Oct 2016 15:56:56 +0000
+
 tiff (4.0.6-2) unstable; urgency=high
 
   * Backport fix for the following vulnerabilities:
