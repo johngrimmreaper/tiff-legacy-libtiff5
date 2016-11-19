@@ -199,14 +199,12 @@ libtiff.so.5 libtiff5 #MINVER#
  _TIFFDefaultTileSize@LIBTIFF_4.0 4.0.3
  _TIFFFax3fillruns@LIBTIFF_4.0 4.0.3
  _TIFFFillStriles@LIBTIFF_4.0 4.0.3
- _TIFFFindFieldByName@LIBTIFF_4.0 4.0.3
  _TIFFFindOrRegisterField@LIBTIFF_4.0 4.0.3
  _TIFFGetExifFields@LIBTIFF_4.0 4.0.3
  _TIFFGetFields@LIBTIFF_4.0 4.0.3
  _TIFFMergeFields@LIBTIFF_4.0 4.0.3
  _TIFFMultiply32@LIBTIFF_4.0 4.0.3
  _TIFFMultiply64@LIBTIFF_4.0 4.0.3
- _TIFFNoFixupTags@LIBTIFF_4.0 4.0.3
  _TIFFNoPostDecode@LIBTIFF_4.0 4.0.3
  _TIFFNoPreCode@LIBTIFF_4.0 4.0.3
  _TIFFNoRowDecode@LIBTIFF_4.0 4.0.3
@@ -240,9 +238,7 @@ libtiff.so.5 libtiff5 #MINVER#
  _TIFFsetByteArray@LIBTIFF_4.0 4.0.3
  _TIFFsetDoubleArray@LIBTIFF_4.0 4.0.3
  _TIFFsetFloatArray@LIBTIFF_4.0 4.0.3
- _TIFFsetLong8Array@LIBTIFF_4.0 4.0.3
  _TIFFsetLongArray@LIBTIFF_4.0 4.0.3
- _TIFFsetNString@LIBTIFF_4.0 4.0.3
  _TIFFsetShortArray@LIBTIFF_4.0 4.0.3
  _TIFFsetString@LIBTIFF_4.0 4.0.3
  _TIFFwarningHandler@LIBTIFF_4.0 4.0.3
