@@ -1,5 +1,12 @@
 2016-10-08 Even Rouault <even.rouault at spatialys.com>
 
+	* tools/tiffcp.c: fix out-of-bounds write on tiled images with odd
+	tile width vs image width. Reported as MSVR 35103
+	by Axel Souchet and Vishal Chauhan from the MSRC Vulnerabilities &
+	Mitigations team.
+
+2016-10-08 Even Rouault <even.rouault at spatialys.com>
+
 	* tools/tiffcp.c: fix read of undefined variable in case of missing
 	required tags. Found on test case of MSVR 35100.
 	* tools/tiffcrop.c: fix read of undefined buffer in
