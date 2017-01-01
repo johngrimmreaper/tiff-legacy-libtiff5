@@ -1,3 +1,9 @@
+tiff (4.0.7-4) unstable; urgency=high
+
+  * Fix CVE-2016-10094: heap-based overflow in t2p_readwrite_pdf_image_tile().
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sun, 01 Jan 2017 19:03:49 +0000
+
 tiff (4.0.7-3) unstable; urgency=medium
 
   * Backport upstream fix of TIFFFaxTabEnt structure.
