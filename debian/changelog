@@ -1,3 +1,19 @@
+tiff (4.0.7-6) unstable; urgency=high
+
+  * Backport security fixes:
+    - CVE-2017-7595, divide-by-zero in JPEGSetupEncode (closes: #860003),
+    - CVE-2017-7596, CVE-2017-7597, CVE-2017-7598,CVE-2017-7599 CVE-2017-7600,
+      CVE-2017-7601 and CVE-2017-7602, multiple UBSAN crashes,
+    - CVE-2017-7592, left-shift undefined behavior issue in putagreytile
+      (closes: #859998),
+    - CVE-2017-7593, unitialized-memory access from tif_rawdata
+      (closes: #860000),
+    - CVE-2017-7594, leak in OJPEGReadHeaderInfoSecTablesAcTable
+      (closes: #860001).
+  * Add required _TIFFcalloc@LIBTIFF_4.0 symbol to the libtiff5 package.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Fri, 14 Apr 2017 07:21:47 +0000
+
 tiff (4.0.7-5) unstable; urgency=high
 
   * Fix CVE-2017-5225: heap buffer overflow via a crafted BitsPerSample value
