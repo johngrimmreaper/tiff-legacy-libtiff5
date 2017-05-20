@@ -1,3 +1,10 @@
+tiff (4.0.7-7) unstable; urgency=high
+
+  * Backport security fix for CVE-2016-10371 (closes: #862929).
+  * Backport security fix for CVE-2015-7554 (closes: #809066, #842043).
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sat, 20 May 2017 16:35:43 +0000
+
 tiff (4.0.7-6) unstable; urgency=high
 
   * Backport security fixes:
