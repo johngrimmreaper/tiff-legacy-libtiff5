@@ -1,4 +1,4 @@
-/* $Id: tiffcp.c,v 1.60 2016-12-03 16:50:02 erouault Exp $ */
+/* $Id: tiffcp.c,v 1.61 2017-01-11 19:26:14 erouault Exp $ */
 
 /*
  * Copyright (c) 1988-1997 Sam Leffler
