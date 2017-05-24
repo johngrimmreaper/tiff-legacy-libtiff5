@@ -1,3 +1,11 @@
+tiff (4.0.8-1) unstable; urgency=high
+
+  * New upstream release of merged security fixes.
+  * Add required TIFFReadRGBAStripExt@LIBTIFF_4.0 and
+    TIFFReadRGBATileExt@LIBTIFF_4.0 symbols to the libtiff5 package.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Wed, 24 May 2017 19:49:04 +0000
+
 tiff (4.0.7-7) unstable; urgency=high
 
   * Backport security fix for CVE-2016-10371 (closes: #862929).
