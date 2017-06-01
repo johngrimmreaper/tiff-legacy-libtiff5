@@ -1,3 +1,17 @@
+tiff (4.0.8-2) unstable; urgency=high
+
+  * Backport security fixes:
+    - TIFFYCbCrToRGBInit(): stricter clamping to avoid int32 overflow in
+      TIFFYCbCrtoRGB(),
+    - initYCbCrConversion(): stricter validation for refBlackWhite
+      coefficients values - to avoid invalid float->int32 conversion,
+    - CVE-2016-10095 and CVE-2017-9147: add _TIFFCheckFieldIsValidForCodec()
+      and use it in TIFFReadDirectory() (closes: #850316, #863185).
+  * Add required _TIFFCheckFieldIsValidForCodec@LIBTIFF_4.0 symbol to the
+    libtiff5 package.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Thu, 01 Jun 2017 17:56:08 +0000
+
 tiff (4.0.8-1) unstable; urgency=high
 
   * New upstream release of merged security fixes.
