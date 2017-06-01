@@ -193,6 +193,7 @@ libtiff.so.5 libtiff5 #MINVER#
  TIFFYCbCrtoRGB@LIBTIFF_4.0 4.0.3
  XYZtoRGB24@LIBTIFF_4.0 4.0.3
  _TIFFBuiltinCODECS@LIBTIFF_4.0 4.0.3
+ _TIFFCheckFieldIsValidForCodec@LIBTIFF_4.0 4.0.8
  _TIFFCheckMalloc@LIBTIFF_4.0 4.0.3
  _TIFFCheckRealloc@LIBTIFF_4.0 4.0.3
  _TIFFCreateAnonField@LIBTIFF_4.0 4.0.3
