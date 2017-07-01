@@ -218,6 +218,7 @@ libtiff.so.5 libtiff5 #MINVER#
  _TIFFNoTileDecode@LIBTIFF_4.0 4.0.3
  _TIFFNoTileEncode@LIBTIFF_4.0 4.0.3
  _TIFFPrintFieldInfo@LIBTIFF_4.0 4.0.3
+ _TIFFReadEncodedStripAndAllocBuffer@LIBTIFF_4.0 4.0.8
  _TIFFRewriteField@LIBTIFF_4.0 4.0.3
  _TIFFSetDefaultCompressionState@LIBTIFF_4.0 4.0.3
  _TIFFSetupFields@LIBTIFF_4.0 4.0.3
