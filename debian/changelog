@@ -1,3 +1,17 @@
+tiff (4.0.8-3) unstable; urgency=high
+
+  * Backport security fixes:
+    - CVE-2017-9936, memory leak in error code path of JBIGDecode()
+      (closes: #866113),
+    - prevent out of memory in gtTileContig() on corrupted files,
+    - CVE-2017-10688, assertion failure in TIFFWriteDirectoryTagCheckedXXXX()
+      (closes: #866611).
+  * Add required _TIFFReadEncodedStripAndAllocBuffer@LIBTIFF_4.0 symbol to the
+    libtiff5 package.
+  * Update Standards-Version to 4.0.0 .
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sat, 01 Jul 2017 18:13:15 +0000
+
 tiff (4.0.8-2) unstable; urgency=high
 
   * Backport security fixes:
