@@ -1,3 +1,11 @@
+tiff (4.0.8-4) unstable; urgency=high
+
+  * Fix regression in the decoding of old-style LZW compressed files.
+  * Fix CVE-2017-11335: heap based buffer write overflow in tiff2pdf
+    (closes: #868513).
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sun, 16 Jul 2017 11:07:56 +0000
+
 tiff (4.0.8-3) unstable; urgency=high
 
   * Backport security fixes:
