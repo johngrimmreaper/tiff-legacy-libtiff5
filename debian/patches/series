@@ -5,3 +5,5 @@
 05-CVE-2017-9936.patch
 06-OOM_in_gtTileContig.patch
 07-CVE-2017-10688.patch
+08-LZW_compression_regression.patch
+09-CVE-2017-11335.patch
