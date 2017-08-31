@@ -1,3 +1,13 @@
+tiff (4.0.8-5) unstable; urgency=high
+
+  * Backport security fixes:
+    - CVE-2017-13726, reachable assertion abort in TIFFWriteDirectorySec()
+      (closes: #873880),
+    - CVE-2017-13727, reachable assertion abort in
+      TIFFWriteDirectoryTagSubifd() (closes: #873879).
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Thu, 31 Aug 2017 21:09:59 +0000
+
 tiff (4.0.8-4) unstable; urgency=high
 
   * Fix regression in the decoding of old-style LZW compressed files.

@@ -7,3 +7,5 @@
 07-CVE-2017-10688.patch
 08-LZW_compression_regression.patch
 09-CVE-2017-11335.patch
+10-CVE-2017-13726.patch
+11-CVE-2017-13727.patch
