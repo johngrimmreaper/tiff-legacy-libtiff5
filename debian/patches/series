@@ -9,3 +9,7 @@
 09-CVE-2017-11335.patch
 10-CVE-2017-13726.patch
 11-CVE-2017-13727.patch
+12-prevent_OOM_in_gtTileContig.patch
+13-prevent_OOP_in_TIFFFetchStripThing.patch
+14-CVE-2017-12944.patch
+15-avoid_floating_point_division_by_zero_in_initCIELabConversion.patch
