@@ -1,3 +1,14 @@
+tiff (4.0.8-6) unstable; urgency=high
+
+  * Backport security fixes:
+    - prevent OOM in gtTileContig() ,
+    - prevent OOM in TIFFFetchStripThing() ,
+    - CVE-2017-12944, OOM prevention in TIFFReadDirEntryArray()
+      (closes: #872607),
+    - avoid floating point division by zero in initCIELabConversion() .
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sun, 29 Oct 2017 13:29:44 +0000
+
 tiff (4.0.8-5) unstable; urgency=high
 
   * Backport security fixes:

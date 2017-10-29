@@ -14,7 +14,7 @@ Build-Depends: autotools-dev,
                libxi-dev,
                libxmu-dev,
                zlib1g-dev
-Standards-Version: 4.0.0
+Standards-Version: 4.1.1
 Homepage: http://libtiff.maptools.org
 #Vcs-Git: git://anonscm.debian.org/collab-maint/tiff.git
 #Vcs-Browser: http://anonscm.debian.org/gitweb/?p=collab-maint/tiff.git
