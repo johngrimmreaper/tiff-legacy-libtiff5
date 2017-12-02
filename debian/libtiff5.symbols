@@ -95,6 +95,7 @@ libtiff.so.5 libtiff5 #MINVER#
  TIFFIsMSB2LSB@LIBTIFF_4.0 4.0.3
  TIFFIsTiled@LIBTIFF_4.0 4.0.3
  TIFFIsUpSampled@LIBTIFF_4.0 4.0.3
+ TIFFJPEGIsFullStripRequired@LIBTIFF_4.0 4.0.9
  TIFFLastDirectory@LIBTIFF_4.0 4.0.3
  TIFFMergeFieldInfo@LIBTIFF_4.0 4.0.3
  TIFFNumberOfDirectories@LIBTIFF_4.0 4.0.3
@@ -219,7 +220,10 @@ libtiff.so.5 libtiff5 #MINVER#
  _TIFFNoTileEncode@LIBTIFF_4.0 4.0.3
  _TIFFPrintFieldInfo@LIBTIFF_4.0 4.0.3
  _TIFFReadEncodedStripAndAllocBuffer@LIBTIFF_4.0 4.0.8
+ _TIFFReadEncodedTileAndAllocBuffer@LIBTIFF_4.0 4.0.9
+ _TIFFReadTileAndAllocBuffer@LIBTIFF_4.0 4.0.9
  _TIFFRewriteField@LIBTIFF_4.0 4.0.3
+ _TIFFSeekOK@LIBTIFF_4.0 4.0.9
  _TIFFSetDefaultCompressionState@LIBTIFF_4.0 4.0.3
  _TIFFSetupFields@LIBTIFF_4.0 4.0.3
  _TIFFSwab16BitData@LIBTIFF_4.0 4.0.3

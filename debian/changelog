@@ -1,3 +1,19 @@
+tiff (4.0.9-1) unstable; urgency=medium
+
+  * New upstream release.
+  * Remove previously backported security patches.
+  * Update libtiff5 symbols.
+  * Make -dev recommend pkg-config (closes: #814417).
+  * Update debhelper level to 10:
+    - don't need to specify 'with autotools-dev' anymore,
+    - remove autotools-dev build dependency,
+    - remove dh-autoreconf build dependency.
+
+  [ Helmut Grohne <helmut@subdivi.de> ]
+  * Turn libtiff-dev into a real package (closes: #780807).
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sat, 02 Dec 2017 09:24:59 +0000
+
 tiff (4.0.8-6) unstable; urgency=high
 
   * Backport security fixes:
