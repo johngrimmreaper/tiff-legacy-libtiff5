@@ -3,9 +3,7 @@ Section: libs
 Priority: optional
 Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
 Uploaders: Ondřej Surý <ondrej@debian.org>
-Build-Depends: autotools-dev,
-               debhelper (>> 9),
-               dh-autoreconf,
+Build-Depends: debhelper (>= 10),
                freeglut3-dev,
                libglu1-mesa-dev,
                libjbig-dev,
@@ -58,11 +56,23 @@ Replaces: libtiff4-dev (<< 4.0.3-6~),
           libtiff5-alt-dev (<< 4.0.3-6~)
 Conflicts: libtiff4-dev (<< 4.0.3-6~),
            libtiff5-alt-dev (<< 4.0.3-6~)
-Provides: libtiff-dev
 Description: Tag Image File Format library (TIFF), development files
  libtiff is a library providing support for the Tag Image File Format
  (TIFF), a widely used format for storing image data.  This package
  includes the development files, static library, and header files.
+
+Package: libtiff-dev
+Section: oldlibs
+Depends: libtiff5-dev (= ${binary:Version}),
+         ${misc:Depends}
+Recommends: pkg-config
+Architecture: any
+Description: Tag Image File Format library (TIFF), development files, current version
+ libtiff is a library providing support for the Tag Image File Format
+ (TIFF), a widely used format for storing image data.  This package
+ includes the development files, static library, and header files.
+ .
+ This transitional package should be used in Build-Depends to ease the change.
 
 Package: libtiff-tools
 Section: graphics
