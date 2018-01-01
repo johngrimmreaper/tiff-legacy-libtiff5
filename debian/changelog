@@ -1,3 +1,10 @@
+tiff (4.0.9-3) unstable; urgency=high
+
+  * Fix CVE-2017-18013: NULL pointer dereference in TIFFPrintDirectory()
+    (closes: #885985).
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Mon, 01 Jan 2018 16:26:47 +0000
+
 tiff (4.0.9-2) unstable; urgency=high
 
   * Fix CVE-2017-9935: heap-based buffer overflow in the t2p_write_pdf()
