@@ -1,3 +1,10 @@
+tiff (4.0.9-4) unstable; urgency=high
+
+  * Fix CVE-2018-5784: uncontrolled resource consumption in TIFFSetDirectory()
+    (closes: #890441).
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Wed, 14 Feb 2018 20:07:21 +0000
+
 tiff (4.0.9-3) unstable; urgency=high
 
   * Fix CVE-2017-18013: NULL pointer dereference in TIFFPrintDirectory()
