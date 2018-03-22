@@ -786,6 +786,14 @@ main(int argc, char* argv[])
 
 			_TIFFfree(comprbuf);
 
+			/* Check whether we are not going to read past the uncompressed data */
+			if ( length > j || width > j || length * width > j) {
+				TIFFError(infilename,
+                                          "Premature end of file");
+				_TIFFfree(uncomprbuf);
+				goto bad3;
+			}
+
 			for (row = 0; row < length; row++) {
 				if (TIFFWriteScanline(out,
                                                       uncomprbuf + (length - row - 1) * width,

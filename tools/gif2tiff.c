@@ -349,7 +349,7 @@ readextension(void)
     int status = 1;
 
     (void) getc(infile);
-    while ((count = getc(infile)) && count <= 255)
+    while ((count = getc(infile)) && count >= 0 && count <= 255)
         if (fread(buf, 1, count, infile) != (size_t) count) {
             fprintf(stderr, "short read from file %s (%s)\n",
                     filename, strerror(errno));
@@ -422,6 +422,7 @@ exitloop:
 						      (long) (fill-raster));
 	fprintf(stderr, "         instead of %ld bytes\n",
 						      (long) width*height);
+	return 0;
     }
     return status;
 }
