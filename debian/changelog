@@ -1,3 +1,18 @@
+tiff (4.0.9-4ubuntu1) bionic; urgency=medium
+
+  * SECURITY UPDATE: DoS in TIFFOpen
+    - debian/patches/CVE-2017-11613-1.patch: avoid memory exhaustion in
+      libtiff/tif_dirread.c.
+    - debian/patches/CVE-2017-11613-2.patch: rework fix in
+      libtiff/tif_dirread.c.
+    - CVE-2017-11613
+  * SECURITY UPDATE: TIFFSetupStrips heap overflow in pal2rgb
+    - debian/patches/CVE-2017-17095.patch: add workaround to
+      tools/pal2rgb.c.
+    - CVE-2017-17095
+
+ -- Marc Deslauriers <marc.deslauriers@ubuntu.com>  Thu, 22 Mar 2018 11:18:42 -0400
+
 tiff (4.0.9-4) unstable; urgency=high
 
   * Fix CVE-2018-5784: uncontrolled resource consumption in TIFFSetDirectory()
