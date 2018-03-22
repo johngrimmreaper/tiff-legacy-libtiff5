@@ -384,6 +384,7 @@ exitloop:
 						      (long) (fill-raster));
 	fprintf(stderr, "         instead of %ld bytes\n",
 						      (long) width*height);
+	return 0;
     }
     return status;
 }
