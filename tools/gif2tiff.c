@@ -38,6 +38,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <errno.h>
 #include <math.h>
 
 #ifdef HAVE_UNISTD_H
@@ -316,8 +317,12 @@ readextension(void)
     char buf[255];
 
     (void) getc(infile);
-    while ((count = getc(infile)))
-        fread(buf, 1, count, infile);
+    while ((count = getc(infile)) && count >= 0 && count <= 255)
+        if (fread(buf, 1, count, infile) != (size_t) count) {
+            fprintf(stderr, "short read from file %s (%s)\n",
+                    filename, strerror(errno));
+            break;
+        }
 }
 
 /*
@@ -379,6 +384,7 @@ exitloop:
 						      (long) (fill-raster));
 	fprintf(stderr, "         instead of %ld bytes\n",
 						      (long) width*height);
+	return 0;
     }
     return status;
 }
