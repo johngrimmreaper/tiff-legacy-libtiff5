@@ -12,9 +12,6 @@ export DEB_LDFLAGS_MAINT_APPEND = -Wl,--as-needed
 # Variables used by cdbs
 DEB_COMPRESS_EXCLUDE = html
 
-%:
-	dh $@ --with autoreconf --parallel
-
 override_dh_auto_configure:
 	dh_auto_configure -- \
 	  --with-docdir="\$${prefix}/share/doc/libtiff-doc" \
@@ -33,3 +30,8 @@ override_dh_install:
 	rm -f debian/libtiff-tools/usr/share/man/man1/thumbnail.1*
 	rm -f debian/libtiff-doc/usr/share/doc/libtiff-doc/html/man/rgb2ycbcr.1*
 	rm -f debian/libtiff-tools/usr/share/man/man1/rgb2ycbcr.1*
+
+%:
+	dh $@ --with autoreconf
+
+.PHONY: override_dh_auto_configure override_dh_install

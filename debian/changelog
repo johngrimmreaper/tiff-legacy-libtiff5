@@ -1,3 +1,16 @@
+tiff (4.0.9-5) unstable; urgency=high
+
+  * Fix CVE-2017-11613: avoid memory exhaustion in
+    ChopUpSingleUncompressedStrip() (closes: #869823).
+  * Fix CVE-2018-7456: NULL pointer dereference in TIFFPrintDirectory()
+    (closes: #891288).
+  * Fix CVE-2017-17095: heap-based buffer overflow in pal2rgb tool
+    (closes: #883320).
+  * Don't specify parallel to debhelper.
+  * Update Standards-Version to 4.1.4 .
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sun, 15 Apr 2018 18:13:42 +0000
+
 tiff (4.0.9-4) unstable; urgency=high
 
   * Fix CVE-2018-5784: uncontrolled resource consumption in TIFFSetDirectory()
