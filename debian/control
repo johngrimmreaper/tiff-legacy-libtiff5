@@ -9,6 +9,8 @@ Build-Depends: debhelper (>= 11),
                libjbig-dev,
                libjpeg-dev,
                liblzma-dev,
+               libzstd-dev,
+               libwebp-dev,
                libxi-dev,
                libxmu-dev,
                zlib1g-dev
