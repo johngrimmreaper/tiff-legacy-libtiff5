@@ -314,6 +314,9 @@
 /* Version number of package */
 #undef VERSION
 
+/* Support webp compression */
+#undef WEBP_SUPPORT
+
 /* Define WORDS_BIGENDIAN to 1 if your processor stores words with the most
    significant byte first (like Motorola and SPARC, unlike Intel). */
 #if defined AC_APPLE_UNIVERSAL_BUILD
@@ -334,9 +337,6 @@
 
 /* Support zstd compression */
 #undef ZSTD_SUPPORT
-
-/* Support webp compression */
-#undef WEBP_SUPPORT
 
 /* Enable large inode numbers on Mac OS X 10.5.  */
 #ifndef _DARWIN_USE_64_BIT_INODE

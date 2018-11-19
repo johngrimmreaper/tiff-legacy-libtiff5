@@ -1,3 +1,17 @@
+tiff (4.0.10-1) unstable; urgency=high
+
+  * New upstream release.
+  * Fix CVE-2018-18661: NULL pointer dereference in LZWDecode()
+    (closes: #912012).
+  * Move libtiff5-dev contents to libtiff-dev .
+  * Mark libtiff-dev as Multi-Arch same (closes: #884978).
+  * Mark libtiff-{tools,opengl} as Multi-Arch foreign (closes: #904165).
+  * Mark libtiff-doc as Multi-Arch foreign (closes: #907794).
+  * Fix TIFFReadRawStrip man page typo (closes: #672858).
+  * Update Standards-Version to 4.2.1 .
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Mon, 19 Nov 2018 17:16:05 +0000
+
 tiff (4.0.9+git181026-1) unstable; urgency=high
 
   * Git snapshot, fixing the following security issues:
