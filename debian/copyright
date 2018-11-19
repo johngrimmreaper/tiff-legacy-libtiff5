@@ -1,7 +1,7 @@
-Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: LibTIFF
 Upstream-Contact: tiff@lists.maptools.org
-Source: http://libtiff.maptools.org/
+Source: https://libtiff.maptools.org/
 
 Files: *
 Copyright: 1988-1997 Sam Leffler
