@@ -1,3 +1,9 @@
+tiff (4.0.10-3) unstable; urgency=medium
+
+  * Backport fix for lossless WebP compression config.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Thu, 22 Nov 2018 17:01:04 +0000
+
 tiff (4.0.10-2) unstable; urgency=medium
 
   * Add libegl1-mesa-dev as build dependency until mesa-common-dev is fixed.
