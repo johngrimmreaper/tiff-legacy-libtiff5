@@ -13,8 +13,7 @@ Build-Depends: debhelper (>= 11),
                libwebp-dev,
                libxi-dev,
                libxmu-dev,
-               zlib1g-dev,
-               libegl1-mesa-dev
+               zlib1g-dev
 Standards-Version: 4.2.1
 Homepage: https://libtiff.maptools.org
 #Vcs-Git: git://anonscm.debian.org/collab-maint/tiff.git
