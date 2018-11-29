@@ -1,3 +1,17 @@
+tiff (4.0.8-2+deb9u4) stretch-security; urgency=medium
+
+  * CVE-2018-5784 (Closes: #890441)
+  * CVE-2018-7456 (Closes: #891288)
+  * CVE-2018-8905 (Closes: #893806)
+  * CVE-2018-10963 (Closes: #898348)
+  * CVE-2018-17101 (Closes: #909037)
+  * CVE-2018-18557 (Closes: #911635)
+  * CVE-2017-11613 (Closes: #869823)
+  * CVE-2017-17095 (Closes: #883320)
+    (deb9u3 is unreleased, broken interim)
+
+ -- Moritz Mühlenhoff <jmm@debian.org>  Thu, 29 Nov 2018 20:45:11 +0100
+
 tiff (4.0.8-2+deb9u2) stretch-security; urgency=high
 
   * Fix CVE-2017-11335: heap based buffer write overflow in tiff2pdf
@@ -13,7 +27,7 @@ tiff (4.0.8-2+deb9u2) stretch-security; urgency=high
   * Fix CVE-2017-9935: heap-based buffer overflow in the t2p_write_pdf()
     function (closes: #866109).
 
- -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sat, 30 Dec 2017 20:13:06 +0000
+ -- Moritz Mühlenhoff <jmm@debian.org>  Sat, 30 Dec 2017 20:13:06 +0000
 
 tiff (4.0.8-2+deb9u1) stretch-security; urgency=high
 
