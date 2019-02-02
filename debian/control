@@ -2,7 +2,6 @@ Source: tiff
 Section: libs
 Priority: optional
 Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
-Uploaders: Ondřej Surý <ondrej@debian.org>
 Build-Depends: debhelper (>= 11),
                freeglut3-dev,
                libglu1-mesa-dev,
@@ -14,7 +13,7 @@ Build-Depends: debhelper (>= 11),
                libxi-dev,
                libxmu-dev,
                zlib1g-dev
-Standards-Version: 4.2.1
+Standards-Version: 4.3.0
 Homepage: https://libtiff.maptools.org
 #Vcs-Git: git://anonscm.debian.org/collab-maint/tiff.git
 #Vcs-Browser: http://anonscm.debian.org/gitweb/?p=collab-maint/tiff.git
