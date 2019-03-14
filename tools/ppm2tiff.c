@@ -68,6 +68,9 @@ BadPPM(char* file)
 	exit(-2);
 }
 
+/* Added in support to CVE-2018-17100 and CVE-2019-17101 */
+#define TIFF_SSIZE_T signed long
+typedef TIFF_SSIZE_T tmsize_t;
 
 #define TIFF_SIZE_T_MAX ((size_t) ~ ((size_t)0))
 #define TIFF_TMSIZE_T_MAX (tmsize_t)(TIFF_SIZE_T_MAX >> 1)
