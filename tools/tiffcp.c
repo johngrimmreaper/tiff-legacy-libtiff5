@@ -43,6 +43,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <limits.h>
 
 #include <ctype.h>
 #include <assert.h>
@@ -554,7 +555,7 @@ static	copyFunc pickCopyFunc(TIFF*, TIFF*, uint16, uint16);
 static int
 tiffcp(TIFF* in, TIFF* out)
 {
-	uint16 bitspersample, samplesperpixel;
+	uint16 bitspersample = 1, samplesperpixel = 1;
 	uint16 input_compression, input_photometric;
 	copyFunc cf;
 	uint32 width, length;
@@ -1019,6 +1020,16 @@ DECLAREcpFunc(cpContig2SeparateByRow)
 	register uint32 n;
 	uint32 row;
 	tsample_t s;
+	uint16 bps = 0;
+
+	(void) TIFFGetField(in, TIFFTAG_BITSPERSAMPLE, &bps);
+	if( bps != 8 )
+	{
+	    TIFFError(TIFFFileName(in),
+		      "Error, can only handle BitsPerSample=8 in %s",
+		      "cpContig2SeparateByRow");
+	    return 0;
+	}
 
 	inbuf = _TIFFmalloc(scanlinesizein);
 	outbuf = _TIFFmalloc(scanlinesizeout);
@@ -1072,6 +1083,16 @@ DECLAREcpFunc(cpSeparate2ContigByRow)
 	register uint32 n;
 	uint32 row;
 	tsample_t s;
+	uint16 bps = 0;
+
+	(void) TIFFGetField(in, TIFFTAG_BITSPERSAMPLE, &bps);
+	if( bps != 8 )
+	{
+	    TIFFError(TIFFFileName(in),
+		      "Error, can only handle BitsPerSample=8 in %s",
+		      "cpSeparate2ContigByRow");
+	    return 0;
+	}
 
 	inbuf = _TIFFmalloc(scanlinesizein);
 	outbuf = _TIFFmalloc(scanlinesizeout);
@@ -1321,7 +1342,7 @@ DECLAREreadFunc(readSeparateTilesIntoBuffer)
 	int status = 1;
 	uint32 imagew = TIFFRasterScanlineSize(in);
 	uint32 tilew = TIFFTileRowSize(in);
-	int iskew  = imagew - tilew*spp;
+	int iskew;
 	tsize_t tilesize = TIFFTileSize(in);
 	tdata_t tilebuf;
 	uint8* bufp = (uint8*) buf;
@@ -1329,6 +1350,12 @@ DECLAREreadFunc(readSeparateTilesIntoBuffer)
 	uint32 row;
         uint16 bps, bytes_per_sample;
 
+	if (spp > (INT_MAX / tilew))
+	{
+		TIFFError(TIFFFileName(in), "Error, cannot handle that much samples per tile row (Tile Width * Samples/Pixel)");
+		return 0;
+	}
+	iskew = imagew - tilew*spp;
 	tilebuf = _TIFFmalloc(tilesize);
 	if (tilebuf == 0)
 		return 0;
@@ -1712,7 +1739,7 @@ pickCopyFunc(TIFF* in, TIFF* out, uint16 bitspersample, uint16 samplesperpixel)
 	uint32 w, l, tw, tl;
 	int bychunk;
 
-	(void) TIFFGetField(in, TIFFTAG_PLANARCONFIG, &shortv);
+	(void) TIFFGetFieldDefaulted(in, TIFFTAG_PLANARCONFIG, &shortv);
 	if (shortv != config && bitspersample != 8 && samplesperpixel > 1) {
 		fprintf(stderr,
 "%s: Cannot handle different planar configuration w/ bits/sample != 8\n",

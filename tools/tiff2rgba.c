@@ -136,8 +136,8 @@ cvt_by_tile( TIFF *in, TIFF *out )
     uint32  tile_width, tile_height;
     uint32  row, col;
     uint32  *wrk_line;
-    tsize_t raster_size;
     int	    ok = 1;
+    uint32  rastersize, wrk_linesize;
 
     TIFFGetField(in, TIFFTAG_IMAGEWIDTH, &width);
     TIFFGetField(in, TIFFTAG_IMAGELENGTH, &height);
@@ -154,14 +154,19 @@ cvt_by_tile( TIFF *in, TIFF *out )
     /*
      * Allocate tile buffer
      */
-    raster_size = multiply(multiply(tile_width, tile_height), sizeof (uint32));
-    if (!raster_size) {
+    rastersize =  tile_width * tile_height * sizeof (uint32);
+    if (width != (tile_width / tile_height) / sizeof( uint32))
+    {
+        TIFFError(TIFFFileName(in), "Integer overflow when calculating raster buffer");
+        exit(-1);
+    }
+    if (!rastersize) {
 	TIFFError(TIFFFileName(in),
 		  "Can't allocate buffer for raster of size %lux%lu",
 		  (unsigned long) tile_width, (unsigned long) tile_height);
 	return (0);
     }
-    raster = (uint32*)_TIFFmalloc(raster_size);
+    raster = (uint32*)_TIFFmalloc(rastersize);
     if (raster == 0) {
         TIFFError(TIFFFileName(in), "No space for raster buffer");
         return (0);
@@ -171,7 +176,13 @@ cvt_by_tile( TIFF *in, TIFF *out )
      * Allocate a scanline buffer for swapping during the vertical
      * mirroring pass.  (Request can't overflow given prior checks.)
      */
-    wrk_line = (uint32*)_TIFFmalloc(tile_width * sizeof (uint32));
+    wrk_linesize = tile_width * sizeof (uint32);
+    if (wrk_linesize != tile_width / sizeof (uint32))
+    {
+        TIFFError(TIFFFileName(in), "Integer overflow when calculating wrk_line buffer");
+        exit(-1);
+    }
+    wrk_line = (uint32*)_TIFFmalloc(wrk_linesize);
     if (!wrk_line) {
         TIFFError(TIFFFileName(in), "No space for raster scanline buffer");
         ok = 0;
@@ -246,8 +257,8 @@ cvt_by_strip( TIFF *in, TIFF *out )
     uint32  width, height;		/* image width & height */
     uint32  row;
     uint32  *wrk_line;
-    tsize_t raster_size;
     int	    ok = 1;
+    uint32  rastersize, wrk_linesize;
 
     TIFFGetField(in, TIFFTAG_IMAGEWIDTH, &width);
     TIFFGetField(in, TIFFTAG_IMAGELENGTH, &height);
@@ -262,14 +273,19 @@ cvt_by_strip( TIFF *in, TIFF *out )
     /*
      * Allocate strip buffer
      */
-    raster_size = multiply(multiply(width, rowsperstrip), sizeof (uint32));
-    if (!raster_size) {
+    rastersize = width * rowsperstrip * sizeof (uint32);
+    if (width != (rastersize / rowsperstrip) / sizeof( uint32))
+    {
+        TIFFError(TIFFFileName(in), "Integer overflow when calculating raster buffer");
+        exit(-1);
+    }
+    if (!rastersize) {
 	TIFFError(TIFFFileName(in),
 		  "Can't allocate buffer for raster of size %lux%lu",
 		  (unsigned long) width, (unsigned long) rowsperstrip);
 	return (0);
     }
-    raster = (uint32*)_TIFFmalloc(raster_size);
+    raster = (uint32*)_TIFFmalloc(rastersize);
     if (raster == 0) {
         TIFFError(TIFFFileName(in), "No space for raster buffer");
         return (0);
@@ -279,6 +295,12 @@ cvt_by_strip( TIFF *in, TIFF *out )
      * Allocate a scanline buffer for swapping during the vertical
      * mirroring pass.  (Request can't overflow given prior checks.)
      */
+    wrk_linesize = width * sizeof (uint32);
+    if (wrk_linesize != width / sizeof (uint32))
+    {
+        TIFFError(TIFFFileName(in), "Integer overflow when calculating wrk_line buffer");
+        exit(-1);
+    }
     wrk_line = (uint32*)_TIFFmalloc(width * sizeof (uint32));
     if (!wrk_line) {
         TIFFError(TIFFFileName(in), "No space for raster scanline buffer");
