@@ -1,3 +1,23 @@
+tiff (4.0.10+git190814-1) unstable; urgency=high
+
+  * Git snapshot, fixing the following security issues:
+    - TryChopUpUncompressedBigTiff(): avoid potential division by zero,
+    - fix vulnerability introduced by defer strile loading,
+    - fix vulnerability in 'D' (DeferStrileLoad) mode,
+    - return infinite distance when denominator is zero,
+    - OJPEG: avoid use of uninitialized memory on corrupted files,
+    - OJPEG: fix integer division by zero on corrupted subsampling factors,
+    - OJPEGReadBufferFill(): avoid very long processing time on corrupted
+      files,
+    - TIFFClientOpen(): fix memory leak if one of the required callbacks is
+      not provided,
+    - CVE-2019-14973, fix integer overflow in _TIFFCheckMalloc() and other
+      implementation-defined behaviour (closes: #934780).
+  * Update libtiff5 symbols.
+  * Update Standards-Version to 4.4.0 .
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Wed, 14 Aug 2019 19:24:22 +0000
+
 tiff (4.0.10-4) unstable; urgency=high
 
   * Backport security fixes:
