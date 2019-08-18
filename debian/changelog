@@ -1,3 +1,12 @@
+tiff (4.0.10+git190818-1) unstable; urgency=high
+
+  * Git snapshot, fixing the following security issues:
+    - RGBA interface: fix integer overflow potentially causing write heap
+      buffer overflow,
+    - setByteArray(): avoid potential signed integer overflow.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sun, 18 Aug 2019 11:25:27 +0000
+
 tiff (4.0.10+git190814-1) unstable; urgency=high
 
   * Git snapshot, fixing the following security issues:
