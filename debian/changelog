@@ -1,3 +1,10 @@
+tiff (4.0.10+git191003-1) unstable; urgency=high
+
+  * Git snapshot, fixing the following security issue:
+    - TIFFReadAndRealloc(): avoid too large memory allocation attempts.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Thu, 03 Oct 2019 22:00:39 +0000
+
 tiff (4.0.10+git190903-1) unstable; urgency=high
 
   * Git snapshot, fixing the following security issues:
