@@ -1437,7 +1437,7 @@ DECLAREreadFunc(readSeparateTilesIntoBuffer)
         }
         if (0xFFFFFFFF / tilew < spp)
         {
-            TIFFError(TIFFFileName(in), "Error, either TileWidth (%u) or BitsPerSample (%u) is too large", tilew, bps);
+            TIFFError(TIFFFileName(in), "Error, either TileWidth (%u) or SamplePerPixel (%u) is too large", tilew, spp);
             status = 0;
             goto done;
         }
