@@ -13,8 +13,8 @@ Build-Depends: debhelper (>= 11),
                libxi-dev,
                libxmu-dev,
                zlib1g-dev
-Standards-Version: 4.4.0
-Homepage: https://libtiff.maptools.org
+Standards-Version: 4.4.1
+Homepage: https://libtiff.gitlab.io/libtiff/
 
 Package: libtiff5
 Architecture: any
