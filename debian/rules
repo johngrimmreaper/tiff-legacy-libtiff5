@@ -20,13 +20,16 @@ override_dh_auto_configure:
 	  --enable-ld-version-script
 
 override_dh_install:
-	dh_install --list-missing -X.la
+	dh_install -X.la
 	# tiffgt is in libtiff-opengl so libtiff-tools doesn't have to have
 	# all the X and opengl dependencies.
 	rm -f debian/libtiff-tools/usr/bin/tiffgt
 	rm -f debian/libtiff-tools/usr/share/man/man1/tiffgt.1*
 
+override_dh_missing:
+	dh_missing --list-missing
+
 %:
 	dh $@ --with autoreconf
 
-.PHONY: override_dh_auto_configure override_dh_install
+.PHONY: override_dh_auto_configure override_dh_install override_dh_missing
