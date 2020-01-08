@@ -1,3 +1,10 @@
+tiff (4.1.0+git191117-2) unstable; urgency=medium
+
+  * Backport upstream fix for rowsperstrip parse regression in
+    OJPEGReadHeaderInfo() (closes: #945402).
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Wed, 08 Jan 2020 15:47:02 +0000
+
 tiff (4.1.0+git191117-1) unstable; urgency=medium
 
   * Git snapshot, fixing the following issues:
