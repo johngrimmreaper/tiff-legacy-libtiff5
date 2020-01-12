@@ -1,3 +1,10 @@
+tiff (4.1.0+git191117-2~deb10u1) buster-security; urgency=high
+
+  * Security backport for Buster.
+  * Relax Standards-Version to 4.3.0 .
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sun, 12 Jan 2020 17:28:54 +0000
+
 tiff (4.1.0+git191117-2) unstable; urgency=medium
 
   * Backport upstream fix for rowsperstrip parse regression in
