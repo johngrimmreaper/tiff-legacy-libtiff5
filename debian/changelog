@@ -1,3 +1,9 @@
+tiff (4.1.0+git191117-2build1) focal; urgency=medium
+
+  * No-change rebuild for libgcc-s1 package name change.
+
+ -- Matthias Klose <doko@ubuntu.com>  Sun, 22 Mar 2020 16:59:41 +0100
+
 tiff (4.1.0+git191117-2) unstable; urgency=medium
 
   * Backport upstream fix for rowsperstrip parse regression in
