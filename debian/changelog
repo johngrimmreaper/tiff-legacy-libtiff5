@@ -1,3 +1,21 @@
+tiff (4.0.8-2+deb9u5) stretch-security; urgency=high
+
+  * Backport security fixes:
+    - CVE-2018-12900, heap-based buffer overflow in cpSeparateBufToContigBuf(),
+    - CVE-2018-17000, NULL pointer dereference in _TIFFmemcmp(),
+    - CVE-2018-17100, int32 overflow in multiply_ms(),
+    - CVE-2018-19210, NULL pointer dereference in TIFFWriteDirectorySec(),
+    - CVE-2019-14973, _TIFFCheckMalloc() and _TIFFCheckRealloc() mishandle
+      Integer Overflow checks,
+    - CVE-2019-17546, integer overflow that potentially causes a heap-based
+      buffer overflow,
+    - CVE-2019-7663, Invalid Address dereference in
+      TIFFWriteDirectoryTagTransfer() .
+  * Add required _TIFFCastUInt64ToSSize@LIBTIFF_4.0 and
+    _TIFFMultiplySSize@LIBTIFF_4.0 symbols to the libtiff5 package.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Fri, 17 Apr 2020 16:28:49 +0000
+
 tiff (4.0.8-2+deb9u4) stretch-security; urgency=medium
 
   * CVE-2018-5784 (Closes: #890441)
