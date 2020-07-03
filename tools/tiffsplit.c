@@ -1,4 +1,4 @@
-/* $Id: tiffsplit.c,v 1.21 2010-12-11 19:16:48 faxguy Exp $ */
+/* $Id: tiffsplit.c,v 1.14.2.5 2010-12-11 19:16:26 faxguy Exp $ */
 
 /*
  * Copyright (c) 1992-1997 Sam Leffler
@@ -230,26 +230,26 @@ tiffcp(TIFF* in, TIFF* out)
 static int
 cpStrips(TIFF* in, TIFF* out)
 {
-	tmsize_t bufsize  = TIFFStripSize(in);
+	tsize_t bufsize  = TIFFStripSize(in);
 	unsigned char *buf = (unsigned char *)_TIFFmalloc(bufsize);
 
 	if (buf) {
 		tstrip_t s, ns = TIFFNumberOfStrips(in);
-		uint64 *bytecounts;
+		uint32 *bytecounts;
 
 		if (!TIFFGetField(in, TIFFTAG_STRIPBYTECOUNTS, &bytecounts)) {
 			fprintf(stderr, "tiffsplit: strip byte counts are missing\n");
 			return (0);
 		}
 		for (s = 0; s < ns; s++) {
-			if (bytecounts[s] > (uint64)bufsize) {
-				buf = (unsigned char *)_TIFFrealloc(buf, (tmsize_t)bytecounts[s]);
+			if (bytecounts[s] > (uint32)bufsize) {
+				buf = (unsigned char *)_TIFFrealloc(buf, bytecounts[s]);
 				if (!buf)
 					return (0);
-				bufsize = (tmsize_t)bytecounts[s];
+				bufsize = bytecounts[s];
 			}
-			if (TIFFReadRawStrip(in, s, buf, (tmsize_t)bytecounts[s]) < 0 ||
-			    TIFFWriteRawStrip(out, s, buf, (tmsize_t)bytecounts[s]) < 0) {
+			if (TIFFReadRawStrip(in, s, buf, bytecounts[s]) < 0 ||
+			    TIFFWriteRawStrip(out, s, buf, bytecounts[s]) < 0) {
 				_TIFFfree(buf);
 				return (0);
 			}
@@ -263,26 +263,26 @@ cpStrips(TIFF* in, TIFF* out)
 static int
 cpTiles(TIFF* in, TIFF* out)
 {
-	tmsize_t bufsize = TIFFTileSize(in);
+	tsize_t bufsize = TIFFTileSize(in);
 	unsigned char *buf = (unsigned char *)_TIFFmalloc(bufsize);
 
 	if (buf) {
 		ttile_t t, nt = TIFFNumberOfTiles(in);
-		uint64 *bytecounts;
+		uint32 *bytecounts;
 
 		if (!TIFFGetField(in, TIFFTAG_TILEBYTECOUNTS, &bytecounts)) {
 			fprintf(stderr, "tiffsplit: tile byte counts are missing\n");
 			return (0);
 		}
 		for (t = 0; t < nt; t++) {
-			if (bytecounts[t] > (uint64) bufsize) {
-				buf = (unsigned char *)_TIFFrealloc(buf, (tmsize_t)bytecounts[t]);
+			if (bytecounts[t] > (uint32) bufsize) {
+				buf = (unsigned char *)_TIFFrealloc(buf, bytecounts[t]);
 				if (!buf)
 					return (0);
-				bufsize = (tmsize_t)bytecounts[t];
+				bufsize = bytecounts[t];
 			}
-			if (TIFFReadRawTile(in, t, buf, (tmsize_t)bytecounts[t]) < 0 ||
-			    TIFFWriteRawTile(out, t, buf, (tmsize_t)bytecounts[t]) < 0) {
+			if (TIFFReadRawTile(in, t, buf, bytecounts[t]) < 0 ||
+			    TIFFWriteRawTile(out, t, buf, bytecounts[t]) < 0) {
 				_TIFFfree(buf);
 				return (0);
 			}

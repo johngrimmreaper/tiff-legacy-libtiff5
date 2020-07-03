@@ -1,4 +1,4 @@
-/* $Id: iptcutil.c,v 1.7 2010-06-08 18:55:15 bfriesen Exp $ */
+/* $Id: iptcutil.c,v 1.4.2.2 2010-06-08 18:50:41 bfriesen Exp $ */
 
 #include "tif_config.h"
 
@@ -294,10 +294,7 @@ int formatIPTC(FILE *ifile, FILE *ofile)
     {
       c = str[tagindx] = getc(ifile);
       if (c == EOF)
-      {
-          free(str);
-          return -1;
-      }
+        return -1;
     }
     str[ taglen ] = 0;
 
@@ -335,12 +332,12 @@ char *super_fgets(char *b, int *blen, FILE *file)
     c=fgetc(file);
     if (c == EOF || c == '\n')
       break;
-    if (((long)q - (long)b + 1 ) >= (long) len)
+    if (((int)q - (int)b + 1 ) >= (int) len)
       {
-        long
+        int
           tlen;
 
-        tlen=(long)q-(long)b;
+        tlen=(int)q-(int)b;
         len<<=1;
         b=(char *) realloc((char *) b,(len+2));
         if ((char *) b == (char *) NULL)
@@ -355,7 +352,7 @@ char *super_fgets(char *b, int *blen, FILE *file)
       int
         tlen;
 
-      tlen=(long)q - (long)b;
+      tlen=(int)q - (int)b;
       if (tlen == 0)
         return (char *) NULL;
       b[tlen] = '\0';
@@ -388,7 +385,7 @@ int main(int argc, char *argv[])
 
   if( argc < 2 )
     {
-      puts(usage);
+      printf("%s\n", usage);
 	    return 1;
     }
 
@@ -447,7 +444,7 @@ int main(int argc, char *argv[])
       }
     else
       {
-        puts(usage);
+        printf("%s\n", usage);
 	      return 1;
       }
   }

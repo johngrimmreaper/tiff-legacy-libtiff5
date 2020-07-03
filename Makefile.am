@@ -43,8 +43,7 @@ EXTRA_DIST = \
 	SConstruct \
 	autogen.sh \
 	configure.com \
-	nmake.opt \
-	libtiff-4.pc.in
+	nmake.opt
 
 dist_doc_DATA = $(docfiles)
 
@@ -55,5 +54,3 @@ release:
 	(rm -f $(top_srcdir)/VERSION && echo $(LIBTIFF_VERSION) > $(top_srcdir)/VERSION)
 	(rm -f $(top_srcdir)/libtiff/tiffvers.h && sed 's,LIBTIFF_VERSION,$(LIBTIFF_VERSION),;s,LIBTIFF_RELEASE_DATE,$(LIBTIFF_RELEASE_DATE),' $(top_srcdir)/libtiff/tiffvers.h.in > $(top_srcdir)/libtiff/tiffvers.h)
 
-pkgconfigdir = $(libdir)/pkgconfig
-pkgconfig_DATA = libtiff-4.pc
