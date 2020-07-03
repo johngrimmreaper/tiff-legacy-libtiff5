@@ -1,4 +1,4 @@
-/* $Id: fax2ps.c,v 1.24 2010-03-10 18:56:49 bfriesen Exp $" */
+/* $Id: fax2ps.c,v 1.22.2.1 2010-06-08 18:50:43 bfriesen Exp $" */
 
 /*
  * Copyright (c) 1991-1997 Sam Leffler
@@ -41,10 +41,6 @@
 
 #ifdef HAVE_IO_H
 # include <io.h>
-#endif
-
-#ifdef NEED_LIBPORT
-# include "libport.h"
 #endif
 
 #include "tiffio.h"
