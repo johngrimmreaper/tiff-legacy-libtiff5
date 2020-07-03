@@ -25,5 +25,5 @@
 
 EXTRA_DIST = README
 
-SUBDIRS = addtiffo dbs iptcutil mfs pds ras stream tags win_dib
+SUBDIRS = acorn addtiffo dbs iptcutil mac-cw mac-mpw mfs pds ras stream tags win_dib
 

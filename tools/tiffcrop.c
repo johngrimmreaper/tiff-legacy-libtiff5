@@ -1,4 +1,4 @@
-/* $Id: tiffcrop.c,v 1.12 2009-02-06 15:43:06 fwarmerdam Exp $ */
+/* $Id: tiffcrop.c,v 1.3.2.6 2009-08-20 22:31:00 bfriesen Exp $ */
 
 /* tiffcrop.c -- a port of tiffcp.c extended to include manipulations of
  * the image data through additional options listed below
@@ -125,10 +125,6 @@
 
 #ifdef HAVE_UNISTD_H
 # include <unistd.h>
-#endif
-
-#ifdef HAVE_STDINT_H
-# include <stdint.h>
 #endif
 
 #ifndef HAVE_GETOPT
@@ -1858,7 +1854,6 @@ main(int argc, char* argv[])
   uint32 deftilelength = (uint32) -1;
   uint32 defrowsperstrip = (uint32) 0;
   uint32 dirnum = 0;
-  extern int   optind;
 
   TIFF *in = NULL;
   TIFF *out = NULL;
@@ -4948,7 +4943,7 @@ static int
 loadImage(TIFF* in, struct image_data *image, struct dump_opts * dump, unsigned char **read_ptr)
   {
   uint32   i;
-  float    xres=0.0, yres=0.0;
+  float    xres, yres;
   uint16   nstrips, ntiles, planar, bps, spp, res_unit, photometric, orientation;
   uint32   width, length, rowsperstrip;
   uint32   stsize, tlsize, buffsize, scanlinesize;
@@ -4966,7 +4961,7 @@ loadImage(TIFF* in, struct image_data *image, struct dump_opts * dump, unsigned 
   TIFFGetField(in, TIFFTAG_IMAGELENGTH, &length);
   TIFFGetField(in, TIFFTAG_XRESOLUTION, &xres);
   TIFFGetField(in, TIFFTAG_YRESOLUTION, &yres);
-  TIFFGetField(in, TIFFTAG_RESOLUTIONUNIT, &res_unit);
+  TIFFGetFieldDefaulted(in, TIFFTAG_RESOLUTIONUNIT, &res_unit);
   scanlinesize = TIFFScanlineSize(in);
 
   image->bps = bps;
