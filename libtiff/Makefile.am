@@ -35,7 +35,7 @@ EXTRA_DIST = Makefile.vc \
 	     tiffconf.vc.h \
 	     tiffconf.wince.h \
 	     libtiff.def \
-	     $(EXTRA_SRCS)
+	     tif_win32.c
 
 libtiffinclude_HEADERS = \
 	tiff.h \
@@ -75,6 +75,7 @@ libtiff_la_SOURCES = \
 	tif_getimage.c \
 	tif_jbig.c \
 	tif_jpeg.c \
+	tif_jpeg_12.c \
 	tif_luv.c \
 	tif_lzw.c \
 	tif_next.c \
@@ -98,15 +99,6 @@ libtiff_la_SOURCES = \
 libtiffxx_la_SOURCES = \
 	tif_stream.cxx
 
-EXTRA_SRCS = \
-	tif_acorn.c \
-	tif_apple.c \
-	tif_atari.c \
-	tif_msdos.c \
-	tif_next.c \
-	tif_win3.c \
-	tif_win32.c
-
 lib_LTLIBRARIES = libtiff.la
 if HAVE_CXX
 lib_LTLIBRARIES += libtiffxx.la
@@ -114,7 +106,7 @@ endif
 
 libtiff_la_LDFLAGS = \
 	-no-undefined \
-	-version-number $(LIBTIFF_VERSION_INFO)
+	-version-info $(LIBTIFF_VERSION_INFO)
 if HAVE_RPATH
 libtiff_la_LDFLAGS += $(LIBDIR)
 endif
@@ -122,7 +114,7 @@ libtiff_la_LIBADD = $(LIBPORT)
 
 libtiffxx_la_LDFLAGS = \
 	-no-undefined \
-	-version-number $(LIBTIFF_VERSION_INFO)
+	-version-info $(LIBTIFF_VERSION_INFO)
 if HAVE_RPATH
 libtiffxx_la_LDFLAGS += $(LIBDIR)
 endif
