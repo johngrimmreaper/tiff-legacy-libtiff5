@@ -2,7 +2,7 @@ Source: tiff
 Section: libs
 Priority: optional
 Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
-Build-Depends: debhelper (>= 11),
+Build-Depends: debhelper-compat (= 13),
                freeglut3-dev,
                libglu1-mesa-dev,
                libjbig-dev,
@@ -12,9 +12,11 @@ Build-Depends: debhelper (>= 11),
                libwebp-dev,
                libxi-dev,
                libxmu-dev,
-               zlib1g-dev
-Standards-Version: 4.4.1
+               zlib1g-dev,
+               libdeflate-dev
+Standards-Version: 4.5.1
 Homepage: https://libtiff.gitlab.io/libtiff/
+Rules-Requires-Root: no
 
 Package: libtiff5
 Architecture: any
@@ -50,6 +52,7 @@ Depends: libc6-dev | libc-dev,
          libtiff5 (= ${binary:Version}),
          libtiffxx5 (= ${binary:Version}),
          zlib1g-dev,
+         libdeflate-dev,
          ${misc:Depends}
 Replaces: libtiff4-dev (<< 4.0.3-6~),
           libtiff5-alt-dev (<< 4.0.3-6~),
