@@ -1,3 +1,11 @@
+tiff (4.1.0+git201212-1ubuntu1) hirsute; urgency=medium
+
+  * Don't build deflate, package is in universe, and it likely
+    will be a while before a MIR is filed and processed ...
+    This makes libtiff5 installable again.
+
+ -- Matthias Klose <doko@ubuntu.com>  Wed, 16 Dec 2020 18:21:44 +0100
+
 tiff (4.1.0+git201212-1) unstable; urgency=high
 
   * Git snapshot, fixing the following security issues:
