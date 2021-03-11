@@ -1,3 +1,9 @@
+tiff (4.1.0+git191117-2~deb10u2) buster-security; urgency=medium
+
+  * CVE-2020-35523 / CVE-2020-35524
+
+ -- Moritz Mühlenhoff <jmm@debian.org>  Thu, 11 Mar 2021 19:01:39 +0100
+
 tiff (4.1.0+git191117-2~deb10u1) buster-security; urgency=high
 
   * Security backport for Buster.
