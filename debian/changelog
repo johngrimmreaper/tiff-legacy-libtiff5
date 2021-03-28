@@ -1,3 +1,9 @@
+tiff (4.2.0-1build1) hirsute; urgency=medium
+
+  * No-change rebuild to build with lto.
+
+ -- Matthias Klose <doko@ubuntu.com>  Sun, 28 Mar 2021 09:10:31 +0200
+
 tiff (4.2.0-1) unstable; urgency=medium
 
   * New upstream release.
