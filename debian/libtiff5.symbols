@@ -268,6 +268,5 @@ libtiff.so.5 libtiff5 #MINVER#
  _TIFFsetString@LIBTIFF_4.0 4.0.3
  _TIFFwarningHandler@LIBTIFF_4.0 4.0.3
  _TIFFwarningHandlerExt@LIBTIFF_4.0 4.0.3
- libport_dummy_function@LIBTIFF_4.0 4.0.3
  uv_decode@LIBTIFF_4.0 4.0.3
  uv_encode@LIBTIFF_4.0 4.0.3
