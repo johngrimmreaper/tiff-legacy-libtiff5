@@ -1,3 +1,11 @@
+tiff (4.3.0-1) experimental; urgency=medium
+
+  * New upstream release.
+  * Remove libport_dummy_function@LIBTIFF_4.0 symbol as no longer part of
+    the libraries.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Tue, 01 Jun 2021 08:19:06 +0200
+
 tiff (4.2.0-1) unstable; urgency=medium
 
   * New upstream release.
@@ -11,7 +19,7 @@ tiff (4.1.0+git201212-1) unstable; urgency=high
       Strip/Tile Offsets/ByteCounts arrays,
     - tiff2ps: fix heap buffer read overflow in PSDataColorContig() ,
     - tiff2pdf: palette bound check in t2p_sample_realize_palette() ,
-    - tiffcrop: fix asan runtime error caused by integer promotion, 
+    - tiffcrop: fix asan runtime error caused by integer promotion,
     - raw2tiff: avoid divide by zero,
     - tif_fax3.c: check buffer overflow in Fax4Decode() ,
     - tif_fax3: better fix for CVE-2011-0192,
