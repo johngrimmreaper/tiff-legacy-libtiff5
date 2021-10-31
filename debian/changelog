@@ -1,3 +1,10 @@
+tiff (4.1.0+git191117-2~deb10u3) buster-security; urgency=high
+
+  * Non-maintainer upload by the Security Team.
+  * TIFFTAG_PREDICTOR is not supported for WebP (CVE-2020-19143)
+
+ -- Salvatore Bonaccorso <carnil@debian.org>  Sun, 31 Oct 2021 09:31:11 +0100
+
 tiff (4.1.0+git191117-2~deb10u2) buster-security; urgency=medium
 
   * CVE-2020-35523 / CVE-2020-35524
