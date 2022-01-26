@@ -1,3 +1,13 @@
+tiff (4.3.0-3) unstable; urgency=high
+
+  * Backport security fix for CVE-2022-22844: global-buffer-overflow for
+    ASCII tags where count is required.
+
+  [ Helmut Grohne <helmut@subdivi.de> ]
+  * Drop unused Build-Depends: libxmu-dev (closes: #981265).
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Wed, 26 Jan 2022 17:49:14 +0100
+
 tiff (4.3.0-2) unstable; urgency=medium
 
   * Upload to Sid.
