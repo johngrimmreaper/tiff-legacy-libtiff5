@@ -2,3 +2,4 @@ fix_TIFFReadRawStrip_man_page_typo.patch
 CVE-2022-22844.patch
 CVE-2022-0561.patch
 CVE-2022-0562.patch
+CVE-2022-0865.patch
