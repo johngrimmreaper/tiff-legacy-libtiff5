@@ -1,3 +1,17 @@
+tiff (4.3.0-6) unstable; urgency=high
+
+  * Backport security fix for CVE-2022-0908, null source pointer passed as an
+    argument to memcpy() function within TIFFFetchNormalTag().
+  * Backport security fix for CVE-2022-0907, unchecked return value to null
+    pointer dereference in tiffcrop.
+  * Backport security fix for CVE-2022-0909, divide by zero error in
+    tiffcrop.
+  * Backport security fix for CVE-2022-0891, heap buffer overflow in
+    ExtractImageSection function in tiffcrop.
+  * Backport security fix for CVE-2022-0924, heap buffer overflow in tiffcp.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sun, 13 Mar 2022 11:00:15 +0100
+
 tiff (4.3.0-5) unstable; urgency=high
 
   * Backport security fix for CVE-2022-0865, crash when reading a file with
