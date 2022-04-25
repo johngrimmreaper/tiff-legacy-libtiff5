@@ -8,3 +8,7 @@ CVE-2022-0907.patch
 CVE-2022-0909.patch
 CVE-2022-0891.patch
 CVE-2022-0924.patch
+CVE-2022-1354.patch
+fix_segmentation_fault.patch
+fix_segmentation_fault2.patch
+CVE-2022-1355.patch

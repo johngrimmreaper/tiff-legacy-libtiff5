@@ -42,6 +42,7 @@ libtiff.so.5 libtiff5 #MINVER#
  TIFFFaxWhiteTable@LIBTIFF_4.0 4.0.3
  TIFFFdOpen@LIBTIFF_4.0 4.0.3
  TIFFFieldDataType@LIBTIFF_4.0 4.0.3
+ TIFFFieldIsAnonymous@LIBTIFF_4.0 4.3.0
  TIFFFieldName@LIBTIFF_4.0 4.0.3
  TIFFFieldPassCount@LIBTIFF_4.0 4.0.3
  TIFFFieldReadCount@LIBTIFF_4.0 4.0.3
