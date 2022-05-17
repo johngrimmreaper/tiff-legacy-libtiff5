@@ -11,4 +11,5 @@ CVE-2022-0924.patch
 CVE-2022-1354.patch
 fix_segmentation_fault.patch
 fix_segmentation_fault2.patch
+extra_flag_for_anonymous_tags.patch
 CVE-2022-1355.patch
