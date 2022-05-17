@@ -1,3 +1,10 @@
+tiff (4.3.0-8) unstable; urgency=high
+
+  * Backport correct security fix for CVE-2022-1355, stack buffer overflow in
+    "mode" string (closes: #1011160).
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Tue, 17 May 2022 21:38:14 +0200
+
 tiff (4.3.0-7) unstable; urgency=high
 
   * Backport security fix for CVE-2022-1354, heap buffer overflow in
