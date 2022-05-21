@@ -46,6 +46,8 @@ libtiff.so.5 libtiff5 #MINVER#
  TIFFFieldName@LIBTIFF_4.0 4.0.3
  TIFFFieldPassCount@LIBTIFF_4.0 4.0.3
  TIFFFieldReadCount@LIBTIFF_4.0 4.0.3
+ TIFFFieldSetGetCountSize@LIBTIFF_4.0 4.4.0~rc1
+ TIFFFieldSetGetSize@LIBTIFF_4.0 4.4.0~rc1
  TIFFFieldTag@LIBTIFF_4.0 4.0.3
  TIFFFieldWithName@LIBTIFF_4.0 4.0.3
  TIFFFieldWithTag@LIBTIFF_4.0 4.0.3
@@ -100,6 +102,7 @@ libtiff.so.5 libtiff5 #MINVER#
  TIFFInitZIP@LIBTIFF_4.0 4.0.3
  TIFFInitZSTD@LIBTIFF_4.0 4.0.9+git181026
  TIFFIsBigEndian@LIBTIFF_4.0 4.0.3
+ TIFFIsBigTIFF@LIBTIFF_4.0 4.4.0~rc1
  TIFFIsByteSwapped@LIBTIFF_4.0 4.0.3
  TIFFIsCODECConfigured@LIBTIFF_4.0 4.0.3
  TIFFIsMSB2LSB@LIBTIFF_4.0 4.0.3
@@ -212,7 +215,6 @@ libtiff.so.5 libtiff5 #MINVER#
  _TIFFCheckRealloc@LIBTIFF_4.0 4.0.3
  _TIFFClampDoubleToFloat@LIBTIFF_4.0 4.0.10+git190814
  _TIFFCreateAnonField@LIBTIFF_4.0 4.0.3
- _TIFFDataSize@LIBTIFF_4.0 4.0.3
  _TIFFDefaultStripSize@LIBTIFF_4.0 4.0.3
  _TIFFDefaultTileSize@LIBTIFF_4.0 4.0.3
  _TIFFFax3fillruns@LIBTIFF_4.0 4.0.3
@@ -241,7 +243,6 @@ libtiff.so.5 libtiff5 #MINVER#
  _TIFFRewriteField@LIBTIFF_4.0 4.0.3
  _TIFFSeekOK@LIBTIFF_4.0 4.0.9
  _TIFFSetDefaultCompressionState@LIBTIFF_4.0 4.0.3
- _TIFFSetGetFieldSize@LIBTIFF_4.0 4.1.0+git201212
  _TIFFSetupFields@LIBTIFF_4.0 4.0.3
  _TIFFSwab16BitData@LIBTIFF_4.0 4.0.3
  _TIFFSwab24BitData@LIBTIFF_4.0 4.0.3
@@ -266,7 +267,6 @@ libtiff.so.5 libtiff5 #MINVER#
  _TIFFsetFloatArray@LIBTIFF_4.0 4.0.3
  _TIFFsetLongArray@LIBTIFF_4.0 4.0.3
  _TIFFsetShortArray@LIBTIFF_4.0 4.0.3
- _TIFFsetString@LIBTIFF_4.0 4.0.3
  _TIFFwarningHandler@LIBTIFF_4.0 4.0.3
  _TIFFwarningHandlerExt@LIBTIFF_4.0 4.0.3
  uv_decode@LIBTIFF_4.0 4.0.3
