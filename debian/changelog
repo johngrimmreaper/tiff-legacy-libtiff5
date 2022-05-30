@@ -1,3 +1,9 @@
+tiff (4.4.0-2) unstable; urgency=medium
+
+  * Adjust library symbols with LERC build architectures.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Mon, 30 May 2022 18:04:05 +0200
+
 tiff (4.4.0-1) unstable; urgency=medium
 
   * New upstream release.
