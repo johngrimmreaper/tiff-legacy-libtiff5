@@ -1,3 +1,11 @@
+tiff (4.4.0-3) unstable; urgency=high
+
+  * Backport security fix for CVE-2022-2056, CVE-2022-2057 and CVE-2022-2058,
+    divide by zero error in tiffcrop (closes: #1014494).
+  * Update libtiff5 symbols.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Fri, 08 Jul 2022 19:02:43 +0200
+
 tiff (4.4.0-2) unstable; urgency=medium
 
   * Adjust library symbols with LERC build architectures.
