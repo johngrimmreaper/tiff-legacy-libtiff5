@@ -1,2 +1,3 @@
 add_v4.4.0.html_to_docfiles.patch
 CVE-2022-2056_CVE-2022-2057_CVE-2022-2058.patch
+CVE-2022-34526.patch

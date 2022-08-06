@@ -1,3 +1,10 @@
+tiff (4.4.0-4) unstable; urgency=high
+
+  * Backport security fix for CVE-2022-34526, denial of service via a crafted
+    TIFF file.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sat, 06 Aug 2022 15:19:15 +0200
+
 tiff (4.4.0-3) unstable; urgency=high
 
   * Backport security fix for CVE-2022-2056, CVE-2022-2057 and CVE-2022-2058,
