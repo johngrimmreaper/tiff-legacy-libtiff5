@@ -1,3 +1,13 @@
+tiff (4.4.0-4ubuntu2) kinetic; urgency=medium
+
+  * Drop this delta as the MIR (LP #1977551) was approved (this package
+    can be a sync now):
+    - d/control, d/libtiff5.symbols: drop liblerc-dev build-dependency and
+      the TIFFInitLERC symbol since that library is in universe and tiff
+      is in main (LP #1984327)
+
+ -- Andreas Hasenack <andreas@canonical.com>  Thu, 18 Aug 2022 10:19:04 -0300
+
 tiff (4.4.0-4ubuntu1) kinetic; urgency=medium
 
   * d/control, d/libtiff5.symbols: drop liblerc-dev build-dependency and
