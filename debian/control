@@ -14,7 +14,7 @@ Build-Depends: debhelper-compat (= 13),
                libxi-dev,
                zlib1g-dev,
                libdeflate-dev,
-               liblerc-dev [!s390x !hppa !powerpc !ppc64 !sparc64]
+               liblerc-dev [!s390x !hppa !powerpc !ppc64 !sparc64 !i386]
 Standards-Version: 4.5.1
 Homepage: https://libtiff.gitlab.io/libtiff/
 Rules-Requires-Root: no
@@ -54,7 +54,7 @@ Depends: libc6-dev | libc-dev,
          libtiffxx5 (= ${binary:Version}),
          zlib1g-dev,
          libdeflate-dev,
-         liblerc-dev [!s390x !hppa !powerpc !ppc64 !sparc64],
+         liblerc-dev [!s390x !hppa !powerpc !ppc64 !sparc64 !i386],
          ${misc:Depends}
 Replaces: libtiff4-dev (<< 4.0.3-6~),
           libtiff5-alt-dev (<< 4.0.3-6~),
