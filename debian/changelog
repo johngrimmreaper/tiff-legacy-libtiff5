@@ -1,3 +1,9 @@
+tiff (4.4.0-4ubuntu3) kinetic; urgency=medium
+
+  * Don't build with LERC on i386 because it requires numpy (Closes: #1017958)
+
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Tue, 23 Aug 2022 11:30:38 -0400
+
 tiff (4.4.0-4ubuntu2) kinetic; urgency=medium
 
   * Drop this delta as the MIR (LP #1977551) was approved (this package
