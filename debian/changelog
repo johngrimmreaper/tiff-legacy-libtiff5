@@ -1,3 +1,28 @@
+tiff (4.0.9-5ubuntu0.6) bionic-security; urgency=medium
+
+  * SECURITY UPDATE: NULL Pointer Dereference 
+    - debian/patches/CVE-2022-0907.patch: add checks for return value of
+    limitMalloc in tools/tiffcrop.c.
+    - debian/patches/CVE-2022-0908.patch: avoid
+    calling memcpy() with a null source pointer and size of zero in
+    libtiff/tif_dirread.c.
+    - CVE-2022-0907
+    - CVE-2022-0908
+  * SECURITY UPPDATE: floating point exception 
+    - debian/patches/CVE-2022-0909.patch: fix the FPE in tiffcrop by
+    checking if variable is Nan in libtiff/tif_dir.c.
+    - CVE-2022-0909
+  * SECURITY UPDATE: heap buffer overflow in cpContigBufToSeparateBuf
+    - debian/patches/CVE-2022-0924.patch: fix heap buffer overflow in
+    tools/tiffcp.c. 
+    - CVE-2022-0924
+  * SECURITY UPDATE: out-of-bounds with custom tag
+    - debian/patches/CVE-2022-22844.patch: fix global-buffer-overflow
+    for ASCII tags where count is required in tools/tiffset.c.
+    - CVE-2022-22844
+
+ -- David Fernandez Gonzalez <david.fernandezgonzalez@canonical.com>  Thu, 08 Sep 2022 17:07:14 +0200
+
 tiff (4.0.9-5ubuntu0.5) bionic-security; urgency=medium
 
   * SECURITY UPDATE: malloc failure in TIFF2RGBA tool
