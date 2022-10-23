@@ -1,3 +1,16 @@
+tiff (4.4.0-5) unstable; urgency=high
+
+  * Backport security fix for CVE-2022-3597, CVE-2022-3626 and CVE-2022-3627,
+    out of bounds write and denial of service via a crafted TIFF file.
+  * Backport security fix for CVE-2022-3570, multiple heap buffer overflows
+    via crafted TIFF file.
+  * Backport security fix for CVE-2022-3599, denial-of-service via a crafted
+    TIFF file.
+  * Backport security fix for CVE-2022-3598, denial-of-service via a crafted
+    TIFF file (closes: #1022555).
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sun, 23 Oct 2022 22:38:15 +0200
+
 tiff (4.4.0-4) unstable; urgency=high
 
   * Backport security fix for CVE-2022-34526, denial of service via a crafted
