@@ -1,3 +1,29 @@
+tiff (4.4.0-4ubuntu3.1) kinetic-security; urgency=medium
+
+  * SECURITY UPDATE: heap-overflow and double free in tiffcrop
+    - debian/patches/CVE-2022-2519_2520_2521_2953.patch: Add checks and ends
+      tiffcrop if -S arguments are not mutually exclusive.
+    - CVE-2022-2519
+    - CVE-2022-2520
+    - CVE-2022-2521
+    - CVE-2022-2953
+  * SECURITY UPDATE: heap-based buffer overflow
+    - debian/patches/CVE-2022-3570_3598.patch: increases buffer sizes for
+      subroutines in tools/tiffcrop.c.
+    - CVE-2022-3570
+    - CVE-2022-3598
+  * SECURITY UPDATE: out-of-bound write in tiffcrop
+    - debian/patches/CVE-2022-3599.patch: Revised handling of TIFFTAG_INKNAMES
+      and related TIFFTAG_NUMBEROFINKS value
+    - CVE-2022-3599
+  * SECURITY UPDATE: out-of-bound write in tif_unix
+    - debian/patches/CVE-2022-3626_3627.patch: disable incompatibility of -Z,
+      -X, -Y, -z options with any PAGE_MODE_x option
+    - CVE-2022-3626
+    - CVE-2022-3627
+
+ -- Nishit Majithia <nishit.majithia@canonical.com>  Wed, 02 Nov 2022 14:13:19 +0530
+
 tiff (4.4.0-4ubuntu3) kinetic; urgency=medium
 
   * Don't build with LERC on i386 because it requires numpy (Closes: #1017958)
