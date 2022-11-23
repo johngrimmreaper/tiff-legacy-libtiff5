@@ -1,3 +1,9 @@
+tiff (4.4.0-5ubuntu2) lunar; urgency=medium
+
+  * Update symbols file for i386 where we build without LERC
+
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Wed, 23 Nov 2022 08:38:35 -0500
+
 tiff (4.4.0-5ubuntu1) lunar; urgency=medium
 
   * Merge from Debian unstable (LP #1997278). Remaining differences:
