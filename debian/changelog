@@ -1,3 +1,10 @@
+tiff (4.4.0-4ubuntu3.2) kinetic-security; urgency=critical
+
+  * Backport security fix for CVE-2022-3970, fix (unsigned) integer overflow
+    on strips/tiles > 2 GB in TIFFReadRGBATileExt() (closes: #1024737).
+
+ -- Rico Tzschichholz <ricotz@ubuntu.com>  Wed, 30 Nov 2022 16:24:00 +0100
+
 tiff (4.4.0-4ubuntu3.1) kinetic-security; urgency=medium
 
   * SECURITY UPDATE: heap-overflow and double free in tiffcrop
