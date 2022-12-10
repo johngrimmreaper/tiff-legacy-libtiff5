@@ -13,12 +13,13 @@ Build-Depends: debhelper-compat (= 13),
                libxi-dev,
                zlib1g-dev,
                libdeflate-dev,
-               liblerc-dev [!s390x !hppa !powerpc !ppc64 !sparc64]
-Standards-Version: 4.5.1
+               liblerc-dev [!s390x !hppa !powerpc !ppc64 !sparc64],
+               sphinx <!nodoc>
+Standards-Version: 4.6.1
 Homepage: https://libtiff.gitlab.io/libtiff/
 Rules-Requires-Root: no
 
-Package: libtiff5
+Package: libtiff6
 Architecture: any
 Multi-Arch: same
 Pre-Depends: ${misc:Pre-Depends}
@@ -29,7 +30,7 @@ Description: Tag Image File Format (TIFF) library
  (TIFF), a widely used format for storing image data.  This package
  includes the shared library.
 
-Package: libtiffxx5
+Package: libtiffxx6
 Architecture: any
 Multi-Arch: same
 Pre-Depends: ${misc:Pre-Depends}
@@ -49,8 +50,8 @@ Depends: libc6-dev | libc-dev,
          libjbig-dev,
          libjpeg-dev,
          liblzma-dev,
-         libtiff5 (= ${binary:Version}),
-         libtiffxx5 (= ${binary:Version}),
+         libtiff6 (= ${binary:Version}),
+         libtiffxx6 (= ${binary:Version}),
          zlib1g-dev,
          libdeflate-dev,
          liblerc-dev [!s390x !hppa !powerpc !ppc64 !sparc64],
@@ -109,7 +110,7 @@ Description: TIFF manipulation and conversion tools
 
 Package: libtiff-doc
 Section: doc
-Depends: ${misc:Depends}
+Depends: ${misc:Depends}, libjs-jquery, libjs-sphinxdoc, libjs-underscore
 Architecture: all
 Multi-Arch: foreign
 Description: TIFF manipulation and conversion documentation
