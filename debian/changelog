@@ -1,3 +1,12 @@
+tiff (4.5.0~rc1-1) experimental; urgency=medium
+
+  * New upstream release candidate version.
+  * Library transition from libtiff{,xx}5 to libtiff{,xx}6 .
+  * Link common JavaScript files to packaged ones in libtiff-doc.
+  * Update Standards-Version to 4.6.1 .
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sat, 10 Dec 2022 10:16:36 +0100
+
 tiff (4.4.0-6) unstable; urgency=high
 
   * Backport security fix for CVE-2022-2519, double free or corruption in
