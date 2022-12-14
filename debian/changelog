@@ -1,3 +1,9 @@
+tiff (4.5.0~rc3+git221213-1) experimental; urgency=medium
+
+  * New git snapshot release.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Wed, 14 Dec 2022 17:36:48 +0100
+
 tiff (4.5.0~rc1+git221213-1) experimental; urgency=medium
 
   * New git snapshot release.
