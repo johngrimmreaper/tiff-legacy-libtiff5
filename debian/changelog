@@ -1,3 +1,14 @@
+tiff (4.5.0-1) experimental; urgency=medium
+
+  * New upstream release.
+  * Backport upstream fix to add a tif_config.h include.
+  * Backport upstream fix for TIFFWriteDirectorySec(): avoid harmless
+    unsigned integer overflow.
+  * Backport upstream fix for TIFFSetDirectory(): avoid harmless unsigned
+    integer overflow.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sat, 17 Dec 2022 14:03:44 +0100
+
 tiff (4.5.0~rc3+git221213-1) experimental; urgency=medium
 
   * New git snapshot release.
