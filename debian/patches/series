@@ -1,10 +1,3 @@
-#add_v4.4.0.html_to_docfiles.patch
-#CVE-2022-2056_CVE-2022-2057_CVE-2022-2058.patch
-#CVE-2022-34526.patch
-#CVE-2022-3597_CVE-2022-3626_CVE-2022-3627.patch
-#CVE-2022-3570.patch
-#CVE-2022-3599.patch
-#CVE-2022-3598.patch
-#CVE-2022-2519_CVE-2022-2520_CVE-2022-2521_CVE-2022-2953_part1.patch
-#CVE-2022-2519_CVE-2022-2520_CVE-2022-2521_CVE-2022-2953_part2.patch
-#CVE-2022-3970.patch
+add-a-tif_config.h-include.patch
+TIFFWriteDirectorySec_avoid_harmless_unsigned-integer-overflow.patch
+TIFFSetDirectory_avoid_harmless_unsigned-integer-overflow.patch
