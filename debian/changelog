@@ -1,3 +1,9 @@
+tiff (4.5.0-3) unstable; urgency=medium
+
+  * Don't use smartquotes for Sphinx (closes: #1028456).
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Thu, 12 Jan 2023 17:45:09 +0100
+
 tiff (4.5.0-2) unstable; urgency=medium
 
   * Upload to Sid.
