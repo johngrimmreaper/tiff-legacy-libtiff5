@@ -1,3 +1,5 @@
 add-a-tif_config.h-include.patch
 TIFFWriteDirectorySec_avoid_harmless_unsigned-integer-overflow.patch
 TIFFSetDirectory_avoid_harmless_unsigned-integer-overflow.patch
+no_smartquotes.patch
+
