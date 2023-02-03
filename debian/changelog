@@ -1,3 +1,10 @@
+tiff (4.5.0-4ubuntu1) lunar; urgency=medium
+
+  * Merge from Debian unstable. Remaining differences:
+    - Don't build with LERC on i386 because it requires numpy (Closes: #1017958)
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Fri, 03 Feb 2023 18:18:01 -0500
+
 tiff (4.5.0-4) unstable; urgency=high
 
   * Backport security fix for CVE-2022-48281, heap-based buffer overflow in
@@ -49,6 +56,13 @@ tiff (4.5.0~rc1-1) experimental; urgency=medium
   * Update Standards-Version to 4.6.1 .
 
  -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sat, 10 Dec 2022 10:16:36 +0100
+
+tiff (4.4.0-6ubuntu1) lunar; urgency=critical
+
+  * Merge from Debian unstable. Remaining differences:
+    - Don't build with LERC on i386 because it requires numpy (Closes: #1017958)
+
+ -- Rico Tzschichholz <ricotz@ubuntu.com>  Tue, 29 Nov 2022 12:14:06 +0100
 
 tiff (4.4.0-6) unstable; urgency=high
 
