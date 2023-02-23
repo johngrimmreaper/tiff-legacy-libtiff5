@@ -1,3 +1,48 @@
+tiff (4.2.0-1+deb11u4) bullseye-security; urgency=high
+
+  * Non-maintainer upload by the Security Team.
+  * Security fix for multiple flaws in tiffcrop, a specially crafted tiff file
+    can lead to an out-of-bounds write or read resulting in a denial of
+    service.
+
+ -- Aron Xu <aron@debian.org>  Thu, 23 Feb 2023 17:15:05 +0800
+
+tiff (4.2.0-1+deb11u3) bullseye-security; urgency=high
+
+  * Non-maintainer upload by the Security Team.
+  * Backport security fix for CVE-2022-48281, heap-based buffer overflow in
+    processCropSelections().
+
+ -- Aron Xu <aron@debian.org>  Sun, 29 Jan 2023 14:56:06 +0800
+
+tiff (4.2.0-1+deb11u2) bullseye-security; urgency=high
+
+  [ Laszlo Boszormenyi (GCS) ]
+  * Backport security fix for CVE-2022-1354, heap buffer overflow in
+    TIFFReadRawDataStriped() .
+  * Backport security fix for CVE-2022-1355, tiffcp stack buffer overflow in
+    "mode" string.
+  * Backport security fix for CVE-2022-1622 and CVE-2022-1623, out of bounds
+    read in LZWDecode() .
+  * Backport security fix for CVE-2022-34526, stack overflow in 
+    _TIFFVGetField() .
+
+  [ Aron Xu ]
+  * Non-maintainer upload by the Security Team.
+  * Backport security fix for CVE-2022-2056, CVE-2022-2057 and CVE-2022-2058,
+    divide by zero in computeInputPixelOffsets().
+  * Backport security fix for CVE-2022-2867, CVE-2022-2868 and CVE-2022-2869,
+    out of bounds read/write caused by uint32_t underflow.
+  * Backport security fix for CVE-2022-3570 and CVE=2022-3598, buffer overflow
+    in tiffcrop subroutines.
+  * Backport security fix for CVE-2022-2519, CVE-2022-2520, CVE-2022-2521,
+    CVE-2022-2953, CVE-2022-3597, CVE-2022-3636 and CVE-2022-3627, disable
+    the combination of incompatible options to avoid out-of-bounds writes.
+  * Backport security fix for CVE-2022-3599, out-of-bounds read in
+    writeSingleSection().
+
+ -- Aron Xu <aron@debian.org>  Tue, 17 Jan 2023 16:17:33 +0800
+
 tiff (4.2.0-1+deb11u1) bullseye-security; urgency=high
 
   [ Thorsten Alteholz <debian@alteholz.de> ]
