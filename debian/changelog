@@ -1,3 +1,11 @@
+tiff (4.5.0-5ubuntu1) lunar; urgency=high
+
+  * Merge from Debian unstable. Remaining differences:
+    - Don't build with LERC on i386 because it requires numpy
+      (Closes: #1017958, LP: #2012540)
+
+ -- Nathan Pratta Teodosio <nathan.teodosio@canonical.com>  Fri, 24 Mar 2023 11:13:09 +0100
+
 tiff (4.5.0-5) unstable; urgency=high
 
   * Backport fix for tiffcrop correctly update buffersize after
@@ -11,6 +19,13 @@ tiff (4.5.0-5) unstable; urgency=high
     attackers to cause a denial-of-service via a crafted tiff file.
 
  -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sun, 19 Feb 2023 08:46:38 +0100
+
+tiff (4.5.0-4ubuntu1) lunar; urgency=medium
+
+  * Merge from Debian unstable. Remaining differences:
+    - Don't build with LERC on i386 because it requires numpy (Closes: #1017958)
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Fri, 03 Feb 2023 18:18:01 -0500
 
 tiff (4.5.0-4) unstable; urgency=high
 
@@ -63,6 +78,13 @@ tiff (4.5.0~rc1-1) experimental; urgency=medium
   * Update Standards-Version to 4.6.1 .
 
  -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sat, 10 Dec 2022 10:16:36 +0100
+
+tiff (4.4.0-6ubuntu1) lunar; urgency=critical
+
+  * Merge from Debian unstable. Remaining differences:
+    - Don't build with LERC on i386 because it requires numpy (Closes: #1017958)
+
+ -- Rico Tzschichholz <ricotz@ubuntu.com>  Tue, 29 Nov 2022 12:14:06 +0100
 
 tiff (4.4.0-6) unstable; urgency=high
 
