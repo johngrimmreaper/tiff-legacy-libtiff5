@@ -1,3 +1,10 @@
+tiff (4.5.0-6) unstable; urgency=high
+
+  * Backport security fix for CVE-2023-2731, NULL pointer dereference flaw in
+    LZWDecode() (closes: #1036282).
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Thu, 18 May 2023 18:20:39 +0200
+
 tiff (4.5.0-5) unstable; urgency=high
 
   * Backport fix for tiffcrop correctly update buffersize after
