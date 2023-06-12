@@ -1,3 +1,9 @@
+tiff (4.5.1~rc3-1) unstable; urgency=medium
+
+  * New upstream release candidate version.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Mon, 12 Jun 2023 21:56:31 +0200
+
 tiff (4.5.0-6) unstable; urgency=high
 
   * Backport security fix for CVE-2023-2731, NULL pointer dereference flaw in
