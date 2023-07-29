@@ -1,3 +1,16 @@
+tiff (4.5.1+git230720-1) unstable; urgency=medium
+
+  * Git snapshot, fixing the following security issues:
+    - fix TransferFunction writing of only two transfer functions,
+    - TIFFReadDirectory(): fix crash when reading tag TIFFTAG_EP_BATTERYLEVEL,
+    - WebP decoder: validate WebP blob width, height, band count against
+      TIFF parameters,
+    - TIFFReadDirectoryCheckOrder(): avoid integer overflow,
+    - tiffcp: fix memory corruption (overflow) on hostile images,
+    - raw2tiff: fix integer overflow and bypass of the check.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sat, 29 Jul 2023 23:36:42 +0200
+
 tiff (4.5.1-1) unstable; urgency=medium
 
   * New upstream release.
