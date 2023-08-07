@@ -7,3 +7,11 @@ tiffcrop_correctly_update_buffersize.patch
 TIFFClose_avoid_NULL_pointer_dereferencing.patch
 CVE-2023-0800_CVE-2023-0801_CVE-2023-0802_CVE-2023-0803_CVE-2023-0804.patch
 CVE-2023-0795_CVE-2023-0796_CVE-2023-0797_CVE-2023-0798_CVE-2023-0799.patch
+CVE-2023-2731.patch
+0001-countInkNamesString-fix-UndefinedBehaviorSanitizer-a.patch
+0003-Consider-error-return-of-writeSelections.patch
+0004-tiffcrop-correctly-update-buffersize-after-rotateIma.patch
+0005-tiffcrop-Do-not-reuse-input-buffer-for-subsequent-im.patch
+0006-tif_luv-Check-and-correct-for-NaN-data-in-uv_encode.patch
+0007-tiffcp-fix-memory-corruption-overflow-on-hostile-ima.patch
+0008-raw2tiff-fix-integer-overflow-and-bypass-of-the-chec.patch
