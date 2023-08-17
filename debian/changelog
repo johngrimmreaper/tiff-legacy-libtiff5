@@ -1,3 +1,10 @@
+tiff (4.5.1+git230720-1ubuntu1) mantic; urgency=medium
+
+  * Merge with Debian. Remaining change:
+    - Don't build with LERC on i386 because it requires numpy (Closes: #1017958)
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Thu, 17 Aug 2023 09:38:15 -0400
+
 tiff (4.5.1+git230720-1) unstable; urgency=medium
 
   * Git snapshot, fixing the following security issues:
@@ -23,12 +30,28 @@ tiff (4.5.1~rc3-1) unstable; urgency=medium
 
  -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Mon, 12 Jun 2023 21:56:31 +0200
 
+tiff (4.5.0-6ubuntu1) mantic; urgency=medium
+
+  * Merge from Debian unstable (LP: #2020707).  Remaining changes:
+    - Don't build with LERC on i386 because it requires numpy
+      (Closes: #1017958)
+
+ -- Amin Bandali <bandali@ubuntu.com>  Wed, 24 May 2023 16:13:57 -0400
+
 tiff (4.5.0-6) unstable; urgency=high
 
   * Backport security fix for CVE-2023-2731, NULL pointer dereference flaw in
     LZWDecode() (closes: #1036282).
 
  -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Thu, 18 May 2023 18:20:39 +0200
+
+tiff (4.5.0-5ubuntu1) lunar; urgency=high
+
+  * Merge from Debian unstable. Remaining differences:
+    - Don't build with LERC on i386 because it requires numpy
+      (Closes: #1017958, LP: #2012540)
+
+ -- Nathan Pratta Teodosio <nathan.teodosio@canonical.com>  Fri, 24 Mar 2023 11:13:09 +0100
 
 tiff (4.5.0-5) unstable; urgency=high
 
@@ -44,6 +67,12 @@ tiff (4.5.0-5) unstable; urgency=high
 
  -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sun, 19 Feb 2023 08:46:38 +0100
 
+tiff (4.5.0-4ubuntu1) lunar; urgency=medium
+
+  * Merge from Debian unstable. Remaining differences:
+    - Don't build with LERC on i386 because it requires numpy (Closes: #1017958)
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Fri, 03 Feb 2023 18:18:01 -0500
 tiff (4.5.0-4) unstable; urgency=high
 
   * Backport security fix for CVE-2022-48281, heap-based buffer overflow in
@@ -95,6 +124,13 @@ tiff (4.5.0~rc1-1) experimental; urgency=medium
   * Update Standards-Version to 4.6.1 .
 
  -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sat, 10 Dec 2022 10:16:36 +0100
+
+tiff (4.4.0-6ubuntu1) lunar; urgency=critical
+
+  * Merge from Debian unstable. Remaining differences:
+    - Don't build with LERC on i386 because it requires numpy (Closes: #1017958)
+
+ -- Rico Tzschichholz <ricotz@ubuntu.com>  Tue, 29 Nov 2022 12:14:06 +0100
 
 tiff (4.4.0-6) unstable; urgency=high
 
