@@ -13,13 +13,13 @@ export DEB_LDFLAGS_MAINT_APPEND = -Wl,--as-needed
 DEB_COMPRESS_EXCLUDE = html
 
 override_dh_auto_configure:
-	cp $(CURDIR)/debian/custom_dir_EXIF_GPS.tiff \
-		$(CURDIR)/test/images/
 	dh_auto_configure -- \
 	  --with-docdir="\$${prefix}/share/doc/libtiff-doc" \
 	  --libdir="\$${prefix}/lib/$(DEB_HOST_MULTIARCH)" \
 	  --includedir="\$${prefix}/include/$(DEB_HOST_MULTIARCH)" \
 	  --enable-ld-version-script \
+	  --enable-deprecated \
+	  --enable-tools-unsupported \
 	  --enable-docs
 
 override_dh_install:

@@ -1,3 +1,11 @@
+tiff (4.6.0-1) experimental; urgency=medium
+
+  * New upstream release.
+  * No longer ship upstream deprecated tiffgt binary and its libtiff-opengl
+    package.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Thu, 14 Sep 2023 17:13:30 +0000
+
 tiff (4.5.1+git230720-1) unstable; urgency=medium
 
   * Git snapshot, fixing the following security issues:
