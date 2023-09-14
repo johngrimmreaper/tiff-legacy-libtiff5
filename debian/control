@@ -89,26 +89,11 @@ Architecture: any
 Multi-Arch: foreign
 Depends: ${misc:Depends},
          ${shlibs:Depends}
-Suggests: libtiff-opengl
 Description: TIFF manipulation and conversion tools
  libtiff is a library providing support for the Tag Image File Format
  (TIFF), a widely used format for storing image data.  This package
  includes tools for converting TIFF images to and from other formats
- and tools for doing simple manipulations of TIFF images.  See also
- libtiff-opengl.
-
-Package: libtiff-opengl
-Section: graphics
-Architecture: any
-Multi-Arch: foreign
-Depends: ${misc:Depends},
-         ${shlibs:Depends}
-Description: TIFF manipulation and conversion tools
- libtiff is a library providing support for the Tag Image File Format
- (TIFF), a widely used format for storing image data.  This package
- contains libtiff tools that depend upon opengl.  It complements the
- libtiff-tools package, which contains the libtiff tools that don't
- depend upon opengl.
+ and tools for doing simple manipulations of TIFF images.
 
 Package: libtiff-doc
 Section: doc
