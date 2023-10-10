@@ -36,6 +36,7 @@
 #include <sys/types.h>
 #include <math.h>
 #include <ctype.h>
+#include <limits.h>
 
 #ifdef HAVE_UNISTD_H
 # include <unistd.h>
@@ -101,6 +102,7 @@ main(int argc, char* argv[])
 	int	fd;
 	char	*outfilename = NULL;
 	TIFF	*out;
+	uint32_t  temp_limit_check = 0;
 
 	uint32_t row, col, band;
 	int	c;
@@ -211,6 +213,30 @@ main(int argc, char* argv[])
 
 	if (guessSize(fd, dtype, hdr_size, nbands, swab, &width, &length) < 0)
 		return EXIT_FAILURE;
+
+	if ((width == 0) || (length == 0) ){
+		fprintf(stderr, "Too large nbands value specified.\n");
+		return (EXIT_FAILURE);
+	}
+
+	temp_limit_check = nbands * depth;
+
+	if ( !temp_limit_check || length > ( UINT_MAX / temp_limit_check ) )  {
+		fprintf(stderr, "Too large length size specified.\n");
+		return (EXIT_FAILURE);
+	}
+	temp_limit_check = temp_limit_check * length;
+
+	if ( !temp_limit_check || width > ( UINT_MAX / temp_limit_check ) )  {
+		fprintf(stderr, "Too large width size specified.\n");
+		return (EXIT_FAILURE);
+	}
+	temp_limit_check = temp_limit_check * width;
+
+	if ( !temp_limit_check || hdr_size > ( UINT_MAX - temp_limit_check ) )  {
+		fprintf(stderr, "Too large header size specified.\n");
+		return (EXIT_FAILURE);
+	}
 
 	if (outfilename == NULL)
 		outfilename = argv[optind+1];
