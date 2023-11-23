@@ -1,3 +1,12 @@
+tiff (4.2.0-1+deb11u5) bullseye-security; urgency=high
+
+  * Non-maintainer upload by the Security Team.
+  * Fix a memory leak in tiffcrop (CVE-2023-3576)
+  * Fix buffer overflows in tiffcp and raw2tiff
+    (CVE-2023-40745, CVE-2023-41175)
+
+ -- Aron Xu <aron@debian.org>  Thu, 23 Nov 2023 15:39:53 +0800
+
 tiff (4.2.0-1+deb11u4) bullseye-security; urgency=high
 
   * Non-maintainer upload by the Security Team.
