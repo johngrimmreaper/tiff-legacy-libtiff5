@@ -1,3 +1,11 @@
+tiff (4.5.1+git230720-2) unstable; urgency=high
+
+  * Backport security fix for CVE-2023-6277, passing a crafted tiff file to
+    TIFFOpen() API may allow a remote attacker to cause a denial of service
+    (closes: #1056751).
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sun, 26 Nov 2023 10:25:48 +0100
+
 tiff (4.5.1+git230720-1) unstable; urgency=medium
 
   * Git snapshot, fixing the following security issues:
