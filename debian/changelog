@@ -1,3 +1,11 @@
+tiff (4.5.1+git230720-3) unstable; urgency=medium
+
+  * Mark break on versions of libimager-perl that don't work with this tiff
+    version (closes: #1057326).
+  * Update Standards-Version to 4.6.2 .
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sun, 03 Dec 2023 15:16:24 +0100
+
 tiff (4.5.1+git230720-2) unstable; urgency=high
 
   * Backport security fix for CVE-2023-6277, passing a crafted tiff file to
