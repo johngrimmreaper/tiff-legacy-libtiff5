@@ -1,3 +1,13 @@
+tiff (4.5.1+git230720-4) unstable; urgency=high
+
+  * Backport security fix for CVE-2023-52355, an out-of-memory flaw that
+    could be triggered by passing a crafted tiff file with documentation
+    update how to prevent it.
+  * Backport security fix for CVE-2023-52356, a segment fault flaw that
+    could be triggered by passing a crafted tiff file (closes: #1061524).
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sat, 27 Jan 2024 10:32:25 +0100
+
 tiff (4.5.1+git230720-3) unstable; urgency=medium
 
   * Mark break on versions of libimager-perl that don't work with this tiff
