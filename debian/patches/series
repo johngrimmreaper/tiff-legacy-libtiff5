@@ -1,1 +1,7 @@
 no_smartquotes.patch
+CVE-2023-6228.patch
+CVE-2023-6277-1.patch
+CVE-2023-6277-2.patch
+CVE-2023-6277-3.patch
+CVE-2023-6277-4.patch
+CVE-2023-52356.patch
