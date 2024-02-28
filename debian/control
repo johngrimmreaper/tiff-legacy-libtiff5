@@ -1,7 +1,8 @@
 Source: tiff
 Section: libs
 Priority: optional
-Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+XSBC-Original-Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
 Build-Depends: debhelper-compat (= 13),
                freeglut3-dev,
                libglu1-mesa-dev,
@@ -13,7 +14,7 @@ Build-Depends: debhelper-compat (= 13),
                libxi-dev,
                zlib1g-dev,
                libdeflate-dev,
-               liblerc-dev [!s390x !hppa !powerpc !ppc64 !sparc64],
+               liblerc-dev [!s390x !hppa !powerpc !ppc64 !sparc64 !i386],
                sphinx <!nodoc>
 Standards-Version: 4.6.2
 Homepage: https://libtiff.gitlab.io/libtiff/
@@ -57,7 +58,7 @@ Depends: libc6-dev | libc-dev,
          libtiffxx6 (= ${binary:Version}),
          zlib1g-dev,
          libdeflate-dev,
-         liblerc-dev [!s390x !hppa !powerpc !ppc64 !sparc64],
+         liblerc-dev [!s390x !hppa !powerpc !ppc64 !sparc64 !i386],
          ${misc:Depends}
 Replaces: libtiff4-dev (<< 4.0.3-6~),
           libtiff5-alt-dev (<< 4.0.3-6~),
