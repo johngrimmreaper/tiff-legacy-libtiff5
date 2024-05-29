@@ -5905,19 +5905,24 @@ TIFFFetchStripThing(TIFF* tif, TIFFDirEntry* dir, uint32_t nstrips, uint64_t** l
 			return(0);
 		}
 
-		/* Before allocating a huge amount of memory for corrupted files, check
-		 * if size of requested memory is not greater than file size. */
-		uint64_t filesize = TIFFGetFileSize(tif);
-		uint64_t allocsize = (uint64_t)nstrips * sizeof(uint64_t);
-		if (allocsize > filesize)
+		const uint64_t allocsize = (uint64_t)nstrips * sizeof(uint64_t);
+		if (allocsize > 100 * 1024 * 1024)
 		{
-			TIFFWarningExt(tif->tif_clientdata, module,
-							"Requested memory size for StripArray of %" PRIu64
-							" is greather than filesize %" PRIu64
-							". Memory not allocated",
-							allocsize, filesize);
-			_TIFFfree(data);
-			return (0);
+			/* Before allocating a huge amount of memory for corrupted files,
+			 * check if size of requested memory is not greater than file size.
+			 */
+			const uint64_t filesize = TIFFGetFileSize(tif);
+			if (allocsize > filesize)
+			{
+				TIFFWarningExt(
+					tif->tif_clientdata, module,
+					"Requested memory size for StripArray of %" PRIu64
+					" is greater than filesize %" PRIu64
+					". Memory not allocated",
+					allocsize, filesize);
+				_TIFFfree(data);
+				return (0);
+			}
 		}
 		resizeddata=(uint64_t*)_TIFFCheckMalloc(tif, nstrips, sizeof(uint64_t), "for strip array");
 		if (resizeddata==0) {
@@ -6018,17 +6023,20 @@ static void allocChoppedUpStripArrays(TIFF* tif, uint32_t nstrips,
 	 * size of StripByteCount and StripOffset tags is not greater than
 	 * file size.
 	 */
-	uint64_t allocsize = (uint64_t)nstrips * sizeof(uint64_t) * 2;
-	uint64_t filesize = TIFFGetFileSize(tif);
-	if (allocsize > filesize)
+	const uint64_t allocsize = (uint64_t)nstrips * sizeof(uint64_t) * 2;
+	if (allocsize > 100 * 1024 * 1024)
 	{
-		TIFFWarningExt(tif->tif_clientdata, "allocChoppedUpStripArrays",
-						"Requested memory size for StripByteCount and "
-						"StripOffsets %" PRIu64
-						" is greather than filesize %" PRIu64
-						". Memory not allocated",
-						allocsize, filesize);
-		return;
+		const uint64_t filesize = TIFFGetFileSize(tif);
+		if (allocsize > filesize)
+		{
+			TIFFWarningExt(tif->tif_clientdata, "allocChoppedUpStripArrays",
+							"Requested memory size for StripByteCount and "
+							"StripOffsets %" PRIu64
+							" is greater than filesize %" PRIu64
+							". Memory not allocated",
+							allocsize, filesize);
+			return;
+		}
 	}
 
     newcounts = (uint64_t*) _TIFFCheckMalloc(tif, nstrips, sizeof (uint64_t),
