@@ -442,6 +442,7 @@ static uint16_t defcompression = (uint16_t) -1;
 static uint16_t defpredictor = (uint16_t) -1;
 static int    pageNum = 0;
 static int    little_endian = 1;
+static tmsize_t check_buffsize = 0;
 
 /* Functions adapted from tiffcp with additions or significant modifications */
 static int  readContigStripsIntoBuffer   (TIFF*, uint8_t*);
@@ -2070,6 +2071,11 @@ void  process_command_opts (int argc, char *argv[], char *mp, char *mode, uint32
                   {
 		  TIFFError ("Limit for subdivisions, ie rows x columns, exceeded", "%d", MAX_SECTIONS);
 		  exit (EXIT_FAILURE);
+                  }
+                if ((page->cols * page->rows) < 1)
+                  {
+                  TIFFError("No subdivisions", "%d", (page->cols * page->rows));
+                  exit(EXIT_FAILURE);
                   }
                 page->mode |= PAGE_MODE_ROWSCOLS;
 		break;
@@ -6298,6 +6304,7 @@ loadImage(TIFF* in, struct image_data *image, struct dump_opts *dump, unsigned c
     TIFFError("loadImage", "Unable to allocate read buffer");
     return (-1);
     }
+  check_buffsize = buffsize + NUM_BUFF_OVERSIZE_BYTES;
 
   read_buff[buffsize] = 0;
   read_buff[buffsize+1] = 0;
@@ -6928,6 +6935,11 @@ extractImageSection(struct image_data *image, struct pageseg *section,
 #ifdef DEVELMODE
         TIFFError ("", "Src offset: %8"PRIu32", Dst offset: %8"PRIu32, src_offset, dst_offset); 
 #endif
+      if (src_offset + full_bytes >= check_buffsize)
+        {
+        printf("Bad input. Preventing reading outside of input buffer.\n");
+        return(-1);
+        }
       _TIFFmemcpy (sect_buff + dst_offset, src_buff + src_offset, full_bytes);
       dst_offset += full_bytes;
       }        
@@ -6962,6 +6974,11 @@ extractImageSection(struct image_data *image, struct pageseg *section,
       bytebuff1 = bytebuff2 = 0;
       if (shift1 == 0) /* the region is byte and sample aligned */
         {
+        if (offset1 + full_bytes >= check_buffsize)
+          {
+          printf("Bad input. Preventing reading outside of input buffer.\n");
+          return(-1);
+          }
 	_TIFFmemcpy (sect_buff + dst_offset, src_buff + offset1, full_bytes);
 
 #ifdef DEVELMODE
@@ -6980,6 +6997,11 @@ extractImageSection(struct image_data *image, struct pageseg *section,
 
         if (trailing_bits != 0)
           {
+          if (offset1 + full_bytes >= check_buffsize)
+            {
+            printf("Bad input. Preventing reading outside of input buffer.\n");
+            return(-1);
+            }
       /* Only copy higher bits of samples and mask lower bits of not wanted column samples to zero */
 	  bytebuff2 = src_buff[offset1 + full_bytes] & ((unsigned char)255 << (8 - trailing_bits));
           sect_buff[dst_offset] = bytebuff2;
@@ -7006,6 +7028,11 @@ extractImageSection(struct image_data *image, struct pageseg *section,
           {
           /* Skip the first shift1 bits and shift the source up by shift1 bits before save to destination.*/
           /* Attention: src_buff size needs to be some bytes larger than image size, because could read behind image here. */
+          if (offset1 + j + 1 >= check_buffsize)
+            {
+            printf("Bad input. Preventing reading outside of input buffer.\n");
+            return(-1);
+            }
           bytebuff1 = src_buff[offset1 + j] & ((unsigned char)255 >> shift1);
           bytebuff2 = src_buff[offset1 + j + 1] & ((unsigned char)255 << (8 - shift1));
           sect_buff[dst_offset + j] = (bytebuff1 << shift1) | (bytebuff2 >> (8 - shift1));
