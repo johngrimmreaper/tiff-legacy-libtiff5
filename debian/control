@@ -74,7 +74,7 @@ Package: libtiff5-dev
 Section: oldlibs
 Depends: libtiff-dev (>= 4.0.10-1),
          ${misc:Depends}
-Recommends: pkg-config
+Recommends: pkgconf
 Architecture: any
 Multi-Arch: same
 Description: Tag Image File Format library (TIFF), development files (transitional package)
