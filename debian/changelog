@@ -1,3 +1,11 @@
+tiff (4.7.0-1) unstable; urgency=medium
+
+  * New upstream release.
+  * Update libtiff6 symbols.
+  * Update watch file.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Thu, 27 Mar 2025 13:27:57 +0100
+
 tiff (4.5.1+git230720-5) unstable; urgency=high
 
   * Backport security fix for CVE-2024-7006, NULL pointer dereference bug in
