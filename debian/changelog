@@ -1,3 +1,10 @@
+tiff (4.7.0-2) unstable; urgency=medium
+
+  * Backport upstream fix for test_directory.c not to fail on big-endian
+    machines.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Fri, 28 Mar 2025 07:08:13 +0100
+
 tiff (4.7.0-1) unstable; urgency=medium
 
   * New upstream release.
