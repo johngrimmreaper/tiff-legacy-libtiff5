@@ -1,3 +1,10 @@
+tiff (4.7.0-3) unstable; urgency=medium
+
+  [ Santiago Vila <sanvila@debian.org> ]
+  * Do not run tests in parallel (closes: #1102073).
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sat, 05 Apr 2025 07:48:49 +0200
+
 tiff (4.7.0-2) unstable; urgency=medium
 
   * Backport upstream fix for test_directory.c not to fail on big-endian
