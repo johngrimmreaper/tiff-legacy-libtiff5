@@ -1,3 +1,14 @@
+tiff (4.7.0-4) unstable; urgency=high
+
+  * Backport security fix for CVE-2025-9165, tiffcmp memory leak when second
+    file cannot be opened (closes: #1111878).
+  * Backport security fix for CVE-2024-13978, potential division-by-zero in
+    the tiff2pdf tool (closes: #1111323).
+  * Fix fax2ps regression where TIFFTAG_FAXFILLFUNC is being used rather than
+    an output buffer.
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sun, 24 Aug 2025 11:28:17 +0200
+
 tiff (4.7.0-3) unstable; urgency=medium
 
   [ Santiago Vila <sanvila@debian.org> ]
