@@ -1,3 +1,9 @@
+tiff (4.5.0-6+deb12u3) bookworm-security; urgency=medium
+
+  * CVE-2025-9900
+
+ -- Moritz Mühlenhoff <jmm@debian.org>  Sat, 27 Sep 2025 17:42:42 +0200
+
 tiff (4.5.0-6+deb12u2) bookworm; urgency=medium
 
   * CVE-2023-2908
