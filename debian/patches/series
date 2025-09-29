@@ -2,3 +2,6 @@ fix-test_directory.patch
 CVE-2024-13978.patch
 CVE-2025-8176.patch
 CVE-2025-8534.patch
+CVE-2025-8961.patch
+CVE-2025-9165.patch
+CVE-2025-9900.patch
