@@ -1,3 +1,9 @@
+tiff (4.7.0-3ubuntu4) resolute; urgency=medium
+
+  * No-change mass rebuild for Ubuntu 26.04 (LP: #2132257)
+
+ -- Sebastien Bacher <seb128@debian.org>  Mon, 02 Feb 2026 21:49:08 +0100
+
 tiff (4.7.0-3ubuntu3) questing; urgency=medium
 
   * SECURITY UPDATE: Memory corruption.
