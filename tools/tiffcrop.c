@@ -2523,7 +2523,7 @@ main(int argc, char* argv[])
 
     if (dump.outfile != NULL)
       {
-      dump_info (dump.outfile, dump.format, "", "Completed run for %s", TIFFFileName(out));
+      dump_info (dump.outfile, dump.format, "", "Completed run for %s", out ? TIFFFileName(out) : "(not opened)");
       fclose (dump.outfile);
       }
     }
@@ -3806,7 +3806,7 @@ combineSeparateSamplesBytes (unsigned char *srcbuffs[], unsigned char *out,
     {
     if ((dumpfile != NULL) && (level == 2))
       {
-      for (s = 0; s < spp; s++)
+      for (s = 0; (s < spp) && (s < MAX_SAMPLES); s++)
         {
         dump_info (dumpfile, format, "combineSeparateSamplesBytes","Input data, Sample %"PRIu16, s);
         dump_buffer(dumpfile, format, 1, cols, row, srcbuffs[s] + (row * src_rowsize));
