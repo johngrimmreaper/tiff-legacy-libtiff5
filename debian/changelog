@@ -1,3 +1,10 @@
+tiff (4.7.1-2) unstable; urgency=high
+
+  * Backport security fix for CVE-2026-4775, signed integer overflow
+    vulnerability in putcontig8bitYCbCr44tile() (closes: #1132632).
+
+ -- Laszlo Boszormenyi (GCS) <gcs@debian.org>  Sat, 04 Apr 2026 09:11:56 +0200
+
 tiff (4.7.1-1) unstable; urgency=medium
 
   * New upstream release.
