@@ -1,3 +1,9 @@
+tiff (4.5.0-6+deb12u4) bookworm-security; urgency=medium
+
+  * CVE-2026-4775 (Closes: #1132632)
+
+ -- Moritz Mühlenhoff <jmm@debian.org>  Tue, 07 Apr 2026 19:22:16 +0200
+
 tiff (4.5.0-6+deb12u3) bookworm-security; urgency=medium
 
   * CVE-2025-9900
