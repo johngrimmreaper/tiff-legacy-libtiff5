@@ -1,0 +1,4 @@
+# Ubuntu's Jammy security branch added/exported these symbols in the
+# patched 4.3.0-6ubuntu0.13 ABI. Keep the real minimum version instead
+# of pretending they exist in plain upstream 4.3.0.
+libtiff5: symbols-file-contains-current-version-with-debian-revision *
