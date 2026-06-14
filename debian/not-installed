@@ -1,5 +1,12 @@
-usr/lib/${DEB_HOST_MULTIARCH}/libtiff.la
-usr/lib/${DEB_HOST_MULTIARCH}/libtiffxx.la
-usr/share/doc/libtiff-doc/COPYRIGHT
-usr/share/doc/libtiff-doc/README.md
-usr/share/doc/libtiff-doc/VERSION
+usr/bin/*
+usr/include/*
+usr/lib/*/libtiff.a
+usr/lib/*/libtiff.la
+usr/lib/*/libtiff.so
+usr/lib/*/libtiffxx.a
+usr/lib/*/libtiffxx.la
+usr/lib/*/libtiffxx.so
+usr/lib/*/pkgconfig/*
+usr/lib/*/cmake/*
+usr/share/man/*
+usr/share/doc/*
